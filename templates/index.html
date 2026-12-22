@@ -4,14 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Учебные заведения Ижевска — карта</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
   <style>
     :root {
       --bg: #fafafa;
@@ -20,175 +17,53 @@
       --muted: #6b7280;
       --border: #e5e7eb;
     }
-
     * { box-sizing: border-box; }
-
     html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      height: 100vh;
-    }
-
+    .layout { display: grid; grid-template-columns: 360px 1fr; height: 100vh; }
     .sidebar {
-      background: #ffffff;
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      background: #ffffff; border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
     }
-
-    .sidebar-header {
-      padding: 24px 24px 16px 24px;
-      border-bottom: 1px solid var(--border);
+    .sidebar-header { padding: 24px 24px 16px 24px; border-bottom: 1px solid var(--border); }
+    .sidebar-header h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+    .sidebar-header p { margin: 8px 0 0 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .filters { display: flex; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .filter-btn {
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      padding: 6px 12px; border: 1px solid var(--border); border-radius: 4px;
+      background: #fff; color: var(--text); cursor: pointer;
     }
-
-    .sidebar-header h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-    }
-
-    .sidebar-header p {
-      margin: 8px 0 0 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 8px;
-    }
-
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .counter { padding: 8px 24px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); }
+    .list { flex: 1; overflow-y: auto; padding: 8px; }
     .list-item {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 4px;
-      padding: 12px 16px;
-      margin: 0 0 4px 0;
-      cursor: pointer;
-      font-family: inherit;
-      color: var(--text);
-      transition: background 0.12s ease;
+      display: block; width: 100%; text-align: left; background: transparent;
+      border: 1px solid transparent; border-radius: 4px; padding: 12px 16px;
+      margin: 0 0 4px 0; cursor: pointer; font-family: inherit; color: var(--text);
     }
-
     .list-item:hover { background: #f3f4f6; }
     .list-item.active { background: #eff6ff; border-color: var(--accent); }
-
-    .list-item .item-name {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.35;
-    }
-
-    .list-item .item-type {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
+    .list-item .item-name { display: block; font-size: 13px; font-weight: 500; line-height: 1.35; }
+    .list-item .item-type { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
     .map-wrap { position: relative; height: 100%; }
-
     #map { width: 100%; height: 100%; background: #e5e7eb; }
-
-    .leaflet-popup-content-wrapper {
-      border-radius: 4px !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
-      border: 1px solid var(--border);
-    }
-
-    .leaflet-popup-content {
-      margin: 16px 20px !important;
-      font-family: 'Inter', sans-serif !important;
-      font-size: 13px;
-      line-height: 1.45;
-      color: var(--text);
-      max-width: 280px;
-    }
-
-    .popup-title {
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-      margin: 0 0 8px 0;
-    }
-
-    .popup-type {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .popup-specialties {
-      margin: 8px 0 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .popup-specialties li {
-      position: relative;
-      padding-left: 14px;
-      margin-bottom: 4px;
-      font-size: 12px;
-      color: #374151;
-    }
-
-    .popup-specialties li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 7px;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .popup-link {
-      display: inline-block;
-      margin-top: 12px;
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 500;
-    }
-
+    .leaflet-popup-content-wrapper { border-radius: 4px !important; box-shadow: 0 2px 8px rgba(0,0,0,.08) !important; border: 1px solid var(--border); }
+    .leaflet-popup-content { margin: 16px 20px !important; font-family: 'Inter', sans-serif !important; font-size: 13px; line-height: 1.45; color: var(--text); max-width: 280px; }
+    .popup-title { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; margin: 0 0 8px 0; }
+    .popup-type { display: inline-block; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 8px; }
+    .popup-specialties { margin: 8px 0 0 0; padding: 0; list-style: none; }
+    .popup-specialties li { position: relative; padding-left: 14px; margin-bottom: 4px; font-size: 12px; color: #374151; }
+    .popup-specialties li::before { content: ''; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+    .popup-link { display: inline-block; margin-top: 12px; color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 500; }
     .popup-link:hover { text-decoration: underline; }
-
     @media (max-width: 768px) {
-      .layout {
-        grid-template-columns: 1fr;
-        grid-template-rows: 40vh 60vh;
-      }
-      .sidebar {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
+      .layout { grid-template-columns: 1fr; grid-template-rows: 40vh 60vh; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
@@ -197,92 +72,106 @@
     <aside class="sidebar">
       <div class="sidebar-header">
         <h1>Учебные заведения Ижевска</h1>
-        <p>Нажмите на точку или выберите учреждение в списке, чтобы увидеть специальности</p>
+        <p>Нажмите на точку или выберите учреждение в списке</p>
       </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="university">Вузы</button>
+        <button class="filter-btn" data-filter="college">Колледжи</button>
+      </div>
+      <div class="counter" id="counter"></div>
       <div class="list" id="institutionList"></div>
     </aside>
-
-    <div class="map-wrap">
-      <div id="map"></div>
-    </div>
+    <div class="map-wrap"><div id="map"></div></div>
   </div>
 
   <script>
     const INSTITUTIONS = {{ institutions | tojson }};
+    const typeLabels = { university: 'Вуз', college: 'ССУЗ / колледж' };
 
-    const map = L.map('map', {
-      center: [56.852755, 53.207017],
-      zoom: 13,
-      zoomControl: true
-    });
-
+    const map = L.map('map', { center: [56.850, 53.210], zoom: 12, zoomControl: true });
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      maxZoom: 19, attribution: '&copy; OpenStreetMap'
     }).addTo(map);
 
-    const typeLabels = {
-      university: 'Вуз',
-      college: 'ССУЗ / колледж'
-    };
+    function jitterPositions(list) {
+      const result = list.map(i => ({ ...i, _lat: i.lat, _lon: i.lon }));
+      for (let i = 0; i < result.length; i++) {
+        for (let j = i + 1; j < result.length; j++) {
+          const dLat = result[i]._lat - result[j]._lat;
+          const dLon = result[i]._lon - result[j]._lon;
+          if (Math.abs(dLat) < 0.0008 && Math.abs(dLon) < 0.0008) {
+            const angle = (j * 137.5) * Math.PI / 180;
+            const r = 0.0012;
+            result[j]._lat += Math.sin(angle) * r;
+            result[j]._lon += Math.cos(angle) * r * 1.6;
+          }
+        }
+      }
+      return result;
+    }
 
-    const markersById = {};
+    const DATA = jitterPositions(INSTITUTIONS);
+    let currentFilter = 'all';
+    const markersGroup = L.layerGroup().addTo(map);
     const listContainer = document.getElementById('institutionList');
-
-    INSTITUTIONS.forEach(inst => {
-      const marker = L.circleMarker([inst.lat, inst.lon], {
-        radius: 8,
-        color: '#2563EB',
-        fillColor: '#2563EB',
-        fillOpacity: 0.85,
-        weight: 2
-      }).addTo(map);
-
-      const specialtiesHtml = (inst.specialties || [])
-        .map(s => `<li>${escapeHtml(s)}</li>`)
-        .join('');
-
-      const popupHtml = `
-        <div class="popup-title">${escapeHtml(inst.name)}</div>
-        <div class="popup-type">${typeLabels[inst.type] || escapeHtml(inst.type)}</div>
-        ${specialtiesHtml ? `<ul class="popup-specialties">${specialtiesHtml}</ul>` : '<p style="color:#6b7280;font-size:12px;margin:8px 0 0;">Специальности не указаны</p>'}
-        ${inst.url ? `<a class="popup-link" href="${escapeHtml(inst.url)}" target="_blank" rel="noopener">Официальный сайт →</a>` : ''}
-      `;
-
-      marker.bindPopup(popupHtml, { maxWidth: 300 });
-      markersById[inst.id] = marker;
-
-      const btn = document.createElement('button');
-      btn.className = 'list-item';
-      btn.dataset.id = inst.id;
-      btn.innerHTML = `
-        <span class="item-name">${escapeHtml(inst.name)}</span>
-        <span class="item-type">${typeLabels[inst.type] || escapeHtml(inst.type)}</span>
-      `;
-
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.list-item').forEach(el => el.classList.remove('active'));
-        btn.classList.add('active');
-        map.setView([inst.lat, inst.lon], 15);
-        marker.openPopup();
-      });
-
-      listContainer.appendChild(btn);
-    });
-
-    map.on('popupclose', () => {
-      document.querySelectorAll('.list-item').forEach(el => el.classList.remove('active'));
-    });
+    const counterEl = document.getElementById('counter');
 
     function escapeHtml(str) {
       if (str == null) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
+
+    function render() {
+      markersGroup.clearLayers();
+      listContainer.innerHTML = '';
+
+      const filtered = DATA.filter(i => currentFilter === 'all' || i.type === currentFilter);
+      counterEl.textContent = `Показано ${filtered.length} из ${DATA.length}`;
+
+      filtered.forEach(inst => {
+        const isUni = inst.type === 'university';
+        const color = isUni ? '#2563EB' : '#111827';
+
+        const marker = L.circleMarker([inst._lat, inst._lon], {
+          radius: 8, color: color, fillColor: color, fillOpacity: 0.85, weight: 2
+        }).addTo(markersGroup);
+
+        const specialtiesHtml = (inst.specialties || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+        const popupHtml = `
+          <div class="popup-title">${escapeHtml(inst.name)}</div>
+          <div class="popup-type">${typeLabels[inst.type] || escapeHtml(inst.type)}</div>
+          ${specialtiesHtml ? `<ul class="popup-specialties">${specialtiesHtml}</ul>` : '<p style="color:#6b7280;font-size:12px;margin:8px 0 0;">Специальности не указаны</p>'}
+          ${inst.url ? `<a class="popup-link" href="${escapeHtml(inst.url)}" target="_blank" rel="noopener">Официальный сайт →</a>` : ''}
+        `;
+        marker.bindPopup(popupHtml, { maxWidth: 300 });
+
+        const btn = document.createElement('button');
+        btn.className = 'list-item';
+        btn.innerHTML = `
+          <span class="item-name">${escapeHtml(inst.name)}</span>
+          <span class="item-type">${typeLabels[inst.type] || escapeHtml(inst.type)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.list-item').forEach(el => el.classList.remove('active'));
+          btn.classList.add('active');
+          map.setView([inst._lat, inst._lon], 15);
+          marker.openPopup();
+        });
+        listContainer.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    render();
   </script>
 </body>
 </html>
