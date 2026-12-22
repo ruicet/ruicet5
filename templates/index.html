@@ -226,6 +226,16 @@
     .faq-item summary { font-weight: 600; cursor: pointer; font-size: 13px; }
     .faq-item p { margin: 6px 0 0; font-size: 12px; color: #4b5563; line-height: 1.45; }
 
+    .feedback-note {
+      font-size: 11px;
+      color: #6b7280;
+      line-height: 1.4;
+      margin: 0 0 8px;
+      padding: 8px 10px;
+      background: #f3f4f6;
+      border-radius: 6px;
+    }
+
     .feedback-form input, .feedback-form textarea {
       width: 100%; padding: 8px 10px; border: 1px solid var(--border);
       border-radius: 8px; font: inherit; font-size: 13px; margin-bottom: 8px;
@@ -297,7 +307,6 @@
 </head>
 <body>
   <div class="app">
-    <!-- Мобильная верхняя панель -->
     <div class="mobile-topbar">
       <div class="topbar-card">
         <div class="topbar-row">
@@ -312,7 +321,6 @@
       </div>
     </div>
 
-    <!-- Карта -->
     <div class="map-wrap">
       <div id="map"></div>
       <div class="map-controls" aria-label="Управление картой">
@@ -322,7 +330,6 @@
       </div>
     </div>
 
-    <!-- Сайдбар / Нижняя шторка -->
     <aside class="sidebar" id="sidebar">
       <div class="sheet-handle" id="sheetHandle">
         <span class="sheet-pill"></span>
@@ -367,14 +374,12 @@
       <div class="list" id="institutionList"></div>
     </aside>
 
-    <!-- Панель сравнения -->
     <div class="compare-bar" id="compareBar">
       <span id="compareCount">Выбрано: 0</span>
       <button class="compare-btn" id="compareOpen">Сравнить</button>
     </div>
   </div>
 
-  <!-- Модалка сравнения -->
   <div class="modal-overlay" id="compareModal">
     <div class="modal">
       <button class="modal-close" id="compareClose">×</button>
@@ -383,7 +388,6 @@
     </div>
   </div>
 
-  <!-- Модалка FAQ и обратной связи -->
   <div class="modal-overlay" id="helpModal">
     <div class="modal">
       <button class="modal-close" id="helpClose">×</button>
@@ -405,9 +409,14 @@
         <p>Бакалавриат — 4 года, специалитет — 5–6 лет (медицина, инженерия). Дипломы обоих уровней дают высшее образование.</p>
       </details>
       <h3 style="margin-top:16px;font-size:15px;">Задать вопрос</h3>
+      <p class="feedback-note">
+        Ответ придёт на указанный вами контакт (Telegram, ВК или email).
+        После отправки сайт можно закрыть — мы напишем вам напрямую.
+      </p>
       <form class="feedback-form" id="feedbackForm">
         <input type="text" id="fbName" placeholder="Ваше имя (необязательно)">
         <input type="text" id="fbGrade" placeholder="Класс / после 9 или 11">
+        <input type="text" id="fbContact" placeholder="Куда прислать ответ: @telegram, ссылка ВК или email" required>
         <textarea id="fbQuestion" rows="3" placeholder="Ваш вопрос..." required></textarea>
         <button type="submit">Отправить</button>
         <p id="fbStatus" style="font-size:12px;margin-top:6px;color:var(--green);"></p>
@@ -757,13 +766,21 @@
       const payload = {
         name: document.getElementById("fbName").value.trim(),
         grade: document.getElementById("fbGrade").value.trim(),
+        contact: document.getElementById("fbContact").value.trim(),
         question: document.getElementById("fbQuestion").value.trim()
       };
+
       if (!payload.question) {
         fbStatus.textContent = "Введите вопрос.";
         fbStatus.style.color = "#b91c1c";
         return;
       }
+      if (!payload.contact) {
+        fbStatus.textContent = "Укажите контакт, куда прислать ответ (Telegram, ВК или email).";
+        fbStatus.style.color = "#b91c1c";
+        return;
+      }
+
       try {
         const res = await fetch("/api/feedback", {
           method: "POST",
@@ -771,7 +788,12 @@
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        fbStatus.textContent = data.message || "Отправлено!";
+        if (!res.ok) {
+          fbStatus.textContent = data.message || "Ошибка отправки.";
+          fbStatus.style.color = "#b91c1c";
+          return;
+        }
+        fbStatus.textContent = data.message || "Спасибо! Вопрос отправлен. Ответ придёт на указанный контакт.";
         fbStatus.style.color = "#10b981";
         feedbackForm.reset();
       } catch {
