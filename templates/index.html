@@ -578,6 +578,731 @@
         <p>На платное или на направления с внутренними вступительными испытаниями — да. На бюджетные места вуза, как правило, нужны ЕГЭ.</p>
       </details>
 
-      <details class="faq-item">
+            <details class="faq-item">
         <summary>Что такое КЦП?</summary>
-        <p>Контрольные цифры приё
+        <p>Контрольные цифры приёма — это количество бюджетных мест, которое государство выделяет учреждению на текущий год. На бюджет можно поступить только в рамках КЦП.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>🎓 Что учитывается при поступлении в колледж?</summary>
+        <p>Для колледжей обычно достаточно аттестата (конкурс средних баллов). Для отдельных специальностей (творческие, медицинские, педагогические) могут быть дополнительные испытания.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>💡 Как выбрать направление?</summary>
+        <p>Начните с мини-теста «Не знаю, кем быть?» — он поможет подобрать направление по интересам. Затем посмотрите специальности и экзамены в карточках учреждений.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>🏠 Общежитие: кому и как предоставляется?</summary>
+        <p>Общежитие обычно предоставляется иногородним студентам (бюджетникам в первую очередь). Уточняйте наличие и стоимость проживания в приёмной комиссии учреждения.</p>
+      </details>
+
+      <h3>Не нашли ответ на свой вопрос?</h3>
+      <p class="feedback-note">Заполните форму — вопрос попадёт в наш Telegram-чат. Ответ придёт на указанный вами контакт.</p>
+      <form class="feedback-form" id="feedbackForm">
+        <input type="text" name="name" placeholder="Ваше имя (необязательно)" maxlength="100">
+        <input type="text" name="grade" placeholder="Класс (например, 9 или 11)" maxlength="50">
+        <input type="text" name="contact" placeholder="Контакт для ответа: Telegram, ВКонтакте или email" maxlength="150" required>
+        <textarea name="question" placeholder="Ваш вопрос (обязательно)" rows="4" maxlength="2000" required></textarea>
+        <button type="submit">Отправить вопрос</button>
+        <div class="feedback-status" style="margin-top:8px;font-size:12px;"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ================== ДАННЫЕ ==================
+    const INSTITUTIONS = {{ institutions | tojson }};
+
+    // ================== ХЕЛПЕРЫ ==================
+    function escapeHtml(s) {
+      if (s == null) return '';
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ================== СОСТОЯНИЕ ==================
+    const state = {
+      grade: 'all',          // all | after_9 | after_11
+      type: 'all',           // all | university | college
+      toggles: { budget: false, dormitory: false, fulltime: false },
+      district: 'all',
+      tags: new Set(),
+      exams: new Set(),
+      search: '',
+      selected: null,
+      compare: new Set(),
+      favorites: new Set()
+    };
+
+    const FAV_KEY = 'izhevsk_edu_favs_v1';
+
+    function loadFavorites() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+        state.favorites = new Set(Array.isArray(arr) ? arr : []);
+      } catch (_) {
+        state.favorites = new Set();
+      }
+    }
+    function saveFavorites() {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify([...state.favorites])); } catch (_) {}
+    }
+
+    // ================== КАРТА ==================
+    let map = null;
+    const placemarks = {};   // id -> Placemark
+
+    function buildBalloon(i) {
+      const specs = (i.specialties || []).map(s =>
+        `<li>${escapeHtml(s.name)}${s.duration ? ` <span class="popup-duration">${escapeHtml(s.duration)}</span>` : ''}</li>`
+      ).join('');
+
+      const inCompare = state.compare.has(i.id);
+
+      return `
+        <div class="popup-content">
+          <div class="popup-title">${escapeHtml(i.name)}</div>
+          <div class="popup-type">${i.type === 'university' ? 'Вуз' : 'Колледж'}</div>
+          <div class="popup-address">${escapeHtml(i.address)}</div>
+          <div class="popup-badges">
+            ${i.funding === 'budget'
+              ? '<span class="badge badge-green">Бюджет</span>'
+              : '<span class="badge badge-orange">Платно</span>'}
+            ${i.dormitory ? '<span class="badge">Общежитие</span>' : ''}
+            ${i.military_dept ? '<span class="badge">Военная кафедра</span>' : ''}
+            <span class="badge">${escapeHtml(i.district)}</span>
+          </div>
+          <div class="popup-info"><strong>Приём:</strong> ${
+            (i.admission || []).map(a => a === 'after_9' ? 'после 9' : 'после 11').join(', ') || '—'
+          }</div>
+          ${i.places ? `<div class="popup-info"><strong>Места:</strong> ${escapeHtml(i.places)}</div>` : ''}
+          ${i.tuition ? `<div class="popup-info"><strong>Стоимость:</strong> ${escapeHtml(i.tuition)}</div>` : ''}
+          ${i.exams ? `<div class="popup-info"><strong>Экзамены:</strong> ${escapeHtml(i.exams)}</div>` : ''}
+          ${i.passing_score ? `<div class="popup-info"><strong>Проходной балл:</strong> ${escapeHtml(i.passing_score)}</div>` : ''}
+          ${i.open_days ? `<div class="popup-info"><strong>Дни открытых дверей:</strong> ${escapeHtml(i.open_days)}</div>` : ''}
+          ${specs ? `<ul class="popup-specialties">${specs}</ul>` : ''}
+          <div class="popup-links">
+            ${i.url ? `<a class="popup-link" href="${escapeHtml(i.url)}" target="_blank" rel="noopener">Сайт</a>` : ''}
+            ${i.vk_url ? `<a class="popup-link popup-vk" href="${escapeHtml(i.vk_url)}" target="_blank" rel="noopener">ВКонтакте</a>` : ''}
+          </div>
+          <button class="popup-compare-btn${inCompare ? ' active' : ''}" data-compare="${escapeHtml(i.id)}" type="button">
+            ${inCompare ? '✓ В сравнении' : '+ Сравнить'}
+          </button>
+        </div>
+      `;
+    }
+
+    function initMap() {
+      map = new ymaps.Map('map', {
+        center: [56.85, 53.22],
+        zoom: 12,
+        controls: []
+      });
+
+      INSTITUTIONS.forEach(inst => {
+        const pm = new ymaps.Placemark([inst.lat, inst.lon], {
+          hintContent: inst.name,
+          balloonContent: buildBalloon(inst)
+        }, {
+          preset: 'islands#blueIcon',
+          balloonMaxWidth: 380,
+          balloonPanelMaxMapArea: 0
+        });
+
+        pm.events.add('balloonopen', () => {
+          state.selected = inst.id;
+          document.querySelectorAll('.list-item').forEach(x => {
+            x.classList.toggle('active', x.dataset.id === inst.id);
+          });
+        });
+
+        placemarks[inst.id] = pm;
+        map.geoObjects.add(pm);
+      });
+
+      // Первичная отрисовка после создания маркеров
+      render();
+    }
+
+    function updateMarkers(filtered) {
+      if (!map) return;
+      const visibleIds = new Set(filtered.map(i => i.id));
+      Object.entries(placemarks).forEach(([id, pm]) => {
+        pm.options.set('visible', visibleIds.has(id));
+      });
+    }
+
+    // ================== ФИЛЬТРАЦИЯ ==================
+    function matches(i) {
+      if (state.grade !== 'all' && !(i.admission || []).includes(state.grade)) return false;
+      if (state.type !== 'all' && i.type !== state.type) return false;
+
+      if (state.toggles.budget && i.funding !== 'budget') return false;
+      if (state.toggles.dormitory && !i.dormitory) return false;
+      if (state.toggles.fulltime) {
+        const sf = i.study_form || '';
+        if (!(sf === 'full-time' || sf === 'mixed')) return false;
+      }
+
+      if (state.district !== 'all' && i.district !== state.district) return false;
+
+      if (state.tags.size) {
+        const itags = i.tags || [];
+        if (![...state.tags].some(t => itags.includes(t))) return false;
+      }
+
+      if (state.exams.size) {
+        const iex = i.exam_subjects || [];
+        if (![...state.exams].some(e => iex.includes(e))) return false;
+      }
+
+      if (state.search) {
+        const q = state.search.toLowerCase();
+        const hay = [
+          i.name, i.address, ...(i.careers || []),
+          ...((i.specialties || []).map(s => s.name))
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+
+      return true;
+    }
+
+    // ================== РЕНДЕР СПИСКА ==================
+    function render() {
+      const listEl = document.getElementById('institutionList');
+      const filtered = INSTITUTIONS.filter(matches);
+
+      document.getElementById('counter').textContent =
+        `Найдено: ${filtered.length} из ${INSTITUTIONS.length}`;
+      document.getElementById('mobileCounter').textContent = filtered.length;
+      const sheetSummary = document.getElementById('sheetSummary');
+      if (sheetSummary) sheetSummary.textContent = `${filtered.length} учреждений`;
+
+      if (!filtered.length) {
+        listEl.innerHTML =
+          '<div class="empty-state">Ничего не найдено по выбранным фильтрам.' +
+          '<br><button id="emptyReset" type="button">Сбросить фильтры</button></div>';
+      } else {
+        listEl.innerHTML = filtered.map(i => {
+          const active = state.selected === i.id ? ' active' : '';
+          const favActive = state.favorites.has(i.id) ? ' active' : '';
+          return `
+            <div class="list-item${active}" data-id="${escapeHtml(i.id)}">
+              <button class="fav-btn${favActive}" data-fav="${escapeHtml(i.id)}" type="button" aria-label="В избранное">★</button>
+              <span class="item-name">${escapeHtml(i.name)}</span>
+              <div class="item-badges">
+                <span class="badge badge-blue">${i.type === 'university' ? 'Вуз' : 'Колледж'}</span>
+                ${i.funding === 'budget'
+                  ? '<span class="badge badge-green">Бюджет</span>'
+                  : '<span class="badge badge-orange">Платно</span>'}
+                ${i.dormitory ? '<span class="badge">Общежитие</span>' : ''}
+                <span class="badge">${escapeHtml(i.district)}</span>
+              </div>
+              <span class="item-address">${escapeHtml(i.address)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      updateMarkers(filtered);
+      document.getElementById('favCount').textContent = state.favorites.size;
+    }
+
+    // ================== SYNC UI ==================
+    function syncUI() {
+      document.querySelectorAll('[data-grade-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.gradeFilter === state.grade);
+      });
+      document.querySelectorAll('[data-type-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.typeFilter === state.type);
+      });
+      document.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.classList.toggle('active', !!state.toggles[btn.dataset.toggle]);
+      });
+
+      const sel = document.getElementById('districtSelect');
+      if (sel) sel.value = state.district;
+
+      document.querySelectorAll('#interestChips [data-tag]').forEach(btn => {
+        btn.classList.toggle('active', state.tags.has(btn.dataset.tag));
+      });
+      document.querySelectorAll('#examChips [data-exam]').forEach(btn => {
+        btn.classList.toggle('active', state.exams.has(btn.dataset.exam));
+      });
+
+      const search = document.getElementById('searchInput');
+      if (search) search.value = state.search;
+
+      document.getElementById('favCount').textContent = state.favorites.size;
+    }
+
+    // ================== СБРОС ==================
+    function resetFilters() {
+      state.grade = 'all';
+      state.type = 'all';
+      state.district = 'all';
+      state.toggles = { budget: false, dormitory: false, fulltime: false };
+      state.tags.clear();
+      state.exams.clear();
+      state.search = '';
+      syncUI();
+      render();
+    }
+
+    // ================== ИЗБРАННОЕ ==================
+    function toggleFavorite(id) {
+      if (state.favorites.has(id)) state.favorites.delete(id);
+      else state.favorites.add(id);
+      saveFavorites();
+      render();
+    }
+
+    function openFavoritesModal() {
+      const items = INSTITUTIONS.filter(i => state.favorites.has(i.id));
+      const el = document.getElementById('favList');
+      if (!items.length) {
+        el.innerHTML =
+          '<p style="color:#6b7280;font-size:13px;line-height:1.4;">' +
+          'Пока ничего не добавлено. Нажмите ★ на карточке учреждения в списке или на карте.' +
+          '</p>';
+      } else {
+        el.innerHTML = items.map(i => `
+          <div class="fav-list-item">
+            <div>
+              <strong>${escapeHtml(i.name)}</strong><br>
+              <span style="color:#6b7280;">${escapeHtml(i.address)} · ${i.type === 'university' ? 'Вуз' : 'Колледж'}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('favModal').classList.add('visible');
+    }
+
+    // ================== СРАВНЕНИЕ ==================
+    function toggleCompare(id) {
+      if (state.compare.has(id)) state.compare.delete(id);
+      else state.compare.add(id);
+
+      // Обновляем кнопки в открытых балунах
+      document.querySelectorAll(`[data-compare="${id}"]`).forEach(btn => {
+        const active = state.compare.has(id);
+        btn.classList.toggle('active', active);
+        btn.textContent = active ? '✓ В сравнении' : '+ Сравнить';
+      });
+
+      // Обновляем balloonContent у placemark, чтобы при повторном открытии было актуально
+      const pm = placemarks[id];
+      if (pm) {
+        const inst = INSTITUTIONS.find(i => i.id === id);
+        if (inst) pm.properties.set('balloonContent', buildBalloon(inst));
+      }
+
+      updateCompareBar();
+    }
+
+    function updateCompareBar() {
+      const bar = document.getElementById('compareBar');
+      const count = state.compare.size;
+      document.getElementById('compareCount').textContent = `Выбрано: ${count}`;
+      if (count > 0) bar.classList.add('visible');
+      else bar.classList.remove('visible');
+    }
+
+    function openCompareModal() {
+      const items = INSTITUTIONS.filter(i => state.compare.has(i.id));
+      if (!items.length) return;
+
+      const rows = [
+        ['Название', i => escapeHtml(i.name)],
+        ['Тип', i => i.type === 'university' ? 'Вуз' : 'Колледж'],
+        ['Район', i => escapeHtml(i.district)],
+        ['Адрес', i => escapeHtml(i.address)],
+        ['Финансирование', i => i.funding === 'budget' ? 'Бюджет' : 'Платно'],
+        ['Форма обучения', i => ({'full-time': 'Очно', 'part-time': 'Заочно', 'mixed': 'Смешанно'})[i.study_form] || escapeHtml(i.study_form || '—')],
+        ['Места', i => escapeHtml(i.places || '—')],
+        ['Стоимость', i => escapeHtml(i.tuition || '—')],
+        ['Общежитие', i => i.dormitory ? 'Да' : 'Нет'],
+        ['Военная кафедра', i => i.military_dept ? 'Да' : 'Нет'],
+        ['Экзамены', i => escapeHtml(i.exams || '—')],
+        ['Проходной балл', i => escapeHtml(i.passing_score || '—')],
+        ['День открытых дверей', i => escapeHtml(i.open_days || '—')],
+        ['Специальности', i => (i.specialties || []).map(s => escapeHtml(s.name)).join('<br>') || '—']
+      ];
+
+      let html = '<table class="compare-table"><thead><tr><th>Параметр</th>';
+      html += items.map(i => `<th>${escapeHtml(i.name)}</th>`).join('');
+      html += '</tr></thead><tbody>';
+
+      rows.forEach(([label, fn]) => {
+        html += '<tr><td><strong>' + label + '</strong></td>';
+        html += items.map(i => '<td>' + fn(i) + '</td>').join('');
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+
+      document.getElementById('compareContent').innerHTML = html;
+      document.getElementById('compareModal').classList.add('visible');
+    }
+
+    // ================== ВЫБОР УЧРЕЖДЕНИЯ ==================
+    function selectInstitution(id) {
+      state.selected = id;
+      document.querySelectorAll('.list-item').forEach(x => {
+        x.classList.toggle('active', x.dataset.id === id);
+      });
+
+      const pm = placemarks[id];
+      if (pm && map) {
+        const coords = pm.geometry.getCoordinates();
+        map.setCenter(coords, Math.max(map.getZoom(), 14), { duration: 300 });
+        pm.balloon.open();
+      }
+
+      // На мобильных — свернуть bottom-sheet, чтобы увидеть карту
+      if (window.innerWidth <= 768) {
+        const sb = document.getElementById('sidebar');
+        sb.classList.remove('expanded');
+        const t = document.getElementById('sheetToggleText');
+        if (t) t.textContent = 'Развернуть';
+      }
+    }
+
+    // ================== МОДАЛКИ ==================
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('visible');
+    }
+
+    // ================== КВИЗ ==================
+    let quizAnswers = {};
+
+    function applyQuiz() {
+      // Сброс
+      state.grade = 'all';
+      state.type = 'all';
+      state.district = 'all';
+      state.toggles = { budget: false, dormitory: false, fulltime: false };
+      state.tags.clear();
+      state.exams.clear();
+      state.search = '';
+
+      // Уровень
+      if (quizAnswers.level === 'university') state.type = 'university';
+      if (quizAnswers.level === 'college') state.type = 'college';
+
+      // Условие
+      if (quizAnswers.condition === 'budget') state.toggles.budget = true;
+      if (quizAnswers.condition === 'dormitory') state.toggles.dormitory = true;
+
+      // Интерес -> теги
+      const interestMap = {
+        it: ['it'],
+        medicine: ['medicine'],
+        economics: ['economics', 'law'],
+        creative: ['creative'],
+        construction: ['construction', 'transport']
+      };
+      const mapped = interestMap[quizAnswers.interest];
+      if (mapped) mapped.forEach(t => state.tags.add(t));
+
+      syncUI();
+      render();
+      closeModal('quizModal');
+    }
+
+    // ================== ФОРМА ОБРАТНОЙ СВЯЗИ ==================
+    function setupFeedbackForm() {
+      const form = document.getElementById('feedbackForm');
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const statusEl = form.querySelector('.feedback-status');
+        const payload = {
+          name: form.querySelector('[name="name"]').value.trim(),
+          grade: form.querySelector('[name="grade"]').value.trim(),
+          contact: form.querySelector('[name="contact"]').value.trim(),
+          question: form.querySelector('[name="question"]').value.trim()
+        };
+
+        btn.disabled = true;
+        statusEl.style.color = '#6b7280';
+        statusEl.textContent = 'Отправляем…';
+
+        try {
+          const res = await fetch('/api/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            statusEl.style.color = '#10b981';
+            statusEl.textContent = data.message || 'Отправлено!';
+            form.reset();
+          } else {
+            statusEl.style.color = '#b91c1c';
+            statusEl.textContent = data.message || 'Ошибка отправки';
+          }
+        } catch (err) {
+          statusEl.style.color = '#b91c1c';
+          statusEl.textContent = 'Сетевая ошибка: ' + err.message;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    // ================== МОБИЛЬНЫЙ BOTTOM-SHEET ==================
+    function toggleSheet() {
+      const sb = document.getElementById('sidebar');
+      const t = document.getElementById('sheetToggleText');
+      sb.classList.toggle('expanded');
+      if (t) t.textContent = sb.classList.contains('expanded') ? 'Свернуть' : 'Развернуть';
+    }
+
+    // ================== РАЙОНЫ ==================
+    function populateDistricts() {
+      const sel = document.getElementById('districtSelect');
+      if (!sel) return;
+      const districts = [...new Set(INSTITUTIONS.map(i => i.district).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'));
+      districts.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        sel.appendChild(opt);
+      });
+    }
+
+    // ================== ОБРАБОТЧИКИ ==================
+    function setupEventListeners() {
+      // Делегирование клика по документу (list-item, fav, compare, пустой сброс)
+      document.addEventListener('click', (e) => {
+        const compareBtn = e.target.closest('[data-compare]');
+        if (compareBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleCompare(compareBtn.dataset.compare);
+          return;
+        }
+
+        const favBtn = e.target.closest('[data-fav]');
+        if (favBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFavorite(favBtn.dataset.fav);
+          return;
+        }
+
+        const emptyReset = e.target.closest('#emptyReset');
+        if (emptyReset) {
+          e.preventDefault();
+          resetFilters();
+          return;
+        }
+
+        const listItem = e.target.closest('.list-item[data-id]');
+        if (listItem) {
+          e.preventDefault();
+          selectInstitution(listItem.dataset.id);
+          return;
+        }
+      });
+
+      // Фильтры класса
+      document.querySelectorAll('[data-grade-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.grade = btn.dataset.gradeFilter;
+          syncUI();
+          render();
+        });
+      });
+
+      // Фильтры типа
+      document.querySelectorAll('[data-type-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.type = btn.dataset.typeFilter;
+          syncUI();
+          render();
+        });
+      });
+
+      // Тумблеры
+      document.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.toggle;
+          state.toggles[key] = !state.toggles[key];
+          syncUI();
+          render();
+        });
+      });
+
+      // Район
+      const ds = document.getElementById('districtSelect');
+      if (ds) ds.addEventListener('change', (e) => {
+        state.district = e.target.value;
+        render();
+      });
+
+      // Поиск
+      const si = document.getElementById('searchInput');
+      if (si) si.addEventListener('input', (e) => {
+        state.search = e.target.value.trim();
+        render();
+      });
+
+      // Интересы
+      document.querySelectorAll('#interestChips [data-tag]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.tag;
+          if (state.tags.has(t)) state.tags.delete(t);
+          else state.tags.add(t);
+          syncUI();
+          render();
+        });
+      });
+
+      // Экзамены
+      document.querySelectorAll('#examChips [data-exam]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ex = btn.dataset.exam;
+          if (state.exams.has(ex)) state.exams.delete(ex);
+          else state.exams.add(ex);
+          syncUI();
+          render();
+        });
+      });
+
+      // Кнопки сброса
+      const r1 = document.getElementById('resetFiltersTop');
+      if (r1) r1.addEventListener('click', resetFilters);
+      const r2 = document.getElementById('resetFiltersPanel');
+      if (r2) r2.addEventListener('click', resetFilters);
+
+      // Быстрые действия
+      const openQuiz = document.getElementById('openQuizBtn');
+      if (openQuiz) openQuiz.addEventListener('click', () => {
+        document.getElementById('quizModal').classList.add('visible');
+      });
+      const openFav = document.getElementById('openFavBtn');
+      if (openFav) openFav.addEventListener('click', openFavoritesModal);
+      const openHelp = document.getElementById('openHelpBtn');
+      if (openHelp) openHelp.addEventListener('click', () => {
+        document.getElementById('helpModal').classList.add('visible');
+      });
+
+      // Сравнение: бар -> модалка
+      const co = document.getElementById('compareOpen');
+      if (co) co.addEventListener('click', openCompareModal);
+
+      // Закрытие модалок
+      document.getElementById('compareClose').addEventListener('click', () => closeModal('compareModal'));
+      document.getElementById('quizClose').addEventListener('click', () => closeModal('quizModal'));
+      document.getElementById('favClose').addEventListener('click', () => closeModal('favModal'));
+      document.getElementById('helpClose').addEventListener('click', () => closeModal('helpModal'));
+
+      document.querySelectorAll('.modal-overlay').forEach(m => {
+        m.addEventListener('click', (e) => {
+          if (e.target === m) m.classList.remove('visible');
+        });
+      });
+
+      // Esc закрывает модалки
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-overlay.visible').forEach(m => m.classList.remove('visible'));
+        }
+      });
+
+      // Квиз: выбор опций
+      document.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.closest('.quiz-question');
+          const qName = q.dataset.q;
+          quizAnswers[qName] = btn.dataset.val;
+          q.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+
+      const quizApply = document.getElementById('quizApply');
+      if (quizApply) quizApply.addEventListener('click', applyQuiz);
+
+      const quizReset = document.getElementById('quizResetBtn');
+      if (quizReset) quizReset.addEventListener('click', () => {
+        quizAnswers = {};
+        document.querySelectorAll('.quiz-opt.selected').forEach(b => b.classList.remove('selected'));
+      });
+
+      // Избранное: копирование и печать
+      const copyFav = document.getElementById('copyFavBtn');
+      if (copyFav) copyFav.addEventListener('click', async () => {
+        const items = INSTITUTIONS.filter(i => state.favorites.has(i.id));
+        const text = items.map(i =>
+          `• ${i.name} — ${i.address}${i.url ? ' — ' + i.url : ''}`
+        ).join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          alert('Список избранного скопирован в буфер обмена.');
+        } catch (_) {
+          alert('Не удалось скопировать автоматически.\n\n' + text);
+        }
+      });
+
+      const printFav = document.getElementById('printFavBtn');
+      if (printFav) printFav.addEventListener('click', () => window.print());
+
+      // Карта: кнопки управления
+      document.getElementById('zoomIn').addEventListener('click', () => { if (map) map.zoomIn(); });
+      document.getElementById('zoomOut').addEventListener('click', () => { if (map) map.zoomOut(); });
+      document.getElementById('resetView').addEventListener('click', () => {
+        if (!map) return;
+        const visible = INSTITUTIONS.filter(matches);
+        if (!visible.length) {
+          map.setCenter([56.85, 53.22], 12, { duration: 300 });
+          return;
+        }
+        const points = visible.map(i => [i.lat, i.lon]);
+        const bounds = ymaps.util.bounds.fromPoints(points);
+        map.setBounds(bounds, { checkZoomRange: true, zoomMargin: 40, duration: 300 });
+      });
+
+      // Мобильный sheet
+      const sheetToggle = document.getElementById('sheetToggle');
+      if (sheetToggle) sheetToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSheet();
+      });
+      const sheetHeader = document.getElementById('sheetHeader');
+      if (sheetHeader) sheetHeader.addEventListener('click', (e) => {
+        if (e.target.closest('#sheetToggle')) return;
+        toggleSheet();
+      });
+      const sheetHandle = document.getElementById('sheetHandle');
+      if (sheetHandle) sheetHandle.addEventListener('click', toggleSheet);
+    }
+
+    // ================== СТАРТ ==================
+    loadFavorites();
+    populateDistricts();
+    setupEventListeners();
+    setupFeedbackForm();
+    syncUI();
+    render(); // первичный рендер списка (карта может быть ещё не готова)
+
+    if (typeof ymaps !== 'undefined') {
+      ymaps.ready(initMap);
+    } else {
+      console.warn('Yandex Maps API не загружен — карта недоступна.');
+    }
+  </script>
+</body>
+</html>
