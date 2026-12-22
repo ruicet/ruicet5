@@ -10,27 +10,46 @@ DATA_FILE = Path(__file__).parent / "data" / "institutions.json"
 
 def load_institutions():
     with DATA_FILE.open("r", encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+    if not isinstance(data, list):
+        raise ValueError("Корневой элемент institutions.json должен быть массивом")
+    return data
 
 
 @app.route("/")
 def index():
-    institutions = load_institutions()
-    return render_template("index.html", institutions=institutions)
+    try:
+        institutions = load_institutions()
+        return render_template("index.html", institutions=institutions)
+    except json.JSONDecodeError as exc:
+        app.logger.error("JSONDecodeError в institutions.json: %s", exc)
+        return jsonify({
+            "error": "invalid_json",
+            "message": f"Ошибка в data/institutions.json: {exc.msg} (строка {exc.lineno}, колонка {exc.colno})"
+        }), 500
+    except Exception as exc:
+        app.logger.exception("Ошибка загрузки данных")
+        return jsonify({
+            "error": "internal_error",
+            "message": f"Ошибка загрузки данных: {exc}"
+        }), 500
 
 
 @app.route("/api/institutions")
 def api_institutions():
-    institutions = load_institutions()
+    try:
+        institutions = load_institutions()
+    except Exception as exc:
+        return jsonify({"error": "internal_error", "message": str(exc)}), 500
 
     type_filter = request.args.get("type")
     if type_filter is not None:
-        if type_filter not in {"university", "college"}:
+        if type_filter not in {"university", "college", "other"}:
             return jsonify({
                 "error": "invalid_type",
-                "message": "Параметр type должен быть 'university' или 'college'"
+                "message": "Параметр type должен быть 'university', 'college' или 'other'"
             }), 400
-        institutions = [i for i in institutions if i["type"] == type_filter]
+        institutions = [i for i in institutions if i.get("type") == type_filter]
 
     q = request.args.get("q")
     if q is not None:
@@ -40,7 +59,7 @@ def api_institutions():
                 "message": "Параметр q должен быть непустой строкой"
             }), 400
         q_lower = q.strip().lower()
-        institutions = [i for i in institutions if q_lower in i["name"].lower()]
+        institutions = [i for i in institutions if q_lower in i.get("name", "").lower()]
 
     return jsonify(institutions)
 
@@ -50,7 +69,7 @@ def api_institution(institution_id):
     if not isinstance(institution_id, str) or not institution_id.strip():
         abort(400)
     institutions = load_institutions()
-    found = next((i for i in institutions if i["id"] == institution_id), None)
+    found = next((i for i in institutions if i.get("id") == institution_id), None)
     if found is None:
         return jsonify({
             "error": "not_found",
