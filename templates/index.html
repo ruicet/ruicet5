@@ -25,16 +25,24 @@
       --green: #10b981;
       --orange: #f59e0b;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
       overflow: hidden; background: var(--bg); color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased; overscroll-behavior: none;
     }
+
     .app { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
 
-    .map-wrap { position: absolute; inset: 0; z-index: 1; }
+    /* ===== ДЕСКТОП: карта справа от сайдбара, не под ним ===== */
+    .map-wrap {
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 360px;
+      z-index: 1;
+    }
     #map { width: 100%; height: 100%; background: #e5e7eb; }
 
     .map-controls {
@@ -75,12 +83,12 @@
 
     .interest-chips {
       display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px;
-      border-bottom: 1px solid var(--border); overflow-x: auto;
+      border-bottom: 1px solid var(--border);
     }
     .interest-chip {
       padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px;
       background: #fff; color: var(--text); font-size: 11px; font-weight: 600;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      cursor: pointer; white-space: nowrap;
     }
     .interest-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
@@ -98,7 +106,10 @@
 
     .counter { padding: 8px 20px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); }
 
-    .list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 8px calc(16px + env(safe-area-inset-bottom)); }
+    .list {
+      flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 6px 8px 16px;
+    }
 
     .list-item {
       display: block; width: 100%; margin: 0 0 6px; padding: 12px;
@@ -115,6 +126,7 @@
     .badge {
       display: inline-block; padding: 2px 6px; border-radius: 4px;
       background: var(--badge-bg); color: #374151; font-size: 10px; font-weight: 600;
+      white-space: normal;
     }
     .badge-blue { background: #dbeafe; color: #1e40af; }
     .badge-green { background: #d1fae5; color: #065f46; }
@@ -128,9 +140,9 @@
     .fav-btn.active { color: #f59e0b; }
 
     .compare-bar {
-      position: absolute; bottom: 0; left: 0; right: 0; z-index: 750;
+      position: absolute; bottom: 0; left: 360px; right: 0; z-index: 750;
       background: var(--surface); border-top: 1px solid var(--border);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      padding: 10px 16px;
       display: none; align-items: center; justify-content: space-between;
       box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
     }
@@ -141,19 +153,66 @@
       border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
     }
 
-    /* Балун Яндекс Карт */
-    .popup-title { font-weight: 700; font-size: 15px; margin: 0 0 4px; line-height: 1.3; }
+    /* ===== Яндекс Балун: все стили с !important ===== */
+    .ymaps-2-1-79-balloon {
+      z-index: 900 !important;
+      max-width: calc(100vw - 24px) !important;
+    }
+    .ymaps-2-1-79-balloon__layout {
+      box-sizing: border-box !important;
+      max-width: 420px !important;
+      width: max-content !important;
+      min-width: 280px !important;
+      border-radius: 10px !important;
+    }
+    .ymaps-2-1-79-balloon__content {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      max-width: 420px !important;
+      max-height: 60dvh !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding: 14px 16px !important;
+      margin: 0 !important;
+      white-space: normal !important;
+      word-break: break-word !important;
+      overflow-wrap: anywhere !important;
+      font-family: Inter, sans-serif !important;
+      font-size: 13px !important;
+      line-height: 1.45 !important;
+    }
+    .ymaps-2-1-79-balloon__content * {
+      box-sizing: border-box !important;
+      max-width: 100% !important;
+      white-space: normal !important;
+      overflow-wrap: break-word !important;
+      word-break: break-word !important;
+    }
+    .ymaps-2-1-79-balloon__close-button {
+      z-index: 2 !important;
+    }
+
+    .popup-title { font-weight: 700; font-size: 15px; margin: 0 0 4px; line-height: 1.3; padding-right: 24px; }
     .popup-type { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; margin-bottom: 4px; }
     .popup-address { color: #4b5563; font-size: 12px; margin: 4px 0 8px; }
     .popup-badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 10px; }
-    .popup-info { font-size: 12px; color: #374151; margin: 4px 0; line-height: 1.4; }
+    .popup-info { font-size: 12px; color: #374151; margin: 5px 0; line-height: 1.4; }
     .popup-info strong { font-weight: 600; }
-    .popup-specialties { margin: 6px 0 0; padding: 0; list-style: none; }
+    .popup-specialties { margin: 8px 0 0; padding: 0; list-style: none; }
     .popup-specialties li { position: relative; padding-left: 12px; margin-bottom: 4px; font-size: 12px; color: #374151; line-height: 1.35; }
     .popup-specialties li::before { content: ""; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
-    .popup-duration { margin-left: 4px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .popup-duration { margin-left: 4px; color: var(--muted); font-size: 10px; white-space: normal; }
     .popup-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
     .popup-link { color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; }
+    .popup-compare-btn {
+      display: inline-block; margin-top: 10px; padding: 6px 12px;
+      border: 1px solid var(--accent); background: #fff; color: var(--accent);
+      border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+      font-family: inherit;
+    }
+    .popup-compare-btn.active {
+      background: var(--accent); color: #fff;
+    }
 
     /* Модалки */
     .modal-overlay {
@@ -162,14 +221,13 @@
     }
     .modal-overlay.visible { display: flex; }
     .modal {
-      background: var(--surface); border-radius: 12px; max-width: 700px; width: 100%;
+      background: var(--surface); border-radius: 12px; max-width: 720px; width: 100%;
       max-height: 85dvh; overflow-y: auto; padding: 20px; position: relative;
     }
     .modal h2 { margin: 0 0 12px; font-size: 18px; }
     .modal-close {
       position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
-      border: none; background: #f3f4f6; border-radius: 8px; font-size: 18px;
-      cursor: pointer;
+      border: none; background: #f3f4f6; border-radius: 8px; font-size: 18px; cursor: pointer;
     }
     .compare-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
@@ -188,7 +246,10 @@
       border-radius: 8px; font-weight: 600; cursor: pointer;
     }
 
+    /* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
     @media (max-width: 768px) {
+      .map-wrap { left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; }
+
       .mobile-topbar {
         display: block; position: absolute; top: 0; left: 0; right: 0; z-index: 600;
         padding: calc(8px + env(safe-area-inset-top)) 10px 8px; pointer-events: none;
@@ -235,7 +296,19 @@
 
       .sidebar.expanded ~ .map-wrap .map-controls { opacity: 0; pointer-events: none; }
       .map-controls { bottom: calc(90px + env(safe-area-inset-bottom)); }
-      .compare-bar { bottom: calc(64px + env(safe-area-inset-bottom)); }
+      .compare-bar { left: 0; bottom: calc(64px + env(safe-area-inset-bottom)); }
+
+      /* Мобильный балун: не шире экрана, скроллится вертикально */
+      .ymaps-2-1-79-balloon__layout {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        min-width: 0 !important;
+      }
+      .ymaps-2-1-79-balloon__content {
+        width: 100% !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: 46dvh !important;
+      }
     }
   </style>
 </head>
@@ -408,6 +481,26 @@
 
     function saveFavorites() { localStorage.setItem("favorites", JSON.stringify([...favorites])); }
 
+    window.toggleCompare = function(id, btn) {
+      if (compareSet.has(id)) {
+        compareSet.delete(id);
+        btn.textContent = "+ Сравнить";
+        btn.classList.remove("active");
+      } else {
+        if (compareSet.size >= 4) return;
+        compareSet.add(id);
+        btn.textContent = "✓ В сравнении";
+        btn.classList.add("active");
+      }
+      updateCompareBar();
+    };
+
+    function updateCompareBar() {
+      const count = compareSet.size;
+      compareCount.textContent = `Выбрано: ${count}`;
+      compareBar.classList.toggle("visible", count > 0);
+    }
+
     function buildBalloonContent(inst) {
       const badges = [];
       if (inst.funding) badges.push(`<span class="badge badge-blue">${fundingLabels[inst.funding] || escapeHtml(inst.funding)}</span>`);
@@ -425,18 +518,25 @@
 
       const siteLink = inst.url ? `<a class="popup-link" href="${escapeHtml(inst.url)}" target="_blank" rel="noopener noreferrer">Официальный сайт →</a>` : "";
       const yandexLink = Number.isFinite(Number(inst.lat)) && Number.isFinite(Number(inst.lon))
-        ? `<a class="popup-link" href="https://yandex.ru/maps/?pt=${inst.lon},${inst.lat}&z=16&l=map" target="_blank" rel="noopener noreferrer">Открыть в Яндекс.Картах →</a>` : "";
+        ? `<a class="popup-link" href="https://yandex.ru/maps/?pt=${inst.lon},${inst.lat}&z=16&l=map" target="_blank" rel="noopener noreferrer">Яндекс.Карты →</a>` : "";
+
+      const isCompared = compareSet.has(inst.id);
 
       return `
         <div class="popup-title">${escapeHtml(inst.name)}</div>
-        <div class="popup-type">${escapeHtml(typeLabels[inst.type] || inst.type)} · ${inst.data_year || ""}</div>
+        <div class="popup-type">${escapeHtml(typeLabels[inst.type] || inst.type)} · ${escapeHtml(inst.data_year || "")}</div>
         ${inst.address ? `<div class="popup-address">${escapeHtml(inst.address)}</div>` : ""}
         <div class="popup-badges">${badges.join("")}</div>
         ${inst.exams ? `<div class="popup-info"><strong>Экзамены:</strong> ${escapeHtml(inst.exams)}</div>` : ""}
         ${inst.passing_score ? `<div class="popup-info"><strong>Проходной балл:</strong> ${escapeHtml(inst.passing_score)}</div>` : ""}
+        ${inst.open_days ? `<div class="popup-info"><strong>Дни открытых дверей:</strong> ${escapeHtml(inst.open_days)}</div>` : ""}
         ${inst.careers ? `<div class="popup-info"><strong>Кем работать:</strong> ${inst.careers.map(escapeHtml).join(", ")}</div>` : ""}
         ${specialties ? `<ul class="popup-specialties">${specialties}</ul>` : ""}
         <div class="popup-links">${siteLink}${yandexLink}</div>
+        <button type="button" class="popup-compare-btn ${isCompared ? 'active' : ''}"
+          onclick="window.toggleCompare('${escapeHtml(inst.id)}', this)">
+          ${isCompared ? "✓ В сравнении" : "+ Сравнить"}
+        </button>
       `;
     }
 
@@ -450,34 +550,64 @@
       if (!map) return;
       const lat = Number(inst.lat), lon = Number(inst.lon);
       if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
-      if (isMobile()) setSheetExpanded(false);
-      const targetLat = isMobile() ? lat - 0.0022 : lat;
-      map.setCenter([targetLat, lon], Math.max(map.getZoom(), 16), { duration: 250 });
+
       const placemark = placemarkById.get(inst.id);
-      if (placemark) placemark.balloon.open();
+
+      if (isMobile()) {
+        setSheetExpanded(false);
+        setTimeout(() => {
+          map.setCenter([lat - 0.0018, lon], Math.max(map.getZoom(), 16), { duration: 250 });
+          if (placemark) placemark.balloon.open();
+        }, 280);
+      } else {
+        map.setCenter([lat, lon], Math.max(map.getZoom(), 16), { duration: 250 });
+        if (placemark) placemark.balloon.open();
+      }
     }
 
     function initMap() {
       if (typeof ymaps === "undefined") {
-        document.getElementById("map").innerHTML = '<div style="padding:24px;color:#b91c1c;font-family:sans-serif;">Не удалось загрузить Яндекс Карты.</div>';
+        document.getElementById("map").innerHTML = '<div style="padding:24px;color:#b91c1c;font-family:sans-serif;">Не удалось загрузить Яндекс Карты. Проверьте API-ключ.</div>';
         return;
       }
       ymaps.ready(() => {
-        map = new ymaps.Map("map", { center: [56.850, 53.210], zoom: 12, controls: [] }, {
-          minZoom: 11, maxZoom: 17,
+        map = new ymaps.Map("map", {
+          center: [56.850, 53.210],
+          zoom: 12,
+          controls: []
+        }, {
+          minZoom: 11,
+          maxZoom: 17,
           restrictMapArea: [[56.70, 52.95], [57.00, 53.50]],
-          balloonMaxWidth: 300
+          balloonMaxWidth: 420,
+          balloonMinWidth: 280,
+          balloonPanelMaxMapArea: 0,
+          balloonAutoPan: true
         });
+
         clusterer = new ymaps.Clusterer({
           preset: "islands#invertedBlueClusterIcons",
-          groupByCoordinates: false, clusterDisableClickZoom: false,
-          clusterOpenBalloonOnClick: true, clusterBalloonMaxWidth: 300
+          groupByCoordinates: false,
+          clusterDisableClickZoom: false,
+          clusterOpenBalloonOnClick: true,
+          clusterBalloonMaxWidth: 420
         });
         map.geoObjects.add(clusterer);
-        map.balloon.events.add("open", () => { if (isMobile() && sidebar.classList.contains("expanded")) setSheetExpanded(false); });
+
+        map.balloon.events.add("open", () => {
+          if (isMobile() && sidebar.classList.contains("expanded")) {
+            setSheetExpanded(false);
+          }
+        });
+
         document.getElementById("zoomIn").addEventListener("click", () => map.setZoom(Math.min(map.getZoom() + 1, 17), { duration: 200 }));
         document.getElementById("zoomOut").addEventListener("click", () => map.setZoom(Math.max(map.getZoom() - 1, 11), { duration: 200 }));
-        document.getElementById("resetView").addEventListener("click", () => { map.setCenter([56.850, 53.210], 12, { duration: 250 }); map.balloon.close(); if (isMobile()) setSheetExpanded(false); });
+        document.getElementById("resetView").addEventListener("click", () => {
+          map.setCenter([56.850, 53.210], 12, { duration: 250 });
+          map.balloon.close();
+          if (isMobile()) setSheetExpanded(false);
+        });
+
         render();
       });
     }
@@ -516,8 +646,12 @@
         const lat = Number(inst.lat), lon = Number(inst.lon);
         if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
 
-        const placemark = new ymaps.Placemark([lat, lon], { balloonContentBody: buildBalloonContent(inst) }, {
-          preset: inst.type === "university" ? "islands#blueCircleDotIcon" : "islands#blackCircleDotIcon"
+        const placemark = new ymaps.Placemark([lat, lon], {
+          balloonContentBody: buildBalloonContent(inst)
+        }, {
+          preset: inst.type === "university" ? "islands#blueCircleDotIcon" : "islands#blackCircleDotIcon",
+          balloonMaxWidth: 420,
+          balloonMinWidth: 280
         });
         placemarkById.set(inst.id, placemark);
         placemarks.push(placemark);
@@ -527,7 +661,7 @@
         if (inst.study_form) badges.push(`<span class="badge">${formLabels[inst.study_form] || ""}</span>`);
         if (inst.places) badges.push(`<span class="badge">Мест: ${escapeHtml(inst.places)}</span>`);
         if (inst.tuition) badges.push(`<span class="badge">${escapeHtml(inst.tuition)}</span>`);
-        if (inst.dormitory !== undefined) badges.push(`<span class="badge ${inst.dormitory ? 'badge-green' : ''}">Общежитие: ${inst.dormitory ? 'да' : 'нет'}</span>`);
+        if (inst.dormitory !== undefined) badges.push(`<span class="badge ${inst.dormitory ? 'badge-green' : ''}">Общ: ${inst.dormitory ? 'да' : 'нет'}</span>`);
 
         const btn = document.createElement("button");
         btn.type = "button";
@@ -559,7 +693,6 @@
       clusterer.add(placemarks);
     }
 
-    // Фильтры
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const filter = btn.dataset.filter;
@@ -569,21 +702,25 @@
       });
     });
 
-    // Чипы интересов
     interestChips.querySelectorAll(".interest-chip").forEach(chip => {
       chip.addEventListener("click", () => {
         const tag = chip.dataset.tag;
-        if (currentTag === tag) { currentTag = null; chip.classList.remove("active"); }
-        else { currentTag = tag; interestChips.querySelectorAll(".interest-chip").forEach(c => c.classList.remove("active")); chip.classList.add("active"); }
+        if (currentTag === tag) {
+          currentTag = null;
+          chip.classList.remove("active");
+        } else {
+          currentTag = tag;
+          interestChips.querySelectorAll(".interest-chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+        }
         render();
       });
     });
 
-    // Поиск
     searchInput.addEventListener("input", (e) => { searchQuery = e.target.value.trim(); render(); });
 
-    // Шторка
     sheetToggle.addEventListener("click", () => setSheetExpanded(!sidebar.classList.contains("expanded")));
+
     let touchStartY = null;
     function onTouchStart(e) { touchStartY = e.touches[0].clientY; }
     function onTouchEnd(e) {
@@ -592,14 +729,11 @@
       if (Math.abs(deltaY) > 30) setSheetExpanded(deltaY > 0);
       touchStartY = null;
     }
-    [sheetHandle, sheetHeader].forEach(el => { el.addEventListener("touchstart", onTouchStart, { passive: true }); el.addEventListener("touchend", onTouchEnd, { passive: true }); });
+    [sheetHandle, sheetHeader].forEach(el => {
+      el.addEventListener("touchstart", onTouchStart, { passive: true });
+      el.addEventListener("touchend", onTouchEnd, { passive: true });
+    });
 
-    // Сравнение
-    function updateCompareBar() {
-      const count = compareSet.size;
-      compareCount.textContent = `Выбрано: ${count}`;
-      compareBar.classList.toggle("visible", count > 0);
-    }
     compareOpen.addEventListener("click", () => {
       const items = [...compareSet].map(id => INSTITUTIONS.find(i => i.id === id)).filter(Boolean);
       if (!items.length) return;
@@ -613,7 +747,7 @@
         ["Общежитие", i => i.dormitory ? "Да" : "Нет"],
         ["Экзамены", i => i.exams || "—"],
         ["Проходной балл", i => i.passing_score || "—"],
-        ["Специальности", i => (i.specialties || []).map(s => s.name).slice(0, 5).join(", ") + "..."],
+        ["Специальности", i => (i.specialties || []).map(s => s.name).slice(0, 6).join(", ") + "..."],
         ["Сайт", i => `<a href="${i.url}" target="_blank" rel="noopener">${i.url}</a>`]
       ];
       let html = `<table class="compare-table"><thead><tr><th>Параметр</th>${items.map(i => `<th>${escapeHtml(i.name)}</th>`).join("")}</tr></thead><tbody>`;
@@ -627,7 +761,7 @@
     compareClose.addEventListener("click", () => compareModal.classList.remove("visible"));
     compareModal.addEventListener("click", (e) => { if (e.target === compareModal) compareModal.classList.remove("visible"); });
 
-    // Помощь / FAQ
+    // Кнопка "?" на карте
     const helpBtn = document.createElement("button");
     helpBtn.textContent = "?";
     helpBtn.className = "map-control-btn";
@@ -637,7 +771,6 @@
     helpClose.addEventListener("click", () => helpModal.classList.remove("visible"));
     helpModal.addEventListener("click", (e) => { if (e.target === helpModal) helpModal.classList.remove("visible"); });
 
-    // Обратная связь
     feedbackForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const payload = {
@@ -645,40 +778,26 @@
         grade: document.getElementById("fbGrade").value.trim(),
         question: document.getElementById("fbQuestion").value.trim()
       };
-      if (!payload.question) { fbStatus.textContent = "Введите вопрос."; fbStatus.style.color = "#b91c1c"; return; }
+      if (!payload.question) {
+        fbStatus.textContent = "Введите вопрос.";
+        fbStatus.style.color = "#b91c1c";
+        return;
+      }
       try {
-        const res = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
         const data = await res.json();
         fbStatus.textContent = data.message || "Отправлено!";
         fbStatus.style.color = "#10b981";
         feedbackForm.reset();
-      } catch { fbStatus.textContent = "Ошибка отправки. Попробуйте позже."; fbStatus.style.color = "#b91c1c"; }
+      } catch {
+        fbStatus.textContent = "Ошибка отправки. Попробуйте позже.";
+        fbStatus.style.color = "#b91c1c";
+      }
     });
-
-    // Добавление кнопки "В сравнение" в балун
-    function addCompareButtonToBalloon() {
-      if (!map) return;
-      map.balloon.events.add("open", () => {
-        const balloon = map.balloon;
-        const content = balloon.getData();
-        if (!content || !content.id) return;
-        const inst = INSTITUTIONS.find(i => i.id === content.id);
-        if (!inst) return;
-        const btn = document.createElement("button");
-        btn.textContent = compareSet.has(inst.id) ? "✓ В сравнении" : "+ Сравнить";
-        btn.style.cssText = "margin-top:8px;padding:6px 10px;border:1px solid #2563EB;background:#fff;color:#2563EB;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;";
-        btn.addEventListener("click", () => {
-          if (compareSet.has(inst.id)) { compareSet.delete(inst.id); btn.textContent = "+ Сравнить"; }
-          else { compareSet.add(inst.id); btn.textContent = "✓ В сравнении"; }
-          updateCompareBar();
-        });
-        const container = balloon._balloonContentLayout && balloon._balloonContentLayout._container;
-        if (container) container.appendChild(btn);
-      });
-    }
-    // Вызываем после инициализации карты
-    const origInitMap = initMap;
-    initMap = function() { origInitMap(); setTimeout(addCompareButtonToBalloon, 500); };
 
     window.addEventListener("resize", () => { if (map) map.container.fitToViewport(); });
     initMap();
