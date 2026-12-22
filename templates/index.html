@@ -23,6 +23,8 @@
       --badge-bg: #f3f4f6;
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
       --green: #10b981;
+      --orange: #f59e0b;
+      --red: #b91c1c;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -38,7 +40,7 @@
 
     .map-wrap {
       position: absolute;
-      top: 0; right: 0; bottom: 0; left: 360px;
+      top: 0; right: 0; bottom: 0; left: 390px;
       z-index: 1;
     }
     #map { width: 100%; height: 100%; background: #e5e7eb; }
@@ -50,7 +52,7 @@
     .map-control-btn {
       width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
-      color: var(--text); font-size: 20px; font-weight: 600;
+      color: var(--text); font-size: 18px; font-weight: 700;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; box-shadow: var(--shadow); user-select: none;
     }
@@ -59,20 +61,63 @@
     .mobile-topbar { display: none; }
 
     .sidebar {
-      position: absolute; top: 0; left: 0; bottom: 0; width: 360px; z-index: 700;
+      position: absolute; top: 0; left: 0; bottom: 0; width: 390px; z-index: 700;
       background: var(--surface); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; overflow: hidden;
     }
     .sheet-handle { display: none; }
 
-    .sidebar-header { padding: 20px 20px 14px; border-bottom: 1px solid var(--border); }
+    .sidebar-header { padding: 16px 16px 10px; border-bottom: 1px solid var(--border); }
     .header-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .desktop-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+    .desktop-title { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
     .mobile-sheet-title { display: none; font-size: 15px; font-weight: 700; }
     .sheet-toggle-btn { display: none; }
-    .desktop-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .desktop-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.3; }
 
-    .search-box { padding: 8px 16px; border-bottom: 1px solid var(--border); }
+    .quick-actions {
+      display: flex; gap: 6px; padding: 8px 16px; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .quick-btn {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; color: var(--text); font: inherit; font-size: 12px;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .quick-btn-accent {
+      background: #eff6ff; color: var(--accent); border-color: #bfdbfe;
+    }
+
+    .filters-panel {
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    .filter-row {
+      display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px;
+      background: #fff; color: var(--text); font: inherit; font-size: 11px;
+      font-weight: 600; white-space: nowrap; cursor: pointer; flex-shrink: 0;
+    }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .toggle-chip {
+      padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px;
+      background: #fff; color: var(--text); font: inherit; font-size: 11px;
+      font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .toggle-chip.active { background: #111827; color: #fff; border-color: #111827; }
+
+    .district-select {
+      width: 100%; padding: 6px 8px; border: 1px solid var(--border);
+      border-radius: 6px; font: inherit; font-size: 12px; background: #fff; color: var(--text);
+    }
+
+    .search-box { padding: 8px 16px 0; }
     .search-box input {
       width: 100%; padding: 8px 12px; border: 1px solid var(--border);
       border-radius: 8px; font: inherit; font-size: 13px; outline: none;
@@ -80,29 +125,17 @@
     .search-box input:focus { border-color: var(--accent); }
 
     .interest-chips {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px;
+      display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 16px;
       border-bottom: 1px solid var(--border);
     }
     .interest-chip {
-      padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px;
+      padding: 4px 9px; border: 1px solid var(--border); border-radius: 999px;
       background: #fff; color: var(--text); font-size: 11px; font-weight: 600;
       cursor: pointer; white-space: nowrap;
     }
     .interest-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .filters {
-      display: flex; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--border);
-      overflow-x: auto; scrollbar-width: none;
-    }
-    .filters::-webkit-scrollbar { display: none; }
-    .filter-btn {
-      padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px;
-      background: #fff; color: var(--text); font: inherit; font-size: 12px;
-      font-weight: 600; white-space: nowrap; cursor: pointer; flex-shrink: 0;
-    }
-    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    .counter { padding: 8px 20px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); }
+    .counter { padding: 6px 16px; font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--border); }
 
     .list {
       flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
@@ -110,7 +143,7 @@
     }
 
     .list-item {
-      display: block; width: 100%; margin: 0 0 6px; padding: 12px;
+      display: block; width: 100%; margin: 0 0 6px; padding: 11px 12px;
       border: 1px solid var(--border); border-radius: 8px;
       background: #fff; color: var(--text); text-align: left; font: inherit;
       cursor: pointer; transition: border-color 0.15s, background 0.15s;
@@ -119,25 +152,26 @@
     .list-item:hover { background: #f9fafb; }
     .list-item.active { background: #eff6ff; border-color: var(--accent); }
 
-    .item-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; padding-right: 30px; }
-    .item-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .item-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; padding-right: 28px; }
+    .item-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
     .badge {
       display: inline-block; padding: 2px 6px; border-radius: 4px;
       background: var(--badge-bg); color: #374151; font-size: 10px; font-weight: 600;
     }
     .badge-blue { background: #dbeafe; color: #1e40af; }
     .badge-green { background: #d1fae5; color: #065f46; }
-    .item-address { display: block; margin-top: 6px; color: #4b5563; font-size: 11px; line-height: 1.35; }
+    .badge-orange { background: #fef3c7; color: #92400e; }
+    .item-address { display: block; margin-top: 5px; color: #4b5563; font-size: 11px; line-height: 1.3; }
 
     .fav-btn {
-      position: absolute; top: 8px; right: 8px; width: 28px; height: 28px;
+      position: absolute; top: 7px; right: 7px; width: 28px; height: 28px;
       border: none; background: transparent; cursor: pointer; font-size: 18px;
       color: #d1d5db; line-height: 1; padding: 0;
     }
     .fav-btn.active { color: #f59e0b; }
 
     .compare-bar {
-      position: absolute; bottom: 0; left: 360px; right: 0; z-index: 750;
+      position: absolute; bottom: 0; left: 390px; right: 0; z-index: 750;
       background: var(--surface); border-top: 1px solid var(--border);
       padding: 10px 16px;
       display: none; align-items: center; justify-content: space-between;
@@ -168,9 +202,9 @@
     }
 
     .popup-content {
-      width: 310px;
+      width: 320px;
       max-width: calc(100vw - 64px);
-      max-height: 46vh;
+      max-height: 48vh;
       overflow-y: auto;
       overflow-x: hidden;
       padding-right: 22px;
@@ -205,7 +239,7 @@
 
     /* Модалки */
     .modal-overlay {
-      position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.4);
+      position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.45);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-overlay.visible { display: flex; }
@@ -214,6 +248,7 @@
       max-height: 85dvh; overflow-y: auto; padding: 20px; position: relative;
     }
     .modal h2 { margin: 0 0 12px; font-size: 18px; }
+    .modal h3 { margin: 16px 0 8px; font-size: 15px; }
     .modal-close {
       position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
       border: none; background: #f3f4f6; border-radius: 8px; font-size: 18px; cursor: pointer;
@@ -222,18 +257,14 @@
     .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
     .compare-table th { background: #f9fafb; font-weight: 600; }
 
-    .faq-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 9px 0; }
     .faq-item summary { font-weight: 600; cursor: pointer; font-size: 13px; }
-    .faq-item p { margin: 6px 0 0; font-size: 12px; color: #4b5563; line-height: 1.45; }
+    .faq-item p, .faq-item ul { margin: 6px 0 0; font-size: 12px; color: #4b5563; line-height: 1.45; }
+    .faq-item ul { padding-left: 18px; }
 
     .feedback-note {
-      font-size: 11px;
-      color: #6b7280;
-      line-height: 1.4;
-      margin: 0 0 8px;
-      padding: 8px 10px;
-      background: #f3f4f6;
-      border-radius: 6px;
+      font-size: 11px; color: #6b7280; line-height: 1.4; margin: 0 0 8px;
+      padding: 8px 10px; background: #f3f4f6; border-radius: 6px;
     }
 
     .feedback-form input, .feedback-form textarea {
@@ -243,6 +274,32 @@
     .feedback-form button {
       padding: 10px 16px; background: var(--accent); color: #fff; border: none;
       border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+
+    .quiz-question { margin-bottom: 12px; }
+    .quiz-question p { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+    .quiz-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .quiz-opt {
+      padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+      background: #fff; font-size: 12px; cursor: pointer; font-family: inherit;
+    }
+    .quiz-opt.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .fav-list-item {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+    }
+    .fav-actions { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .fav-actions button {
+      padding: 7px 12px; border: 1px solid var(--border); background: #fff;
+      border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #favModal, #favModal * { visibility: visible; }
+      #favModal { position: absolute; left: 0; top: 0; background: #fff; padding: 0; }
+      .modal-close, .fav-actions { display: none !important; }
     }
 
     /* Мобильная версия */
@@ -266,7 +323,7 @@
       .mobile-filters::-webkit-scrollbar { display: none; }
 
       .sidebar {
-        top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: 64dvh;
+        top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: 72dvh;
         border-right: none; border-radius: 16px 16px 0 0;
         box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.16);
         transform: translateY(calc(100% - 78px - env(safe-area-inset-bottom)));
@@ -275,7 +332,7 @@
       .sidebar.expanded { transform: translateY(0); }
       .sheet-handle { display: flex; justify-content: center; padding: 8px 0 4px; cursor: grab; flex-shrink: 0; }
       .sheet-pill { width: 40px; height: 4px; border-radius: 999px; background: #d1d5db; }
-      .sidebar-header { padding: 2px 16px 10px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+      .sidebar-header { padding: 2px 14px 8px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
       .desktop-title, .desktop-subtitle, .desktop-filters, .desktop-counter { display: none !important; }
       .mobile-sheet-title { display: block; }
       .sheet-toggle-btn {
@@ -286,21 +343,22 @@
       .sheet-toggle-btn svg { transition: transform 0.2s; }
       .sidebar.expanded .sheet-toggle-btn svg { transform: rotate(180deg); }
 
-      .search-box { padding: 6px 12px; }
+      .quick-actions { padding: 6px 12px; }
+      .filters-panel { padding: 6px 12px; gap: 6px; }
+      .search-box { padding: 6px 12px 0; }
       .interest-chips { padding: 6px 12px; }
       .list { padding: 8px 10px calc(20px + env(safe-area-inset-bottom)); }
-      .list-item { padding: 14px 12px; border-radius: 10px; margin-bottom: 8px; }
-      .item-name { font-size: 14px; }
-      .item-address { font-size: 12px; }
+      .list-item { padding: 12px; border-radius: 10px; margin-bottom: 7px; }
+      .item-name { font-size: 13.5px; }
 
       .sidebar.expanded ~ .map-wrap .map-controls { opacity: 0; pointer-events: none; }
       .map-controls { bottom: calc(90px + env(safe-area-inset-bottom)); }
       .compare-bar { left: 0; bottom: calc(64px + env(safe-area-inset-bottom)); }
 
       .popup-content {
-        width: 260px;
+        width: 265px;
         max-width: calc(100vw - 64px);
-        max-height: 40dvh;
+        max-height: 42dvh;
       }
     }
   </style>
@@ -314,9 +372,11 @@
           <span class="counter-pill" id="mobileCounter">0</span>
         </div>
         <div class="mobile-filters">
-          <button class="filter-btn active" type="button" data-filter="all">Все</button>
-          <button class="filter-btn" type="button" data-filter="university">Вузы</button>
-          <button class="filter-btn" type="button" data-filter="college">Колледжи</button>
+          <button class="filter-btn active" type="button" data-grade-filter="all">Все классы</button>
+          <button class="filter-btn" type="button" data-grade-filter="after_9">После 9</button>
+          <button class="filter-btn" type="button" data-grade-filter="after_11">После 11</button>
+          <button class="filter-btn" type="button" data-type-filter="university">Вузы</button>
+          <button class="filter-btn" type="button" data-type-filter="college">Колледжи</button>
         </div>
       </div>
     </div>
@@ -346,15 +406,45 @@
             </svg>
           </button>
         </div>
-        <p class="desktop-subtitle">2026/2027 · Нажмите на маркер или выберите в списке</p>
+        <p class="desktop-subtitle">2026/2027 · Выбери класс, интересы и район</p>
       </header>
+
+      <div class="quick-actions">
+        <button class="quick-btn quick-btn-accent" id="openQuizBtn" type="button">🧭 Не знаю, кем быть?</button>
+        <button class="quick-btn" id="openFavBtn" type="button">★ Избранное (<span id="favCount">0</span>)</button>
+        <button class="quick-btn" id="openHelpBtn" type="button">? Помощь и памятка</button>
+      </div>
 
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="Поиск: программист, повар, медсестра...">
       </div>
 
+      <div class="filters-panel">
+        <div class="filter-row desktop-filters">
+          <button class="filter-btn active" type="button" data-grade-filter="all">Все классы</button>
+          <button class="filter-btn" type="button" data-grade-filter="after_9">После 9</button>
+          <button class="filter-btn" type="button" data-grade-filter="after_11">После 11</button>
+        </div>
+
+        <div class="filter-row desktop-filters">
+          <button class="filter-btn active" type="button" data-type-filter="all">Все</button>
+          <button class="filter-btn" type="button" data-type-filter="university">Вузы</button>
+          <button class="filter-btn" type="button" data-type-filter="college">Колледжи</button>
+        </div>
+
+        <div class="filter-row">
+          <button class="toggle-chip" type="button" data-toggle="budget">Бюджет</button>
+          <button class="toggle-chip" type="button" data-toggle="dormitory">Общежитие</button>
+          <button class="toggle-chip" type="button" data-toggle="fulltime">Очно</button>
+        </div>
+
+        <select class="district-select" id="districtSelect" aria-label="Район города">
+          <option value="all">Все районы города</option>
+        </select>
+      </div>
+
       <div class="interest-chips" id="interestChips">
-        <button class="interest-chip" data-tag="it">IT и технологии</button>
+        <button class="interest-chip" data-tag="it">IT</button>
         <button class="interest-chip" data-tag="medicine">Медицина</button>
         <button class="interest-chip" data-tag="engineering">Инженерия</button>
         <button class="interest-chip" data-tag="economics">Экономика</button>
@@ -362,13 +452,22 @@
         <button class="interest-chip" data-tag="service">Сервис</button>
         <button class="interest-chip" data-tag="construction">Строительство</button>
         <button class="interest-chip" data-tag="transport">Транспорт</button>
+        <button class="interest-chip" data-tag="pedagogy">Педагогика</button>
+        <button class="interest-chip" data-tag="law">Право</button>
       </div>
 
-      <nav class="filters desktop-filters" aria-label="Фильтр учреждений">
-        <button class="filter-btn active" type="button" data-filter="all">Все</button>
-        <button class="filter-btn" type="button" data-filter="university">Вузы</button>
-        <button class="filter-btn" type="button" data-filter="college">Колледжи</button>
-      </nav>
+      <div class="interest-chips" id="examChips" style="border-top:0; padding-top:0;">
+        <button class="interest-chip" data-exam="russian">Русский</button>
+        <button class="interest-chip" data-exam="math">Математика</button>
+        <button class="interest-chip" data-exam="it">Информатика</button>
+        <button class="interest-chip" data-exam="physics">Физика</button>
+        <button class="interest-chip" data-exam="chemistry">Химия</button>
+        <button class="interest-chip" data-exam="biology">Биология</button>
+        <button class="interest-chip" data-exam="social">Общество</button>
+        <button class="interest-chip" data-exam="history">История</button>
+        <button class="interest-chip" data-exam="foreign">Ин. язык</button>
+        <button class="interest-chip" data-exam="literature">Литература</button>
+      </div>
 
       <div class="counter desktop-counter" id="counter"></div>
       <div class="list" id="institutionList"></div>
@@ -380,6 +479,7 @@
     </div>
   </div>
 
+  <!-- Модалка сравнения -->
   <div class="modal-overlay" id="compareModal">
     <div class="modal">
       <button class="modal-close" id="compareClose">×</button>
@@ -388,27 +488,86 @@
     </div>
   </div>
 
+  <!-- Мини-тест -->
+  <div class="modal-overlay" id="quizModal">
+    <div class="modal">
+      <button class="modal-close" id="quizClose">×</button>
+      <h2>Не знаешь, кем быть? Ответь на 3 вопроса</h2>
+      <div class="quiz-question" data-q="interest">
+        <p>1. Что тебе ближе?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-val="it">Техника и IT</button>
+          <button class="quiz-opt" data-val="medicine">Люди, здоровье, помощь</button>
+          <button class="quiz-opt" data-val="economics">Бизнес, цифры, право</button>
+          <button class="quiz-opt" data-val="creative">Творчество и дизайн</button>
+          <button class="quiz-opt" data-val="construction">Строительство, транспорт</button>
+        </div>
+      </div>
+      <div class="quiz-question" data-q="level">
+        <p>2. Сколько готов учиться?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-val="university">4–6 лет (вуз)</button>
+          <button class="quiz-opt" data-val="college">2–4 года (колледж)</button>
+          <button class="quiz-opt" data-val="any">Не важно</button>
+        </div>
+      </div>
+      <div class="quiz-question" data-q="condition">
+        <p>3. Что важно при поступлении?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-val="budget">Бюджетное место</button>
+          <button class="quiz-opt" data-val="dormitory">Общежитие</button>
+          <button class="quiz-opt" data-val="none">Не важно</button>
+        </div>
+      </div>
+      <button class="compare-btn" id="quizApply" type="button">Подобрать учреждения</button>
+    </div>
+  </div>
+
+  <!-- Избранное -->
+  <div class="modal-overlay" id="favModal">
+    <div class="modal">
+      <button class="modal-close" id="favClose">×</button>
+      <h2>Избранные учреждения</h2>
+      <div class="fav-actions">
+        <button id="copyFavBtn" type="button">Скопировать список</button>
+        <button id="printFavBtn" type="button">Распечатать</button>
+      </div>
+      <div id="favList"></div>
+    </div>
+  </div>
+
+  <!-- Помощь, памятка и форма вопроса -->
   <div class="modal-overlay" id="helpModal">
     <div class="modal">
       <button class="modal-close" id="helpClose">×</button>
       <h2>Помощь абитуриенту</h2>
+
       <details class="faq-item">
-        <summary>Когда начинается приём документов в 2026 году?</summary>
-        <p>В большинстве вузов и колледжей — с 20 июня. Вузы с творческими испытаниями принимают документы до 10–15 августа, остальные — до 15–25 августа. Точные даты смотрите на сайте учреждения.</p>
+        <summary>📅 Сроки приёма и документы (памятка)</summary>
+        <p><strong>Приём документов:</strong> обычно с 20 июня. В колледжи — до 15 августа (при наличии мест — до 25 ноября); в вузы с творческими/доп. испытаниями — до 10–15 августа, остальные — до 25 августа.</p>
+        <ul>
+          <li><strong>После 9 класса:</strong> аттестат об основном общем образовании, паспорт, СНИЛС, 4 фото 3×4, медсправка (для отдельных специальностей).</li>
+          <li><strong>После 11 класса:</strong> паспорт, аттестат, СНИЛС, результаты ЕГЭ (для вуза), 4 фото 3×4, медсправка (при необходимости).</li>
+          <li>Подать можно лично в приёмной комиссии, через сайт учреждения (Госуслуги / суперсервис) или по почте.</li>
+        </ul>
       </details>
+
       <details class="faq-item">
         <summary>Можно ли поступить в вуз после колледжа без ЕГЭ?</summary>
-        <p>Да, если вы поступаете на платное или на направления, где предусмотрены внутренние вступительные испытания. Для бюджетных мест обычно нужны ЕГЭ.</p>
+        <p>На платное или на направления с внутренними вступительными испытаниями — да. На бюджетные места вуза, как правило, нужны ЕГЭ.</p>
       </details>
+
       <details class="faq-item">
         <summary>Что такое КЦП?</summary>
-        <p>Контрольные цифры приёма — количество бюджетных мест, утверждённое государством на каждое направление.</p>
+        <p>Контрольные цифры приёма — количество бюджетных мест, выделенных государством на каждое направление.</p>
       </details>
+
       <details class="faq-item">
         <summary>Чем бакалавриат отличается от специалитета?</summary>
-        <p>Бакалавриат — 4 года, специалитет — 5–6 лет (медицина, инженерия). Дипломы обоих уровней дают высшее образование.</p>
+        <p>Бакалавриат — 4 года, специалитет — 5–6 лет (медицина, инженерия, некоторые творческие). Дипломы обоих уровней дают высшее образование.</p>
       </details>
-      <h3 style="margin-top:16px;font-size:15px;">Задать вопрос</h3>
+
+      <h3>Задать вопрос</h3>
       <p class="feedback-note">
         Ответ придёт на указанный вами контакт (Telegram, ВК или email).
         После отправки сайт можно закрыть — мы напишем вам напрямую.
@@ -430,10 +589,16 @@
     const typeLabels = { university: "Вуз", college: "Колледж / техникум" };
     const fundingLabels = { budget: "Бюджет", paid: "Платно", mixed: "Бюджет / платно" };
     const formLabels = { "full-time": "Очно", "part-time": "Заочно", mixed: "Очно / заочно" };
+    const admissionLabels = { after_9: "После 9 и 11", after_11: "После 11" };
     const tagLabels = {
       it: "IT", medicine: "Медицина", engineering: "Инженерия", economics: "Экономика",
       creative: "Творчество", service: "Сервис", construction: "Строительство",
       transport: "Транспорт", pedagogy: "Педагогика", law: "Право", agriculture: "Сельское хозяйство"
+    };
+    const examLabels = {
+      russian: "Русский", math: "Математика", it: "Информатика", physics: "Физика",
+      chemistry: "Химия", biology: "Биология", social: "Обществознание",
+      history: "История", foreign: "Ин. язык", literature: "Литература"
     };
 
     const sidebar = document.getElementById("sidebar");
@@ -447,6 +612,8 @@
     const mobileCounterEl = document.getElementById("mobileCounter");
     const searchInput = document.getElementById("searchInput");
     const interestChips = document.getElementById("interestChips");
+    const examChips = document.getElementById("examChips");
+    const districtSelect = document.getElementById("districtSelect");
     const compareBar = document.getElementById("compareBar");
     const compareCount = document.getElementById("compareCount");
     const compareOpen = document.getElementById("compareOpen");
@@ -455,23 +622,48 @@
     const compareClose = document.getElementById("compareClose");
     const helpModal = document.getElementById("helpModal");
     const helpClose = document.getElementById("helpClose");
+    const quizModal = document.getElementById("quizModal");
+    const quizClose = document.getElementById("quizClose");
+    const quizApply = document.getElementById("quizApply");
+    const favModal = document.getElementById("favModal");
+    const favClose = document.getElementById("favClose");
+    const favList = document.getElementById("favList");
+    const favCount = document.getElementById("favCount");
     const feedbackForm = document.getElementById("feedbackForm");
     const fbStatus = document.getElementById("fbStatus");
 
-    let currentFilter = "all";
+    let currentGrade = "all";
+    let currentType = "all";
     let currentTag = null;
+    let currentExams = new Set();
+    let currentDistrict = "all";
+    let toggles = { budget: false, dormitory: false, fulltime: false };
     let searchQuery = "";
     let map, clusterer;
     const placemarkById = new Map();
     const favorites = new Set(JSON.parse(localStorage.getItem("favorites") || "[]"));
     const compareSet = new Set();
+    const quizAnswers = {};
 
     function isMobile() { return window.innerWidth <= 768; }
     function escapeHtml(value) {
       return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
+    function saveFavorites() {
+      localStorage.setItem("favorites", JSON.stringify([...favorites]));
+      favCount.textContent = favorites.size;
+    }
 
-    function saveFavorites() { localStorage.setItem("favorites", JSON.stringify([...favorites])); }
+    // Заполнение районов
+    function initDistricts() {
+      const districts = [...new Set(INSTITUTIONS.map(i => i.district).filter(Boolean))].sort();
+      districts.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        districtSelect.appendChild(opt);
+      });
+    }
 
     window.toggleCompare = function(id, btn) {
       if (compareSet.has(id)) {
@@ -495,6 +687,10 @@
 
     function buildBalloonContent(inst) {
       const badges = [];
+      if (inst.admission) {
+        const adLabel = inst.admission.includes("after_9") ? "После 9 и 11" : "После 11";
+        badges.push(`<span class="badge badge-orange">${adLabel}</span>`);
+      }
       if (inst.funding) badges.push(`<span class="badge badge-blue">${fundingLabels[inst.funding] || escapeHtml(inst.funding)}</span>`);
       if (inst.study_form) badges.push(`<span class="badge">${formLabels[inst.study_form] || escapeHtml(inst.study_form)}</span>`);
       if (inst.places) badges.push(`<span class="badge">Мест: ${escapeHtml(inst.places)}</span>`);
@@ -518,7 +714,7 @@
       return `
         <div class="popup-content">
           <div class="popup-title">${escapeHtml(inst.name)}</div>
-          <div class="popup-type">${escapeHtml(typeLabels[inst.type] || inst.type)} · ${escapeHtml(inst.data_year || "")}</div>
+          <div class="popup-type">${escapeHtml(typeLabels[inst.type] || inst.type)} · ${escapeHtml(inst.district || "")} · ${escapeHtml(inst.data_year || "")}</div>
           ${inst.address ? `<div class="popup-address">${escapeHtml(inst.address)}</div>` : ""}
           <div class="popup-badges">${badges.join("")}</div>
           ${inst.exams ? `<div class="popup-info"><strong>Экзамены:</strong> ${escapeHtml(inst.exams)}</div>` : ""}
@@ -535,275 +731,4 @@
       `;
     }
 
-    function setSheetExpanded(expanded) {
-      sidebar.classList.toggle("expanded", expanded);
-      sheetToggleText.textContent = expanded ? "Свернуть" : "Развернуть";
-      if (map) setTimeout(() => map.container.fitToViewport(), 280);
-    }
-
-    function openInstitutionOnMap(inst) {
-      if (!map) return;
-      const lat = Number(inst.lat), lon = Number(inst.lon);
-      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
-
-      const placemark = placemarkById.get(inst.id);
-
-      if (isMobile()) {
-        setSheetExpanded(false);
-        setTimeout(() => {
-          map.setCenter([lat - 0.0018, lon], Math.max(map.getZoom(), 16), { duration: 250 });
-          if (placemark) placemark.balloon.open();
-        }, 280);
-      } else {
-        map.setCenter([lat, lon], Math.max(map.getZoom(), 16), { duration: 250 });
-        if (placemark) placemark.balloon.open();
-      }
-    }
-
-    function initMap() {
-      if (typeof ymaps === "undefined") {
-        document.getElementById("map").innerHTML = '<div style="padding:24px;color:#b91c1c;font-family:sans-serif;">Не удалось загрузить Яндекс Карты. Проверьте API-ключ.</div>';
-        return;
-      }
-      ymaps.ready(() => {
-        map = new ymaps.Map("map", {
-          center: [56.850, 53.210],
-          zoom: 12,
-          controls: []
-        }, {
-          minZoom: 11,
-          maxZoom: 17,
-          restrictMapArea: [[56.70, 52.95], [57.00, 53.50]],
-          balloonMaxWidth: 360,
-          balloonPanelMaxMapArea: 0,
-          balloonAutoPan: true
-        });
-
-        clusterer = new ymaps.Clusterer({
-          preset: "islands#invertedBlueClusterIcons",
-          groupByCoordinates: false,
-          clusterDisableClickZoom: false,
-          clusterOpenBalloonOnClick: true
-        });
-        map.geoObjects.add(clusterer);
-
-        map.balloon.events.add("open", () => {
-          if (isMobile() && sidebar.classList.contains("expanded")) {
-            setSheetExpanded(false);
-          }
-        });
-
-        document.getElementById("zoomIn").addEventListener("click", () => map.setZoom(Math.min(map.getZoom() + 1, 17), { duration: 200 }));
-        document.getElementById("zoomOut").addEventListener("click", () => map.setZoom(Math.max(map.getZoom() - 1, 11), { duration: 200 }));
-        document.getElementById("resetView").addEventListener("click", () => {
-          map.setCenter([56.850, 53.210], 12, { duration: 250 });
-          map.balloon.close();
-          if (isMobile()) setSheetExpanded(false);
-        });
-
-        render();
-      });
-    }
-
-    function matchesFilters(inst) {
-      if (currentFilter !== "all" && inst.type !== currentFilter) return false;
-      if (currentTag) {
-        const hasTag = (inst.tags && inst.tags.includes(currentTag)) ||
-          (inst.specialties && inst.specialties.some(s => s.tags && s.tags.includes(currentTag)));
-        if (!hasTag) return false;
-      }
-      if (searchQuery) {
-        const q = searchQuery.toLowerCase();
-        const inName = inst.name.toLowerCase().includes(q);
-        const inSpec = inst.specialties && inst.specialties.some(s => (s.name || "").toLowerCase().includes(q));
-        const inCareers = inst.careers && inst.careers.some(c => c.toLowerCase().includes(q));
-        const inTags = inst.tags && inst.tags.some(t => (tagLabels[t] || t).toLowerCase().includes(q));
-        if (!inName && !inSpec && !inCareers && !inTags) return false;
-      }
-      return true;
-    }
-
-    function render() {
-      if (!map) return;
-      clusterer.removeAll();
-      placemarkById.clear();
-      listContainer.replaceChildren();
-
-      const filtered = INSTITUTIONS.filter(matchesFilters);
-      counterEl.textContent = `Учреждений: ${filtered.length}`;
-      mobileCounterEl.textContent = filtered.length;
-      sheetSummary.textContent = `Список (${filtered.length})`;
-
-      const placemarks = [];
-      filtered.forEach(inst => {
-        const lat = Number(inst.lat), lon = Number(inst.lon);
-        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
-
-        const placemark = new ymaps.Placemark([lat, lon], {
-          balloonContentBody: buildBalloonContent(inst)
-        }, {
-          preset: inst.type === "university" ? "islands#blueCircleDotIcon" : "islands#blackCircleDotIcon"
-        });
-        placemarkById.set(inst.id, placemark);
-        placemarks.push(placemark);
-
-        const badges = [];
-        if (inst.funding) badges.push(`<span class="badge badge-blue">${fundingLabels[inst.funding] || ""}</span>`);
-        if (inst.study_form) badges.push(`<span class="badge">${formLabels[inst.study_form] || ""}</span>`);
-        if (inst.places) badges.push(`<span class="badge">Мест: ${escapeHtml(inst.places)}</span>`);
-        if (inst.tuition) badges.push(`<span class="badge">${escapeHtml(inst.tuition)}</span>`);
-        if (inst.dormitory !== undefined) badges.push(`<span class="badge ${inst.dormitory ? 'badge-green' : ''}">Общ: ${inst.dormitory ? 'да' : 'нет'}</span>`);
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "list-item";
-        btn.dataset.id = inst.id;
-        btn.innerHTML = `
-          <button class="fav-btn ${favorites.has(inst.id) ? 'active' : ''}" data-id="${inst.id}" aria-label="В избранное">★</button>
-          <span class="item-name">${escapeHtml(inst.name)}</span>
-          <div class="item-badges">
-            <span class="badge">${escapeHtml(typeLabels[inst.type] || inst.type)}</span>
-            ${badges.join("")}
-          </div>
-          ${inst.address ? `<span class="item-address">${escapeHtml(inst.address)}</span>` : ""}
-        `;
-        btn.addEventListener("click", (e) => {
-          if (e.target.classList.contains("fav-btn")) {
-            const id = e.target.dataset.id;
-            if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
-            saveFavorites();
-            e.target.classList.toggle("active", favorites.has(id));
-            return;
-          }
-          listContainer.querySelectorAll(".list-item").forEach(el => el.classList.remove("active"));
-          btn.classList.add("active");
-          openInstitutionOnMap(inst);
-        });
-        listContainer.appendChild(btn);
-      });
-      clusterer.add(placemarks);
-    }
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const filter = btn.dataset.filter;
-        currentFilter = filter;
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === filter));
-        render();
-      });
-    });
-
-    interestChips.querySelectorAll(".interest-chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        const tag = chip.dataset.tag;
-        if (currentTag === tag) {
-          currentTag = null;
-          chip.classList.remove("active");
-        } else {
-          currentTag = tag;
-          interestChips.querySelectorAll(".interest-chip").forEach(c => c.classList.remove("active"));
-          chip.classList.add("active");
-        }
-        render();
-      });
-    });
-
-    searchInput.addEventListener("input", (e) => { searchQuery = e.target.value.trim(); render(); });
-
-    sheetToggle.addEventListener("click", () => setSheetExpanded(!sidebar.classList.contains("expanded")));
-
-    let touchStartY = null;
-    function onTouchStart(e) { touchStartY = e.touches[0].clientY; }
-    function onTouchEnd(e) {
-      if (touchStartY === null) return;
-      const deltaY = touchStartY - e.changedTouches[0].clientY;
-      if (Math.abs(deltaY) > 30) setSheetExpanded(deltaY > 0);
-      touchStartY = null;
-    }
-    [sheetHandle, sheetHeader].forEach(el => {
-      el.addEventListener("touchstart", onTouchStart, { passive: true });
-      el.addEventListener("touchend", onTouchEnd, { passive: true });
-    });
-
-    compareOpen.addEventListener("click", () => {
-      const items = [...compareSet].map(id => INSTITUTIONS.find(i => i.id === id)).filter(Boolean);
-      if (!items.length) return;
-      const rows = [
-        ["Название", i => i.name],
-        ["Тип", i => typeLabels[i.type] || i.type],
-        ["Бюджет / платно", i => fundingLabels[i.funding] || i.funding],
-        ["Форма обучения", i => formLabels[i.study_form] || i.study_form],
-        ["Мест", i => i.places || "—"],
-        ["Стоимость", i => i.tuition || "—"],
-        ["Общежитие", i => i.dormitory ? "Да" : "Нет"],
-        ["Экзамены", i => i.exams || "—"],
-        ["Проходной балл", i => i.passing_score || "—"],
-        ["Специальности", i => (i.specialties || []).map(s => s.name).slice(0, 6).join(", ") + "..."],
-        ["Сайт", i => `<a href="${i.url}" target="_blank" rel="noopener">${i.url}</a>`]
-      ];
-      let html = `<table class="compare-table"><thead><tr><th>Параметр</th>${items.map(i => `<th>${escapeHtml(i.name)}</th>`).join("")}</tr></thead><tbody>`;
-      rows.forEach(([label, fn]) => {
-        html += `<tr><td><strong>${label}</strong></td>${items.map(i => `<td>${fn(i)}</td>`).join("")}</tr>`;
-      });
-      html += `</tbody></table>`;
-      compareContent.innerHTML = html;
-      compareModal.classList.add("visible");
-    });
-    compareClose.addEventListener("click", () => compareModal.classList.remove("visible"));
-    compareModal.addEventListener("click", (e) => { if (e.target === compareModal) compareModal.classList.remove("visible"); });
-
-    const helpBtn = document.createElement("button");
-    helpBtn.textContent = "?";
-    helpBtn.className = "map-control-btn";
-    helpBtn.style.cssText = "position:absolute;left:12px;bottom:96px;z-index:650;";
-    helpBtn.addEventListener("click", () => helpModal.classList.add("visible"));
-    document.querySelector(".map-wrap").appendChild(helpBtn);
-    helpClose.addEventListener("click", () => helpModal.classList.remove("visible"));
-    helpModal.addEventListener("click", (e) => { if (e.target === helpModal) helpModal.classList.remove("visible"); });
-
-    feedbackForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const payload = {
-        name: document.getElementById("fbName").value.trim(),
-        grade: document.getElementById("fbGrade").value.trim(),
-        contact: document.getElementById("fbContact").value.trim(),
-        question: document.getElementById("fbQuestion").value.trim()
-      };
-
-      if (!payload.question) {
-        fbStatus.textContent = "Введите вопрос.";
-        fbStatus.style.color = "#b91c1c";
-        return;
-      }
-      if (!payload.contact) {
-        fbStatus.textContent = "Укажите контакт, куда прислать ответ (Telegram, ВК или email).";
-        fbStatus.style.color = "#b91c1c";
-        return;
-      }
-
-      try {
-        const res = await fetch("/api/feedback", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          fbStatus.textContent = data.message || "Ошибка отправки.";
-          fbStatus.style.color = "#b91c1c";
-          return;
-        }
-        fbStatus.textContent = data.message || "Спасибо! Вопрос отправлен. Ответ придёт на указанный контакт.";
-        fbStatus.style.color = "#10b981";
-        feedbackForm.reset();
-      } catch {
-        fbStatus.textContent = "Ошибка отправки. Попробуйте позже.";
-        fbStatus.style.color = "#b91c1c";
-      }
-    });
-
-    window.addEventListener("resize", () => { if (map) map.container.fitToViewport(); });
-    initMap();
-  </script>
-</body>
-</html>
+    function setSheetExpanded(
