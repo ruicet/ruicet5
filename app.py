@@ -3,9 +3,11 @@ import os
 from pathlib import Path
 from flask import Flask, jsonify, render_template, request, abort
 
-app = Flask(__name__)
+BASE_DIR = Path(__file__).parent
+DATA_FILE = BASE_DIR / "data" / "institutions.json"
+TEMPLATE_DIR = BASE_DIR / "templates"
 
-DATA_FILE = Path(__file__).parent / "data" / "institutions.json"
+app = Flask(__name__, template_folder=str(TEMPLATE_DIR))
 
 
 def load_institutions():
@@ -18,21 +20,23 @@ def load_institutions():
 
 @app.route("/")
 def index():
+    template_path = TEMPLATE_DIR / "index.html"
+    if not template_path.exists():
+        return jsonify({
+            "error": "template_not_found",
+            "message": f"Файл не найден: {template_path}. Убедитесь, что в репозитории есть папка templates с файлом index.html"
+        }), 500
     try:
         institutions = load_institutions()
         return render_template("index.html", institutions=institutions)
     except json.JSONDecodeError as exc:
-        app.logger.error("JSONDecodeError в institutions.json: %s", exc)
         return jsonify({
             "error": "invalid_json",
-            "message": f"Ошибка в data/institutions.json: {exc.msg} (строка {exc.lineno}, колонка {exc.colno})"
+            "message": f"Ошибка в data/institutions.json: {exc.msg} (строка {exc.lineno})"
         }), 500
     except Exception as exc:
         app.logger.exception("Ошибка загрузки данных")
-        return jsonify({
-            "error": "internal_error",
-            "message": f"Ошибка загрузки данных: {exc}"
-        }), 500
+        return jsonify({"error": "internal_error", "message": str(exc)}), 500
 
 
 @app.route("/api/institutions")
@@ -44,10 +48,10 @@ def api_institutions():
 
     type_filter = request.args.get("type")
     if type_filter is not None:
-        if type_filter not in {"university", "college", "other"}:
+        if type_filter not in {"university", "college"}:
             return jsonify({
                 "error": "invalid_type",
-                "message": "Параметр type должен быть 'university', 'college' или 'other'"
+                "message": "Параметр type должен быть 'university' или 'college'"
             }), 400
         institutions = [i for i in institutions if i.get("type") == type_filter]
 
@@ -62,20 +66,6 @@ def api_institutions():
         institutions = [i for i in institutions if q_lower in i.get("name", "").lower()]
 
     return jsonify(institutions)
-
-
-@app.route("/api/institutions/<institution_id>")
-def api_institution(institution_id):
-    if not isinstance(institution_id, str) or not institution_id.strip():
-        abort(400)
-    institutions = load_institutions()
-    found = next((i for i in institutions if i.get("id") == institution_id), None)
-    if found is None:
-        return jsonify({
-            "error": "not_found",
-            "message": f"Учреждение с id={institution_id!r} не найдено"
-        }), 404
-    return jsonify(found)
 
 
 @app.route("/healthz")
