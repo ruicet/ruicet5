@@ -2,16 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#fafafa">
-  <title>Учебные заведения Ижевска — Яндекс Карта</title>
+  <title>Учебные заведения Ижевска — 2026/2027</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Яндекс JS API v2.1. Замените YOUR_YANDEX_API_KEY на свой ключ -->
-  <script src="https://api-maps.yandex.ru/2.1/?apikey=0a9a8950-10aa-4f05-828b-249772462a08&lang=ru_RU"></script>
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=Y0a9a8950-10aa-4f05-828b-249772462a08&lang=ru_RU"></script>
 
   <style>
     :root {
@@ -22,198 +21,483 @@
       --muted: #6b7280;
       --border: #e5e7eb;
       --badge-bg: #f3f4f6;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      --green: #10b981;
+      --orange: #f59e0b;
     }
-
-    * { box-sizing: border-box; }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%;
-      background: var(--bg); color: var(--text);
+      margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
+      overflow: hidden; background: var(--bg); color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
+      -webkit-font-smoothing: antialiased; overscroll-behavior: none;
     }
+    .app { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
 
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
-      width: 100%; height: 100dvh;
+    .map-wrap { position: absolute; inset: 0; z-index: 1; }
+    #map { width: 100%; height: 100%; background: #e5e7eb; }
+
+    .map-controls {
+      position: absolute; right: 12px; bottom: 96px; z-index: 650;
+      display: flex; flex-direction: column; gap: 8px; transition: opacity 0.2s, transform 0.2s;
     }
+    .map-control-btn {
+      width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
+      color: var(--text); font-size: 20px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: var(--shadow); user-select: none;
+    }
+    .map-control-btn:active { transform: scale(0.95); background: #f3f4f6; }
+
+    .mobile-topbar { display: none; }
 
     .sidebar {
-      display: flex; flex-direction: column;
-      overflow: hidden; background: var(--surface);
-      border-right: 1px solid var(--border);
+      position: absolute; top: 0; left: 0; bottom: 0; width: 360px; z-index: 700;
+      background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
     }
+    .sheet-handle { display: none; }
 
     .sidebar-header { padding: 20px 20px 14px; border-bottom: 1px solid var(--border); }
-    .sidebar-header h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
-    .sidebar-header p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .header-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .desktop-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+    .mobile-sheet-title { display: none; font-size: 15px; font-weight: 700; }
+    .sheet-toggle-btn { display: none; }
+    .desktop-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+    .search-box { padding: 8px 16px; border-bottom: 1px solid var(--border); }
+    .search-box input {
+      width: 100%; padding: 8px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font: inherit; font-size: 13px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+
+    .interest-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px;
+      border-bottom: 1px solid var(--border); overflow-x: auto;
+    }
+    .interest-chip {
+      padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px;
+      background: #fff; color: var(--text); font-size: 11px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .interest-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .filters {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      padding: 10px 16px; border-bottom: 1px solid var(--border);
+      display: flex; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--border);
+      overflow-x: auto; scrollbar-width: none;
     }
+    .filters::-webkit-scrollbar { display: none; }
     .filter-btn {
-      padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px;
+      padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px;
       background: #fff; color: var(--text); font: inherit; font-size: 12px;
-      font-weight: 600; cursor: pointer;
+      font-weight: 600; white-space: nowrap; cursor: pointer; flex-shrink: 0;
     }
     .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .counter { padding: 8px 20px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); }
 
-    .list { flex: 1; min-height: 0; overflow-y: auto; padding: 6px; }
+    .list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 8px calc(16px + env(safe-area-inset-bottom)); }
 
     .list-item {
-      display: block; width: 100%; margin: 0 0 4px; padding: 10px 12px;
-      border: 1px solid transparent; border-radius: 4px; background: transparent;
-      color: var(--text); text-align: left; font: inherit; cursor: pointer;
+      display: block; width: 100%; margin: 0 0 6px; padding: 12px;
+      border: 1px solid var(--border); border-radius: 8px;
+      background: #fff; color: var(--text); text-align: left; font: inherit;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+      position: relative;
     }
-    .list-item:hover { background: #f3f4f6; }
+    .list-item:hover { background: #f9fafb; }
     .list-item.active { background: #eff6ff; border-color: var(--accent); }
 
-    .item-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; }
-    .item-meta { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.35; }
-    .item-address { display: block; margin-top: 4px; color: #4b5563; font-size: 11px; line-height: 1.35; }
+    .item-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; padding-right: 30px; }
+    .item-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .badge {
+      display: inline-block; padding: 2px 6px; border-radius: 4px;
+      background: var(--badge-bg); color: #374151; font-size: 10px; font-weight: 600;
+    }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .item-address { display: block; margin-top: 6px; color: #4b5563; font-size: 11px; line-height: 1.35; }
 
-    .map-wrap { position: relative; min-width: 0; min-height: 0; height: 100%; }
-    #map { width: 100%; height: 100%; background: #e5e7eb; }
+    .fav-btn {
+      position: absolute; top: 8px; right: 8px; width: 28px; height: 28px;
+      border: none; background: transparent; cursor: pointer; font-size: 18px;
+      color: #d1d5db; line-height: 1; padding: 0;
+    }
+    .fav-btn.active { color: #f59e0b; }
 
-    /* Яндекс балун */
-    .ymaps-2-1-79-balloon__content { font-family: Inter, sans-serif !important; font-size: 13px; line-height: 1.45; }
-    .ymaps-2-1-79-balloon__layout { border-radius: 6px !important; }
-    .popup-title { font-weight: 700; font-size: 14px; margin: 0 0 4px; }
+    .compare-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 750;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: none; align-items: center; justify-content: space-between;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
+    }
+    .compare-bar.visible { display: flex; }
+    .compare-bar span { font-size: 13px; font-weight: 600; }
+    .compare-btn {
+      padding: 8px 16px; background: var(--accent); color: #fff; border: none;
+      border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+
+    /* Балун Яндекс Карт */
+    .popup-title { font-weight: 700; font-size: 15px; margin: 0 0 4px; line-height: 1.3; }
     .popup-type { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; margin-bottom: 4px; }
     .popup-address { color: #4b5563; font-size: 12px; margin: 4px 0 8px; }
-    .popup-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
-    .badge { padding: 2px 6px; border-radius: 4px; background: var(--badge-bg); color: #374151; font-size: 11px; font-weight: 500; }
+    .popup-badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 10px; }
+    .popup-info { font-size: 12px; color: #374151; margin: 4px 0; line-height: 1.4; }
+    .popup-info strong { font-weight: 600; }
     .popup-specialties { margin: 6px 0 0; padding: 0; list-style: none; }
-    .popup-specialties li { position: relative; padding-left: 12px; margin-bottom: 4px; font-size: 12px; color: #374151; }
-    .popup-specialties li::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
-    .popup-duration { margin-left: 4px; color: var(--muted); font-size: 10px; }
-    .popup-link { display: inline-block; margin-top: 8px; color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; }
+    .popup-specialties li { position: relative; padding-left: 12px; margin-bottom: 4px; font-size: 12px; color: #374151; line-height: 1.35; }
+    .popup-specialties li::before { content: ""; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+    .popup-duration { margin-left: 4px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .popup-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .popup-link { color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; }
 
-    /* Мобильная версия: переключение вкладок */
-    .mobile-tabs { display: none; }
+    /* Модалки */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.4);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.visible { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 12px; max-width: 700px; width: 100%;
+      max-height: 85dvh; overflow-y: auto; padding: 20px; position: relative;
+    }
+    .modal h2 { margin: 0 0 12px; font-size: 18px; }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+      border: none; background: #f3f4f6; border-radius: 8px; font-size: 18px;
+      cursor: pointer;
+    }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+    .compare-table th { background: #f9fafb; font-weight: 600; }
+
+    .faq-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .faq-item summary { font-weight: 600; cursor: pointer; font-size: 13px; }
+    .faq-item p { margin: 6px 0 0; font-size: 12px; color: #4b5563; line-height: 1.45; }
+
+    .feedback-form input, .feedback-form textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font: inherit; font-size: 13px; margin-bottom: 8px;
+    }
+    .feedback-form button {
+      padding: 10px 16px; background: var(--accent); color: #fff; border: none;
+      border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+
     @media (max-width: 768px) {
-      .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-      .sidebar { display: none; border-right: 0; }
-      .sidebar.active { display: flex; }
-      .map-wrap { display: none; }
-      .map-wrap.active { display: block; }
-      .mobile-tabs {
-        display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
-        background: #fff; border-top: 1px solid var(--border);
+      .mobile-topbar {
+        display: block; position: absolute; top: 0; left: 0; right: 0; z-index: 600;
+        padding: calc(8px + env(safe-area-inset-top)) 10px 8px; pointer-events: none;
       }
-      .mobile-tab {
-        flex: 1; padding: 12px; text-align: center; font-size: 13px; font-weight: 600;
-        background: transparent; border: 0; cursor: pointer;
+      .topbar-card {
+        pointer-events: auto; background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(229, 231, 235, 0.9); border-radius: 12px;
+        padding: 8px 12px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
       }
-      .mobile-tab.active { color: var(--accent); border-top: 2px solid var(--accent); }
-      .sidebar, .map-wrap { height: calc(100dvh - 48px); }
+      .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .topbar-title { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .counter-pill { padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: var(--accent); font-size: 11px; font-weight: 700; flex-shrink: 0; }
+      .mobile-filters { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+      .mobile-filters::-webkit-scrollbar { display: none; }
+
+      .sidebar {
+        top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: 64dvh;
+        border-right: none; border-radius: 16px 16px 0 0;
+        box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.16);
+        transform: translateY(calc(100% - 78px - env(safe-area-inset-bottom)));
+        transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform;
+      }
+      .sidebar.expanded { transform: translateY(0); }
+      .sheet-handle { display: flex; justify-content: center; padding: 8px 0 4px; cursor: grab; flex-shrink: 0; }
+      .sheet-pill { width: 40px; height: 4px; border-radius: 999px; background: #d1d5db; }
+      .sidebar-header { padding: 2px 16px 10px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+      .desktop-title, .desktop-subtitle, .desktop-filters, .desktop-counter { display: none !important; }
+      .mobile-sheet-title { display: block; }
+      .sheet-toggle-btn {
+        display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px;
+        border-radius: 8px; border: 1px solid var(--border); background: #f9fafb;
+        color: var(--text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+      }
+      .sheet-toggle-btn svg { transition: transform 0.2s; }
+      .sidebar.expanded .sheet-toggle-btn svg { transform: rotate(180deg); }
+
+      .search-box { padding: 6px 12px; }
+      .interest-chips { padding: 6px 12px; }
+      .list { padding: 8px 10px calc(20px + env(safe-area-inset-bottom)); }
+      .list-item { padding: 14px 12px; border-radius: 10px; margin-bottom: 8px; }
+      .item-name { font-size: 14px; }
+      .item-address { font-size: 12px; }
+
+      .sidebar.expanded ~ .map-wrap .map-controls { opacity: 0; pointer-events: none; }
+      .map-controls { bottom: calc(90px + env(safe-area-inset-bottom)); }
+      .compare-bar { bottom: calc(64px + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
 <body>
-  <div class="layout">
+  <div class="app">
+    <!-- Мобильная верхняя панель -->
+    <div class="mobile-topbar">
+      <div class="topbar-card">
+        <div class="topbar-row">
+          <h1 class="topbar-title">Учебные заведения Ижевска</h1>
+          <span class="counter-pill" id="mobileCounter">0</span>
+        </div>
+        <div class="mobile-filters">
+          <button class="filter-btn active" type="button" data-filter="all">Все</button>
+          <button class="filter-btn" type="button" data-filter="university">Вузы</button>
+          <button class="filter-btn" type="button" data-filter="college">Колледжи</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Карта -->
+    <div class="map-wrap">
+      <div id="map"></div>
+      <div class="map-controls" aria-label="Управление картой">
+        <button class="map-control-btn" id="zoomIn" type="button" aria-label="Приблизить">+</button>
+        <button class="map-control-btn" id="zoomOut" type="button" aria-label="Отдалить">−</button>
+        <button class="map-control-btn" id="resetView" type="button" aria-label="Сбросить вид">⌖</button>
+      </div>
+    </div>
+
+    <!-- Сайдбар / Нижняя шторка -->
     <aside class="sidebar" id="sidebar">
-      <header class="sidebar-header">
-        <h1>Учебные заведения Ижевска</h1>
-        <p>Яндекс Карта. Нажмите на маркер или выберите в списке.</p>
+      <div class="sheet-handle" id="sheetHandle" aria-label="Потяните, чтобы развернуть список">
+        <span class="sheet-pill"></span>
+      </div>
+
+      <header class="sidebar-header" id="sheetHeader">
+        <div class="header-title-row">
+          <h1 class="desktop-title">Учебные заведения Ижевска</h1>
+          <span class="mobile-sheet-title" id="sheetSummary">Список</span>
+          <button class="sheet-toggle-btn" id="sheetToggle" type="button">
+            <span id="sheetToggleText">Развернуть</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
+        </div>
+        <p class="desktop-subtitle">2026/2027 · Нажмите на маркер или выберите в списке</p>
       </header>
-      <nav class="filters">
-        <button class="filter-btn active" data-filter="all">Все</button>
-        <button class="filter-btn" data-filter="university">Вузы</button>
-        <button class="filter-btn" data-filter="college">Колледжи</button>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Поиск: программист, повар, медсестра...">
+      </div>
+
+      <div class="interest-chips" id="interestChips">
+        <button class="interest-chip" data-tag="it">IT и технологии</button>
+        <button class="interest-chip" data-tag="medicine">Медицина</button>
+        <button class="interest-chip" data-tag="engineering">Инженерия</button>
+        <button class="interest-chip" data-tag="economics">Экономика</button>
+        <button class="interest-chip" data-tag="creative">Творчество</button>
+        <button class="interest-chip" data-tag="service">Сервис</button>
+        <button class="interest-chip" data-tag="construction">Строительство</button>
+        <button class="interest-chip" data-tag="transport">Транспорт</button>
+      </div>
+
+      <nav class="filters desktop-filters" aria-label="Фильтр учреждений">
+        <button class="filter-btn active" type="button" data-filter="all">Все</button>
+        <button class="filter-btn" type="button" data-filter="university">Вузы</button>
+        <button class="filter-btn" type="button" data-filter="college">Колледжи</button>
       </nav>
-      <div class="counter" id="counter"></div>
+
+      <div class="counter desktop-counter" id="counter"></div>
       <div class="list" id="institutionList"></div>
     </aside>
 
-    <main class="map-wrap active" id="mapWrap">
-      <div id="map"></div>
-    </main>
+    <!-- Панель сравнения -->
+    <div class="compare-bar" id="compareBar">
+      <span id="compareCount">Выбрано: 0</span>
+      <button class="compare-btn" id="compareOpen">Сравнить</button>
+    </div>
   </div>
 
-  <div class="mobile-tabs">
-    <button class="mobile-tab active" data-tab="map">Карта</button>
-    <button class="mobile-tab" data-tab="list">Список</button>
+  <!-- Модалка сравнения -->
+  <div class="modal-overlay" id="compareModal">
+    <div class="modal">
+      <button class="modal-close" id="compareClose">×</button>
+      <h2>Сравнение учреждений</h2>
+      <div id="compareContent"></div>
+    </div>
+  </div>
+
+  <!-- Модалка FAQ и обратной связи -->
+  <div class="modal-overlay" id="helpModal">
+    <div class="modal">
+      <button class="modal-close" id="helpClose">×</button>
+      <h2>Помощь абитуриенту</h2>
+      <details class="faq-item">
+        <summary>Когда начинается приём документов в 2026 году?</summary>
+        <p>В большинстве вузов и колледжей — с 20 июня. Вузы с творческими испытаниями принимают документы до 10–15 августа, остальные — до 15–25 августа. Точные даты смотрите на сайте учреждения.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Можно ли поступить в вуз после колледжа без ЕГЭ?</summary>
+        <p>Да, если вы поступаете на платное или на направления, где предусмотрены внутренние вступительные испытания. Для бюджетных мест обычно нужны ЕГЭ.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Что такое КЦП?</summary>
+        <p>Контрольные цифры приёма — количество бюджетных мест, утверждённое государством на каждое направление.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Чем бакалавриат отличается от специалитета?</summary>
+        <p>Бакалавриат — 4 года, специалитет — 5–6 лет (медицина, инженерия). Дипломы обоих уровней дают высшее образование.</p>
+      </details>
+      <h3 style="margin-top:16px;font-size:15px;">Задать вопрос</h3>
+      <form class="feedback-form" id="feedbackForm">
+        <input type="text" id="fbName" placeholder="Ваше имя (необязательно)">
+        <input type="text" id="fbGrade" placeholder="Класс / после 9 или 11">
+        <textarea id="fbQuestion" rows="3" placeholder="Ваш вопрос..." required></textarea>
+        <button type="submit">Отправить</button>
+        <p id="fbStatus" style="font-size:12px;margin-top:6px;color:var(--green);"></p>
+      </form>
+    </div>
   </div>
 
   <script>
     const INSTITUTIONS = {{ institutions | tojson }};
+
     const typeLabels = { university: "Вуз", college: "Колледж / техникум" };
     const fundingLabels = { budget: "Бюджет", paid: "Платно", mixed: "Бюджет / платно" };
     const formLabels = { "full-time": "Очно", "part-time": "Заочно", mixed: "Очно / заочно" };
+    const tagLabels = {
+      it: "IT", medicine: "Медицина", engineering: "Инженерия", economics: "Экономика",
+      creative: "Творчество", service: "Сервис", construction: "Строительство",
+      transport: "Транспорт", pedagogy: "Педагогика", law: "Право", agriculture: "Сельское хозяйство"
+    };
 
     const sidebar = document.getElementById("sidebar");
-    const mapWrap = document.getElementById("mapWrap");
+    const sheetToggle = document.getElementById("sheetToggle");
+    const sheetToggleText = document.getElementById("sheetToggleText");
+    const sheetHandle = document.getElementById("sheetHandle");
+    const sheetHeader = document.getElementById("sheetHeader");
+    const sheetSummary = document.getElementById("sheetSummary");
     const listContainer = document.getElementById("institutionList");
     const counterEl = document.getElementById("counter");
+    const mobileCounterEl = document.getElementById("mobileCounter");
+    const searchInput = document.getElementById("searchInput");
+    const interestChips = document.getElementById("interestChips");
+    const compareBar = document.getElementById("compareBar");
+    const compareCount = document.getElementById("compareCount");
+    const compareOpen = document.getElementById("compareOpen");
+    const compareModal = document.getElementById("compareModal");
+    const compareContent = document.getElementById("compareContent");
+    const compareClose = document.getElementById("compareClose");
+    const helpModal = document.getElementById("helpModal");
+    const helpClose = document.getElementById("helpClose");
+    const feedbackForm = document.getElementById("feedbackForm");
+    const fbStatus = document.getElementById("fbStatus");
 
     let currentFilter = "all";
+    let currentTag = null;
+    let searchQuery = "";
     let map, clusterer;
     const placemarkById = new Map();
+    const favorites = new Set(JSON.parse(localStorage.getItem("favorites") || "[]"));
+    const compareSet = new Set();
 
+    function isMobile() { return window.innerWidth <= 768; }
     function escapeHtml(value) {
       return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
+    function saveFavorites() { localStorage.setItem("favorites", JSON.stringify([...favorites])); }
+
     function buildBalloonContent(inst) {
       const badges = [];
-      if (inst.funding) badges.push(`<span class="badge">${fundingLabels[inst.funding] || inst.funding}</span>`);
-      if (inst.study_form) badges.push(`<span class="badge">${formLabels[inst.study_form] || inst.study_form}</span>`);
+      if (inst.funding) badges.push(`<span class="badge badge-blue">${fundingLabels[inst.funding] || escapeHtml(inst.funding)}</span>`);
+      if (inst.study_form) badges.push(`<span class="badge">${formLabels[inst.study_form] || escapeHtml(inst.study_form)}</span>`);
       if (inst.places) badges.push(`<span class="badge">Мест: ${escapeHtml(inst.places)}</span>`);
-      if (inst.tuition) {badges.push(`<span class="badge">${escapeHtml(inst.tuition)}</span>`);
-      }
+      if (inst.tuition) badges.push(`<span class="badge">${escapeHtml(inst.tuition)}</span>`);
+      if (inst.dormitory !== undefined) badges.push(`<span class="badge ${inst.dormitory ? 'badge-green' : ''}">Общежитие: ${inst.dormitory ? 'да' : 'нет'}</span>`);
 
       const specialties = Array.isArray(inst.specialties)
         ? inst.specialties.map(s => {
             if (typeof s === "string") return `<li>${escapeHtml(s)}</li>`;
-            return `<li>${escapeHtml(s.name)} <span class="popup-duration">${escapeHtml(s.duration || "")}</span></li>`;
+            return `<li>${escapeHtml(s.name)}<span class="popup-duration">${escapeHtml(s.duration || "")}</span></li>`;
           }).join("")
         : "";
 
-      const site = inst.url ? `<a class="popup-link" href="${escapeHtml(inst.url)}" target="_blank" rel="noopener">Официальный сайт →</a>` : "";
+      const siteLink = inst.url ? `<a class="popup-link" href="${escapeHtml(inst.url)}" target="_blank" rel="noopener noreferrer">Официальный сайт →</a>` : "";
+      const yandexLink = Number.isFinite(Number(inst.lat)) && Number.isFinite(Number(inst.lon))
+        ? `<a class="popup-link" href="https://yandex.ru/maps/?pt=${inst.lon},${inst.lat}&z=16&l=map" target="_blank" rel="noopener noreferrer">Открыть в Яндекс.Картах →</a>` : "";
 
       return `
         <div class="popup-title">${escapeHtml(inst.name)}</div>
-        <div class="popup-type">${escapeHtml(typeLabels[inst.type] || inst.type)}</div>
+        <div class="popup-type">${escapeHtml(typeLabels[inst.type] || inst.type)} · ${inst.data_year || ""}</div>
         ${inst.address ? `<div class="popup-address">${escapeHtml(inst.address)}</div>` : ""}
         <div class="popup-badges">${badges.join("")}</div>
+        ${inst.exams ? `<div class="popup-info"><strong>Экзамены:</strong> ${escapeHtml(inst.exams)}</div>` : ""}
+        ${inst.passing_score ? `<div class="popup-info"><strong>Проходной балл:</strong> ${escapeHtml(inst.passing_score)}</div>` : ""}
+        ${inst.careers ? `<div class="popup-info"><strong>Кем работать:</strong> ${inst.careers.map(escapeHtml).join(", ")}</div>` : ""}
         ${specialties ? `<ul class="popup-specialties">${specialties}</ul>` : ""}
-        ${site}
+        <div class="popup-links">${siteLink}${yandexLink}</div>
       `;
+    }
+
+    function setSheetExpanded(expanded) {
+      sidebar.classList.toggle("expanded", expanded);
+      sheetToggleText.textContent = expanded ? "Свернуть" : "Развернуть";
+      if (map) setTimeout(() => map.container.fitToViewport(), 280);
+    }
+
+    function openInstitutionOnMap(inst) {
+      if (!map) return;
+      const lat = Number(inst.lat), lon = Number(inst.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+      if (isMobile()) setSheetExpanded(false);
+      const targetLat = isMobile() ? lat - 0.0022 : lat;
+      map.setCenter([targetLat, lon], Math.max(map.getZoom(), 16), { duration: 250 });
+      const placemark = placemarkById.get(inst.id);
+      if (placemark) placemark.balloon.open();
     }
 
     function initMap() {
       if (typeof ymaps === "undefined") {
-        document.getElementById("map").innerHTML =
-          '<div style="padding:20px;color:#b91c1c;">Не удалось загрузить Яндекс Карты. Проверьте API-ключ.</div>';
+        document.getElementById("map").innerHTML = '<div style="padding:24px;color:#b91c1c;font-family:sans-serif;">Не удалось загрузить Яндекс Карты.</div>';
         return;
       }
-
       ymaps.ready(() => {
-        map = new ymaps.Map("map", {
-          center: [56.850, 53.210],
-          zoom: 12,
-          controls: ["zoomControl", "fullscreenControl"]
-        }, {
-          minZoom: 11,
-          maxZoom: 17,
-          restrictMapArea: [[56.70, 52.95], [57.00, 53.50]]
+        map = new ymaps.Map("map", { center: [56.850, 53.210], zoom: 12, controls: [] }, {
+          minZoom: 11, maxZoom: 17,
+          restrictMapArea: [[56.70, 52.95], [57.00, 53.50]],
+          balloonMaxWidth: 300
         });
-
         clusterer = new ymaps.Clusterer({
           preset: "islands#invertedBlueClusterIcons",
-          groupByCoordinates: false,
-          clusterDisableClickZoom: false,
-          clusterOpenBalloonOnClick: true
+          groupByCoordinates: false, clusterDisableClickZoom: false,
+          clusterOpenBalloonOnClick: true, clusterBalloonMaxWidth: 300
         });
-
         map.geoObjects.add(clusterer);
+        map.balloon.events.add("open", () => { if (isMobile() && sidebar.classList.contains("expanded")) setSheetExpanded(false); });
+        document.getElementById("zoomIn").addEventListener("click", () => map.setZoom(Math.min(map.getZoom() + 1, 17), { duration: 200 }));
+        document.getElementById("zoomOut").addEventListener("click", () => map.setZoom(Math.max(map.getZoom() - 1, 11), { duration: 200 }));
+        document.getElementById("resetView").addEventListener("click", () => { map.setCenter([56.850, 53.210], 12, { duration: 250 }); map.balloon.close(); if (isMobile()) setSheetExpanded(false); });
         render();
       });
+    }
+
+    function matchesFilters(inst) {
+      if (currentFilter !== "all" && inst.type !== currentFilter) return false;
+      if (currentTag) {
+        const hasTag = (inst.tags && inst.tags.includes(currentTag)) ||
+          (inst.specialties && inst.specialties.some(s => s.tags && s.tags.includes(currentTag)));
+        if (!hasTag) return false;
+      }
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        const inName = inst.name.toLowerCase().includes(q);
+        const inSpec = inst.specialties && inst.specialties.some(s => (s.name || "").toLowerCase().includes(q));
+        const inCareers = inst.careers && inst.careers.some(c => c.toLowerCase().includes(q));
+        const inTags = inst.tags && inst.tags.some(t => (tagLabels[t] || t).toLowerCase().includes(q));
+        if (!inName && !inSpec && !inCareers && !inTags) return false;
+      }
+      return true;
     }
 
     function render() {
@@ -222,75 +506,182 @@
       placemarkById.clear();
       listContainer.replaceChildren();
 
-      const filtered = INSTITUTIONS.filter(i => currentFilter === "all" || i.type === currentFilter);
+      const filtered = INSTITUTIONS.filter(matchesFilters);
       counterEl.textContent = `Учреждений: ${filtered.length}`;
+      mobileCounterEl.textContent = filtered.length;
+      sheetSummary.textContent = `Список (${filtered.length})`;
 
       const placemarks = [];
-
       filtered.forEach(inst => {
         const lat = Number(inst.lat), lon = Number(inst.lon);
         if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
 
-        const color = inst.type === "university" ? "#2563EB" : "#111827";
-        const placemark = new ymaps.Placemark([lat, lon], {
-          balloonContentBody: buildBalloonContent(inst)
-        }, {
+        const placemark = new ymaps.Placemark([lat, lon], { balloonContentBody: buildBalloonContent(inst) }, {
           preset: inst.type === "university" ? "islands#blueCircleDotIcon" : "islands#blackCircleDotIcon"
         });
-
         placemarkById.set(inst.id, placemark);
         placemarks.push(placemark);
+
+        const badges = [];
+        if (inst.funding) badges.push(`<span class="badge badge-blue">${fundingLabels[inst.funding] || ""}</span>`);
+        if (inst.study_form) badges.push(`<span class="badge">${formLabels[inst.study_form] || ""}</span>`);
+        if (inst.places) badges.push(`<span class="badge">Мест: ${escapeHtml(inst.places)}</span>`);
+        if (inst.tuition) badges.push(`<span class="badge">${escapeHtml(inst.tuition)}</span>`);
+        if (inst.dormitory !== undefined) badges.push(`<span class="badge ${inst.dormitory ? 'badge-green' : ''}">Общежитие: ${inst.dormitory ? 'да' : 'нет'}</span>`);
 
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "list-item";
+        btn.dataset.id = inst.id;
         btn.innerHTML = `
+          <button class="fav-btn ${favorites.has(inst.id) ? 'active' : ''}" data-id="${inst.id}" aria-label="В избранное">★</button>
           <span class="item-name">${escapeHtml(inst.name)}</span>
-          <span class="item-meta">${escapeHtml(typeLabels[inst.type] || inst.type)} · ${escapeHtml(fundingLabels[inst.funding] || "")} · ${escapeHtml(formLabels[inst.study_form] || "")}</span>
+          <div class="item-badges">
+            <span class="badge">${escapeHtml(typeLabels[inst.type] || inst.type)}</span>
+            ${badges.join("")}
+          </div>
           ${inst.address ? `<span class="item-address">${escapeHtml(inst.address)}</span>` : ""}
         `;
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+          if (e.target.classList.contains("fav-btn")) {
+            const id = e.target.dataset.id;
+            if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+            saveFavorites();
+            e.target.classList.toggle("active", favorites.has(id));
+            return;
+          }
           listContainer.querySelectorAll(".list-item").forEach(el => el.classList.remove("active"));
           btn.classList.add("active");
-          map.setCenter([lat, lon], 16, { duration: 300 });
-          placemark.balloon.open();
-          // На мобильном переключаем на карту
-          if (window.innerWidth <= 768) switchMobileTab("map");
+          openInstitutionOnMap(inst);
         });
         listContainer.appendChild(btn);
       });
-
       clusterer.add(placemarks);
     }
 
+    // Фильтры
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
+        const filter = btn.dataset.filter;
+        currentFilter = filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === filter));
         render();
       });
     });
 
-    // Мобильные вкладки
-    function switchMobileTab(tab) {
-      if (tab === "map") {
-        sidebar.classList.remove("active");
-        mapWrap.classList.add("active");
-      } else {
-        sidebar.classList.add("active");
-        mapWrap.classList.remove("active");
-      }
-      document.querySelectorAll(".mobile-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      if (tab === "map" && map) setTimeout(() => map.container.fitToViewport(), 100);
-    }
-
-    document.querySelectorAll(".mobile-tab").forEach(btn => {
-      btn.addEventListener("click", () => switchMobileTab(btn.dataset.tab));
+    // Чипы интересов
+    interestChips.querySelectorAll(".interest-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const tag = chip.dataset.tag;
+        if (currentTag === tag) { currentTag = null; chip.classList.remove("active"); }
+        else { currentTag = tag; interestChips.querySelectorAll(".interest-chip").forEach(c => c.classList.remove("active")); chip.classList.add("active"); }
+        render();
+      });
     });
 
-    initMap();
+    // Поиск
+    searchInput.addEventListener("input", (e) => { searchQuery = e.target.value.trim(); render(); });
+
+    // Шторка
+    sheetToggle.addEventListener("click", () => setSheetExpanded(!sidebar.classList.contains("expanded")));
+    let touchStartY = null;
+    function onTouchStart(e) { touchStartY = e.touches[0].clientY; }
+    function onTouchEnd(e) {
+      if (touchStartY === null) return;
+      const deltaY = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(deltaY) > 30) setSheetExpanded(deltaY > 0);
+      touchStartY = null;
+    }
+    [sheetHandle, sheetHeader].forEach(el => { el.addEventListener("touchstart", onTouchStart, { passive: true }); el.addEventListener("touchend", onTouchEnd, { passive: true }); });
+
+    // Сравнение
+    function updateCompareBar() {
+      const count = compareSet.size;
+      compareCount.textContent = `Выбрано: ${count}`;
+      compareBar.classList.toggle("visible", count > 0);
+    }
+    compareOpen.addEventListener("click", () => {
+      const items = [...compareSet].map(id => INSTITUTIONS.find(i => i.id === id)).filter(Boolean);
+      if (!items.length) return;
+      const rows = [
+        ["Название", i => i.name],
+        ["Тип", i => typeLabels[i.type] || i.type],
+        ["Бюджет / платно", i => fundingLabels[i.funding] || i.funding],
+        ["Форма обучения", i => formLabels[i.study_form] || i.study_form],
+        ["Мест", i => i.places || "—"],
+        ["Стоимость", i => i.tuition || "—"],
+        ["Общежитие", i => i.dormitory ? "Да" : "Нет"],
+        ["Экзамены", i => i.exams || "—"],
+        ["Проходной балл", i => i.passing_score || "—"],
+        ["Специальности", i => (i.specialties || []).map(s => s.name).slice(0, 5).join(", ") + "..."],
+        ["Сайт", i => `<a href="${i.url}" target="_blank" rel="noopener">${i.url}</a>`]
+      ];
+      let html = `<table class="compare-table"><thead><tr><th>Параметр</th>${items.map(i => `<th>${escapeHtml(i.name)}</th>`).join("")}</tr></thead><tbody>`;
+      rows.forEach(([label, fn]) => {
+        html += `<tr><td><strong>${label}</strong></td>${items.map(i => `<td>${fn(i)}</td>`).join("")}</tr>`;
+      });
+      html += `</tbody></table>`;
+      compareContent.innerHTML = html;
+      compareModal.classList.add("visible");
+    });
+    compareClose.addEventListener("click", () => compareModal.classList.remove("visible"));
+    compareModal.addEventListener("click", (e) => { if (e.target === compareModal) compareModal.classList.remove("visible"); });
+
+    // Помощь / FAQ
+    const helpBtn = document.createElement("button");
+    helpBtn.textContent = "?";
+    helpBtn.className = "map-control-btn";
+    helpBtn.style.cssText = "position:absolute;left:12px;bottom:96px;z-index:650;";
+    helpBtn.addEventListener("click", () => helpModal.classList.add("visible"));
+    document.querySelector(".map-wrap").appendChild(helpBtn);
+    helpClose.addEventListener("click", () => helpModal.classList.remove("visible"));
+    helpModal.addEventListener("click", (e) => { if (e.target === helpModal) helpModal.classList.remove("visible"); });
+
+    // Обратная связь
+    feedbackForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("fbName").value.trim(),
+        grade: document.getElementById("fbGrade").value.trim(),
+        question: document.getElementById("fbQuestion").value.trim()
+      };
+      if (!payload.question) { fbStatus.textContent = "Введите вопрос."; fbStatus.style.color = "#b91c1c"; return; }
+      try {
+        const res = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        fbStatus.textContent = data.message || "Отправлено!";
+        fbStatus.style.color = "#10b981";
+        feedbackForm.reset();
+      } catch { fbStatus.textContent = "Ошибка отправки. Попробуйте позже."; fbStatus.style.color = "#b91c1c"; }
+    });
+
+    // Добавление кнопки "В сравнение" в балун
+    function addCompareButtonToBalloon() {
+      if (!map) return;
+      map.balloon.events.add("open", () => {
+        const balloon = map.balloon;
+        const content = balloon.getData();
+        if (!content || !content.id) return;
+        const inst = INSTITUTIONS.find(i => i.id === content.id);
+        if (!inst) return;
+        const btn = document.createElement("button");
+        btn.textContent = compareSet.has(inst.id) ? "✓ В сравнении" : "+ Сравнить";
+        btn.style.cssText = "margin-top:8px;padding:6px 10px;border:1px solid #2563EB;background:#fff;color:#2563EB;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;";
+        btn.addEventListener("click", () => {
+          if (compareSet.has(inst.id)) { compareSet.delete(inst.id); btn.textContent = "+ Сравнить"; }
+          else { compareSet.add(inst.id); btn.textContent = "✓ В сравнении"; }
+          updateCompareBar();
+        });
+        const container = balloon._balloonContentLayout && balloon._balloonContentLayout._container;
+        if (container) container.appendChild(btn);
+      });
+    }
+    // Вызываем после инициализации карты
+    const origInitMap = initMap;
+    initMap = function() { origInitMap(); setTimeout(addCompareButtonToBalloon, 500); };
+
     window.addEventListener("resize", () => { if (map) map.container.fitToViewport(); });
+    initMap();
   </script>
 </body>
 </html>
