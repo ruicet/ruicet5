@@ -1,626 +1,838 @@
-[
-  {
-    "id": "udsu",
-    "name": "Удмуртский государственный университет (УдГУ)",
-    "type": "university",
-    "lat": 56.850689,
-    "lon": 53.223576,
-    "address": "ул. Университетская, 1",
-    "url": "https://udsu.ru",
-    "specialties": [
-      {"name": "Математика и механика", "duration": "4 года"},
-      {"name": "Компьютерные и информационные науки", "duration": "4 года"},
-      {"name": "Физика и астрономия", "duration": "4 года"},
-      {"name": "Химия", "duration": "4 года"},
-      {"name": "Биологические науки", "duration": "4 года"},
-      {"name": "Экономика и управление", "duration": "4 года"},
-      {"name": "Юриспруденция", "duration": "4 года"},
-      {"name": "Педагогическое образование", "duration": "4 года"},
-      {"name": "Лингвистика", "duration": "4 года"},
-      {"name": "История и археология", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "istu",
-    "name": "ИжГТУ имени М.Т. Калашникова",
-    "type": "university",
-    "lat": 56.872776,
-    "lon": 53.175760,
-    "address": "ул. Студенческая, 7",
-    "url": "https://istu.ru",
-    "specialties": [
-      {"name": "Машиностроение", "duration": "4 года"},
-      {"name": "Мехатроника и робототехника", "duration": "4 года"},
-      {"name": "Информатика и вычислительная техника", "duration": "4 года"},
-      {"name": "Информационная безопасность", "duration": "4 года"},
-      {"name": "Электроэнергетика и электротехника", "duration": "4 года"},
-      {"name": "Приборостроение", "duration": "4 года"},
-      {"name": "Экономика", "duration": "4 года"},
-      {"name": "Менеджмент", "duration": "4 года"},
-      {"name": "Дизайн", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "igma",
-    "name": "Ижевская государственная медицинская академия (ИГМА)",
-    "type": "university",
-    "lat": 56.849724,
-    "lon": 53.217903,
-    "address": "ул. Коммунаров, 281",
-    "url": "https://www.igma.ru",
-    "specialties": [
-      {"name": "Лечебное дело", "duration": "6 лет"},
-      {"name": "Педиатрия", "duration": "6 лет"},
-      {"name": "Стоматология", "duration": "5 лет"},
-      {"name": "Фармация", "duration": "5 лет"},
-      {"name": "Сестринское дело", "duration": "4 года"},
-      {"name": "Медико-профилактическое дело", "duration": "6 лет"}
-    ]
-  },
-  {
-    "id": "udsau",
-    "name": "Удмуртский государственный аграрный университет (УдГАУ)",
-    "type": "university",
-    "lat": 56.873258,
-    "lon": 53.172586,
-    "address": "ул. Студенческая, 11",
-    "url": "https://udsau.ru",
-    "specialties": [
-      {"name": "Агрономия", "duration": "4 года"},
-      {"name": "Агроинженерия", "duration": "4 года"},
-      {"name": "Зоотехния", "duration": "4 года"},
-      {"name": "Ветеринария", "duration": "5 лет"},
-      {"name": "Экономика", "duration": "4 года"},
-      {"name": "Землеустройство и кадастры", "duration": "4 года"},
-      {"name": "Лесное дело", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "mveu",
-    "name": "Международный восточно-европейский университет (МВЕУ)",
-    "type": "university",
-    "lat": 56.861380,
-    "lon": 53.211601,
-    "address": "ул. Пушкинская, 268",
-    "url": "https://mveu.ru",
-    "specialties": [
-      {"name": "Психология", "duration": "4 года"},
-      {"name": "Экономика", "duration": "4 года"},
-      {"name": "Менеджмент", "duration": "4 года"},
-      {"name": "Юриспруденция", "duration": "4 года"},
-      {"name": "Дизайн", "duration": "4 года"},
-      {"name": "Информационные технологии", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "veinst",
-    "name": "Восточно-Европейский институт",
-    "type": "university",
-    "lat": 56.862602,
-    "lon": 53.213020,
-    "address": "ул. Пушкинская, 268",
-    "url": "https://mveu.ru",
-    "specialties": [
-      {"name": "Психология", "duration": "4 года"},
-      {"name": "Экономика", "duration": "4 года"},
-      {"name": "Менеджмент", "duration": "4 года"},
-      {"name": "Юриспруденция", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "kigit",
-    "name": "Камский институт гуманитарных и инженерных технологий (КИГИТ)",
-    "type": "university",
-    "lat": 56.828182,
-    "lon": 53.210575,
-    "address": "ул. Вадима Сивкова, 12а",
-    "url": "http://www.kigit.ru",
-    "specialties": [
-      {"name": "Информатика и вычислительная техника", "duration": "4 года"},
-      {"name": "Энерго- и ресурсосберегающие процессы", "duration": "4 года"},
-      {"name": "Нефтегазовое дело", "duration": "4 года"},
-      {"name": "Строительство", "duration": "4 года"},
-      {"name": "Экономика", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "kit",
-    "name": "Камский институт технологий и инжиниринга (КИТ Университет)",
-    "type": "university",
-    "lat": 56.840300,
-    "lon": 53.213600,
-    "address": "ул. Свободы, 124",
-    "url": "http://kituniver.ru",
-    "specialties": [
-      {"name": "Информационные технологии", "duration": "4 года"},
-      {"name": "Инженерия", "duration": "4 года"},
-      {"name": "Экономика", "duration": "4 года"},
-      {"name": "Менеджмент", "duration": "4 года"},
-      {"name": "Технологии материалов", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "izhji",
-    "name": "Ижевский юридический институт (филиал ВГУЮ / РПА Минюста России)",
-    "type": "university",
-    "lat": 56.837407,
-    "lon": 53.144805,
-    "address": "Заречное шоссе, 23",
-    "url": "https://izh.rpa-mu.ru",
-    "specialties": [
-      {"name": "Юриспруденция", "duration": "4 года"},
-      {"name": "Правоохранительная деятельность", "duration": "4 года"},
-      {"name": "Судебная экспертиза", "duration": "5 лет"},
-      {"name": "Правовое обеспечение национальной безопасности", "duration": "5 лет"}
-    ]
-  },
-  {
-    "id": "ruk",
-    "name": "Ижевский филиал Российского университета кооперации (РУК)",
-    "type": "university",
-    "lat": 56.856179,
-    "lon": 53.297232,
-    "address": "ул. Молодёжная, 109",
-    "url": "https://izhevsk.ruc.su",
-    "specialties": [
-      {"name": "Экономика", "duration": "4 года"},
-      {"name": "Менеджмент", "duration": "4 года"},
-      {"name": "Торговое дело", "duration": "4 года"},
-      {"name": "Юриспруденция", "duration": "4 года"},
-      {"name": "Информационные системы и технологии", "duration": "4 года"},
-      {"name": "Технология продукции общественного питания", "duration": "4 года"},
-      {"name": "Таможенное дело", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "gipu",
-    "name": "Филиал ГИПУ им. В.Г. Короленко в Ижевске",
-    "type": "university",
-    "lat": 56.858828,
-    "lon": 53.283751,
-    "address": "ул. Труда, 88",
-    "url": "http://fggpi.org.ru",
-    "specialties": [
-      {"name": "Педагогическое образование", "duration": "4 года"},
-      {"name": "Психолого-педагогическое образование", "duration": "4 года"},
-      {"name": "Специальное (дефектологическое) образование", "duration": "4 года"},
-      {"name": "Начальное образование", "duration": "4 года"},
-      {"name": "История", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "miit",
-    "name": "Ижевский филиал МИИТ (заочное обучение)",
-    "type": "university",
-    "lat": 56.793495,
-    "lon": 53.182499,
-    "address": "ул. Гагарина, 33",
-    "url": "http://miit.ru",
-    "specialties": [
-      {"name": "Технология транспортных процессов", "duration": "4 года"},
-      {"name": "Системы обеспечения движения поездов", "duration": "5 лет"},
-      {"name": "Подвижной состав железных дорог", "duration": "5 лет"},
-      {"name": "Эксплуатация железных дорог", "duration": "5 лет"},
-      {"name": "Менеджмент", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "ranepa",
-    "name": "Ижевский филиал РАНХиГС",
-    "type": "university",
-    "lat": 56.848246,
-    "lon": 53.208770,
-    "address": "ул. Красногеройская, 18",
-    "url": "http://www.izh.ranepa.ru",
-    "specialties": [
-      {"name": "Государственное и муниципальное управление", "duration": "4 года"},
-      {"name": "Экономика", "duration": "4 года"},
-      {"name": "Менеджмент", "duration": "4 года"},
-      {"name": "Юриспруденция", "duration": "4 года"}
-    ]
-  },
-  {
-    "id": "koopteh",
-    "name": "Ижевский техникум экономики, управления и права Удмуртпотребсоюза (ИТЭУП)",
-    "type": "college",
-    "lat": 56.856389,
-    "lon": 53.297266,
-    "address": "ул. Молодёжная, 109",
-    "url": "https://koopteh.ru",
-    "specialties": [
-      {"name": "Информатика и вычислительная техника", "duration": "3 года 10 мес."},
-      {"name": "Разработка и управление программным обеспечением", "duration": "3 года 10 мес."},
-      {"name": "Поварское и кондитерское дело", "duration": "3 года 10 мес."},
-      {"name": "Торговое дело", "duration": "2 года 10 мес."},
-      {"name": "Юриспруденция", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "urspk",
-    "name": "Удмуртский республиканский социально-педагогический колледж (УРСПК)",
-    "type": "college",
-    "lat": 56.858877,
-    "lon": 53.283824,
-    "address": "ул. Труда, 88",
-    "url": "http://www.urs-pedcollege.ru",
-    "specialties": [
-      {"name": "Социальная работа", "duration": "2 года 10 мес."},
-      {"name": "Дошкольное образование", "duration": "3 года 10 мес."},
-      {"name": "Преподавание в начальных классах", "duration": "3 года 10 мес."},
-      {"name": "Педагогика дополнительного образования", "duration": "3 года 10 мес."},
-      {"name": "Физическая культура", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "itet",
-    "name": "Ижевский торгово-экономический техникум (ИТЭТ)",
-    "type": "college",
-    "lat": 56.874134,
-    "lon": 53.260298,
-    "address": "ул. Ворошилова, 20а",
-    "url": "https://ciur.ru/itet",
-    "specialties": [
-      {"name": "Поварское и кондитерское дело", "duration": "3 года 10 мес."},
-      {"name": "Технология хлеба, кондитерских и макаронных изделий", "duration": "3 года 10 мес."},
-      {"name": "Операционная деятельность в логистике", "duration": "2 года 10 мес."},
-      {"name": "Коммерция (по отраслям)", "duration": "2 года 10 мес."},
-      {"name": "Технология молока и молочных продуктов", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "itip",
-    "name": "Ижевский техникум индустрии питания (ИТИП)",
-    "type": "college",
-    "lat": 56.872736,
-    "lon": 53.259902,
-    "address": "ул. Ворошилова, 22",
-    "url": "https://ciur.ru/itip",
-    "specialties": [
-      {"name": "Пекарь", "duration": "2 года 10 мес."},
-      {"name": "Повар, кондитер", "duration": "2 года 10 мес."},
-      {"name": "Технология хлеба, кондитерских и макаронных изделий", "duration": "3 года 10 мес."},
-      {"name": "Технология продукции общественного питания", "duration": "3 года 10 мес."},
-      {"name": "Продавец, контролер-кассир", "duration": "2 года 10 мес."},
-      {"name": "Техническая эксплуатация оборудования в торговле и общепите", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "kgims",
-    "name": "Колледж государственной и муниципальной службы (КГиМС)",
-    "type": "college",
-    "lat": 56.844170,
-    "lon": 53.327500,
-    "address": "Завьяловский р-н, с. Октябрьский, 33а",
-    "url": "http://kgims.ru",
-    "specialties": [
-      {"name": "Пожарная безопасность", "duration": "3 года 10 мес."},
-      {"name": "Документационное обеспечение управления", "duration": "2 года 10 мес."},
-      {"name": "Право и организация социального обеспечения", "duration": "2 года 10 мес."},
-      {"name": "Государственное и муниципальное управление", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "imt",
-    "name": "Ижевский монтажный техникум (ИМТ)",
-    "type": "college",
-    "lat": 56.861052,
-    "lon": 53.196970,
-    "address": "ул. Кирова, 110",
-    "url": "https://ciur.ru/imt",
-    "specialties": [
-      {"name": "Монтаж и эксплуатация оборудования и систем газоснабжения", "duration": "3 года 10 мес."},
-      {"name": "Строительство и эксплуатация зданий и сооружений", "duration": "3 года 10 мес."},
-      {"name": "Архитектура", "duration": "3 года 10 мес."},
-      {"name": "Управление, эксплуатация и обслуживание многоквартирного дома", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "st",
-    "name": "Строительный техникум",
-    "type": "college",
-    "lat": 56.877716,
-    "lon": 53.235181,
-    "address": "ул. Буммашевская, 15",
-    "url": "https://ciur.ru/st",
-    "specialties": [
-      {"name": "Строительство и эксплуатация зданий и сооружений", "duration": "3 года 10 мес."},
-      {"name": "Мастер столярно-плотничных, паркетных и стекольных работ", "duration": "2 года 10 мес."},
-      {"name": "Слесарь по ремонту строительных машин", "duration": "2 года 10 мес."},
-      {"name": "Сварщик", "duration": "2 года 10 мес."},
-      {"name": "Столяр строительный", "duration": "2 года 10 мес."},
-      {"name": "Штукатур", "duration": "2 года 10 мес."},
-      {"name": "Облицовщик-плиточник", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "tst",
-    "name": "Техникум строительных технологий",
-    "type": "college",
-    "lat": 56.886607,
-    "lon": 53.255999,
-    "address": "ул. Дзержинского, 95",
-    "url": "https://ciur.ru",
-    "specialties": [
-      {"name": "Строительство и эксплуатация зданий и сооружений", "duration": "3 года 10 мес."},
-      {"name": "Монтаж и эксплуатация внутренних сантехнических устройств", "duration": "2 года 10 мес."},
-      {"name": "Электромонтаж", "duration": "2 года 10 мес."},
-      {"name": "Сварочное производство", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "itgt",
-    "name": "Ижевский техникум железнодорожного транспорта (ИТЖТ)",
-    "type": "college",
-    "lat": 56.787229,
-    "lon": 53.173305,
-    "address": "ул. Локомотивная, 29",
-    "url": "https://samgups.ru",
-    "specialties": [
-      {"name": "Организация перевозок и управление на транспорте", "duration": "3 года 10 мес."},
-      {"name": "Автоматика и телемеханика на транспорте", "duration": "3 года 10 мес."},
-      {"name": "Строительство железных дорог", "duration": "3 года 10 мес."},
-      {"name": "Техническая эксплуатация подвижного состава", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "iat",
-    "name": "Ижевский автотранспортный техникум (ИАТ)",
-    "type": "college",
-    "lat": 56.793420,
-    "lon": 53.183894,
-    "address": "ул. Гагарина, 49а",
-    "url": "https://ciur.ru/iat",
-    "specialties": [
-      {"name": "Мастер по ремонту и обслуживанию автомобилей", "duration": "2 года 10 мес."},
-      {"name": "Техническое обслуживание и ремонт двигателей, систем и агрегатов автомобилей", "duration": "3 года 10 мес."},
-      {"name": "Технология переработки древесины", "duration": "3 года 10 мес."},
-      {"name": "Документационное обеспечение управления и архивоведение", "duration": "2 года 10 мес."},
-      {"name": "Технология металлообрабатывающего производства", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "ipk",
-    "name": "Ижевский политехнический колледж (ИПК)",
-    "type": "college",
-    "lat": 56.880699,
-    "lon": 53.281418,
-    "address": "ул. Салютовская, 33",
-    "url": "http://ciur.ru/ipk",
-    "specialties": [
-      {"name": "Технология машиностроения", "duration": "3 года 10 мес."},
-      {"name": "Сварочное производство", "duration": "3 года 10 мес."},
-      {"name": "Информационные системы и программирование", "duration": "3 года 10 мес."},
-      {"name": "Оператор станков с ЧПУ", "duration": "2 года 10 мес."},
-      {"name": "Технологии индустрии красоты", "duration": "3 года 10 мес."},
-      {"name": "Мастер по ремонту и обслуживанию автомобилей", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "ipek",
-    "name": "Ижевский промышленно-экономический колледж (ИПЭК)",
-    "type": "college",
-    "lat": 56.844697,
-    "lon": 53.225641,
-    "address": "ул. Ленина, 68",
-    "url": "http://www.ipek-edu.ru",
-    "specialties": [
-      {"name": "Экономика и бухгалтерский учет", "duration": "2 года 10 мес."},
-      {"name": "Банковское дело", "duration": "2 года 10 мес."},
-      {"name": "Товароведение", "duration": "2 года 10 мес."},
-      {"name": "Коммерция", "duration": "2 года 10 мес."},
-      {"name": "Информационные системы", "duration": "3 года 10 мес."},
-      {"name": "Электромонтер по ремонту и обслуживанию электрооборудования", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "iit",
-    "name": "Ижевский индустриальный техникум им. Е.Ф. Драгунова",
-    "type": "college",
-    "lat": 56.881227,
-    "lon": 53.239742,
-    "address": "ул. Дзержинского, 9",
-    "url": "https://ciur.ru/iit",
-    "specialties": [
-      {"name": "Делопроизводитель", "duration": "2 года 10 мес."},
-      {"name": "Сварщик", "duration": "2 года 10 мес."},
-      {"name": "Электромонтер по ремонту и обслуживанию электрооборудования", "duration": "2 года 10 мес."},
-      {"name": "Мастер столярно-плотничных и паркетных работ", "duration": "2 года 10 мес."},
-      {"name": "Мастер отделочных строительных работ", "duration": "2 года 10 мес."},
-      {"name": "Специальные машины и устройства", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "tek",
-    "name": "Топливно-энергетический колледж (ТЭК)",
-    "type": "college",
-    "lat": 56.878203,
-    "lon": 53.299436,
-    "address": "ул. Сабурова, 23",
-    "url": "https://ciur.ru/tek",
-    "specialties": [
-      {"name": "Оператор информационных систем и ресурсов", "duration": "2 года 10 мес."},
-      {"name": "Мастер отделочных строительных и декоративных работ", "duration": "2 года 10 мес."},
-      {"name": "Разработка и эксплуатация нефтяных и газовых месторождений", "duration": "3 года 10 мес."},
-      {"name": "Оператор по ремонту скважин", "duration": "2 года 10 мес."},
-      {"name": "Бурильщик эксплуатационных и разведочных скважин", "duration": "2 года 10 мес."},
-      {"name": "Экономика и бухгалтерский учет", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "rmkur",
-    "name": "Республиканский медицинский колледж им. Ф.А. Пушиной",
-    "type": "college",
-    "lat": 56.847976,
-    "lon": 53.204915,
-    "address": "ул. Красногеройская, 12",
-    "url": "https://rmkur.ru",
-    "specialties": [
-      {"name": "Сестринское дело", "duration": "3 года 10 мес."},
-      {"name": "Фармация", "duration": "3 года 10 мес."},
-      {"name": "Акушерское дело", "duration": "3 года 10 мес."},
-      {"name": "Лечебное дело", "duration": "3 года 10 мес."},
-      {"name": "Лабораторная диагностика", "duration": "3 года 10 мес."},
-      {"name": "Стоматологическое дело", "duration": "3 года 10 мес."},
-      {"name": "Медико-профилактическое дело", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "rmt",
-    "name": "Радиомеханический техникум им. В.А. Шутова",
-    "type": "college",
-    "lat": 56.851205,
-    "lon": 53.238314,
-    "address": "ул. Тельмана, 14",
-    "url": "http://ciur.ru/rmt/",
-    "specialties": [
-      {"name": "Монтажник радиоэлектронной аппаратуры и приборов", "duration": "2 года 10 мес."},
-      {"name": "Радиомеханик", "duration": "2 года 10 мес."},
-      {"name": "Разработка электронных устройств и систем", "duration": "3 года 10 мес."},
-      {"name": "Мастер слесарных работ", "duration": "2 года 10 мес."},
-      {"name": "Аддитивные технологии", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "trit",
-    "name": "Техникум радиоэлектроники и информационных технологий им. А.В. Воскресенского (ТРИТ)",
-    "type": "college",
-    "lat": 56.862379,
-    "lon": 53.197095,
-    "address": "ул. Кирова, 108",
-    "url": "https://izhtrit.ru",
-    "specialties": [
-      {"name": "Техническое обслуживание и ремонт радиоэлектронной техники", "duration": "3 года 10 мес."},
-      {"name": "Радиомеханик", "duration": "2 года 10 мес."},
-      {"name": "Информационные системы и программирование", "duration": "3 года 10 мес."},
-      {"name": "Наладчик компьютерных сетей", "duration": "2 года 10 мес."},
-      {"name": "Мастер по обработке цифровой информации", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "urkk",
-    "name": "Удмуртский республиканский колледж культуры",
-    "type": "college",
-    "lat": 56.883425,
-    "lon": 53.251546,
-    "address": "ул. Дзержинского, 54",
-    "url": "https://ciur.ru/urkk",
-    "specialties": [
-      {"name": "Туризм", "duration": "2 года 10 мес."},
-      {"name": "Народное художественное творчество", "duration": "3 года 10 мес."},
-      {"name": "Социально-культурная деятельность", "duration": "3 года 10 мес."},
-      {"name": "Библиотековедение", "duration": "2 года 10 мес."},
-      {"name": "Музыкальное искусство", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "iast",
-    "name": "Ижевский агростроительный техникум",
-    "type": "college",
-    "lat": 56.814153,
-    "lon": 53.145940,
-    "address": "ул. Автономная, 81",
-    "url": "https://ciur.ru/iast",
-    "specialties": [
-      {"name": "Строительство и эксплуатация зданий и сооружений", "duration": "3 года 10 мес."},
-      {"name": "Землеустройство", "duration": "3 года 10 мес."},
-      {"name": "Техническая эксплуатация подъемно-транспортных, строительных машин", "duration": "3 года 10 мес."},
-      {"name": "Маляр", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "imst",
-    "name": "Ижевский машиностроительный техникум им. С.Н. Борина",
-    "type": "college",
-    "lat": 56.832057,
-    "lon": 53.236622,
-    "address": "пер. Ботеневский, 55",
-    "url": "https://ciur.ru/imst",
-    "specialties": [
-      {"name": "Изготовитель художественных изделий из металла", "duration": "2 года 10 мес."},
-      {"name": "Эксплуатация и обслуживание электрического и электромеханического оборудования", "duration": "3 года 10 мес."},
-      {"name": "Сварщик", "duration": "2 года 10 мес."},
-      {"name": "Электромонтер по ремонту и обслуживанию электрооборудования", "duration": "2 года 10 мес."},
-      {"name": "Наладчик станков и оборудования в механообработке", "duration": "2 года 10 мес."},
-      {"name": "Дизайн (по отраслям)", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "etk",
-    "name": "Экономико-технологический колледж (ЭТК)",
-    "type": "college",
-    "lat": 56.846563,
-    "lon": 53.259092,
-    "address": "ул. Халтурина, 2а",
-    "url": "https://ciur.ru/etk",
-    "specialties": [
-      {"name": "Операционная деятельность в логистике", "duration": "2 года 10 мес."},
-      {"name": "Экономика и бухгалтерский учет", "duration": "2 года 10 мес."},
-      {"name": "Технолог-конструктор", "duration": "3 года 10 мес."},
-      {"name": "Закройщик-портной", "duration": "2 года 10 мес."},
-      {"name": "Парикмахерское искусство", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "kimt",
-    "name": "Колледж информационных и мультимедийных технологий (КИМТ)",
-    "type": "college",
-    "lat": 56.881227,
-    "lon": 53.239742,
-    "address": "ул. Дзержинского, 9",
-    "url": "http://kimt18.ru",
-    "specialties": [
-      {"name": "Прикладная информатика", "duration": "3 года 10 мес."},
-      {"name": "Анимация (художник-мультипликатор)", "duration": "3 года 10 мес."},
-      {"name": "Информационные системы и программирование", "duration": "3 года 10 мес."},
-      {"name": "Компьютерные сети", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "rmk",
-    "name": "Республиканский музыкальный колледж",
-    "type": "college",
-    "lat": 56.847183,
-    "lon": 53.222171,
-    "address": "ул. Ломоносова, 5б",
-    "url": "https://musicalcollege.ru",
-    "specialties": [
-      {"name": "Инструментальное исполнительство (оркестровые струнные инструменты)", "duration": "3 года 10 мес."},
-      {"name": "Хоровое дирижирование", "duration": "3 года 10 мес."},
-      {"name": "Фортепиано", "duration": "3 года 10 мес."},
-      {"name": "Духовые и ударные инструменты", "duration": "3 года 10 мес."},
-      {"name": "Народные инструменты", "duration": "3 года 10 мес."},
-      {"name": "Вокальное искусство", "duration": "3 года 10 мес."},
-      {"name": "Теория музыки", "duration": "3 года 10 мес."}
-    ]
-  },
-  {
-    "id": "vik",
-    "name": "Высший инженерный колледж (ВИК)",
-    "type": "college",
-    "lat": 56.862000,
-    "lon": 53.210000,
-    "address": "ул. Пушкинская, 268",
-    "url": "http://vicollege.ru",
-    "specialties": [
-      {"name": "Сооружение и эксплуатация газонефтепроводов и газонефтехранилищ", "duration": "3 года 10 мес."},
-      {"name": "Коммерция (по отраслям)", "duration": "2 года 10 мес."},
-      {"name": "Гостиничный сервис", "duration": "2 года 10 мес."},
-      {"name": "Банковское дело", "duration": "2 года 10 мес."}
-    ]
-  },
-  {
-    "id": "if-uc",
-    "name": "Ижевский финансово-юридический колледж (ИФЮК)",
-    "type": "college",
-    "lat": 56.827887,
-    "lon": 53.210707,
-    "address": "ул. Вадима Сивкова, 12а",
-    "url": "https://if-uc.ru/",
-    "specialties": [
-      {"name": "Специалист банковского дела", "duration": "2 года 10 мес."},
-      {"name": "Финансы", "duration": "2 года 10 мес."},
-      {"name": "Право и организация социального обеспечения", "duration": "2 года 10 мес."},
-      {"name": "Страховое дело", "duration": "2 года 10 мес."}
-    ]
-  }
-]
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#fafafa">
+  <title>Учебные заведения Ижевска — Яндекс Карта</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Яндекс JS API v2.1 -->
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=Y0a9a8950-10aa-4f05-828b-249772462a08&lang=ru_RU"></script>
+
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #111827;
+      --accent: #2563EB;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --badge-bg: #f3f4f6;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Карта на весь экран */
+    .map-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      background: #e5e7eb;
+    }
+
+    /* Кнопки управления картой */
+    .map-controls {
+      position: absolute;
+      right: 12px;
+      bottom: 96px;
+      z-index: 650;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .map-control-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      user-select: none;
+    }
+
+    .map-control-btn:active {
+      transform: scale(0.95);
+      background: #f3f4f6;
+    }
+
+    /* Верхняя мобильная панель (скрыта на десктопе) */
+    .mobile-topbar {
+      display: none;
+    }
+
+    /* Сайдбар на десктопе */
+    .sidebar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 360px;
+      z-index: 700;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet-handle {
+      display: none;
+    }
+
+    .sidebar-header {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .desktop-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .mobile-sheet-title {
+      display: none;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .sheet-toggle-btn {
+      display: none;
+    }
+
+    .desktop-subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .counter {
+      padding: 8px 20px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 8px calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .list-item {
+      display: block;
+      width: 100%;
+      margin: 0 0 6px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .list-item:hover {
+      background: #f9fafb;
+    }
+
+    .list-item.active {
+      background: #eff6ff;
+      border-color: var(--accent);
+    }
+
+    .item-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .item-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--badge-bg);
+      color: #374151;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .item-address {
+      display: block;
+      margin-top: 6px;
+      color: #4b5563;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    /* Балун Яндекс Карт */
+    .popup-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+
+    .popup-type {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .popup-address {
+      color: #4b5563;
+      font-size: 12px;
+      margin: 4px 0 8px;
+    }
+
+    .popup-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0 10px;
+    }
+
+    .popup-specialties {
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .popup-specialties li {
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: #374151;
+      line-height: 1.35;
+    }
+
+    .popup-specialties li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .popup-duration {
+      margin-left: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .popup-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .popup-link {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ================= МОБИЛЬНАЯ ВЕРСИЯ (<= 768px) ================= */
+    @media (max-width: 768px) {
+      .mobile-topbar {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 600;
+        padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+        pointer-events: none;
+      }
+
+      .topbar-card {
+        pointer-events: auto;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(229, 231, 235, 0.9);
+        border-radius: 12px;
+        padding: 8px 12px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .topbar-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .topbar-title {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .counter-pill {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .mobile-filters {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .mobile-filters::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Нижняя шторка со списком */
+      .sidebar {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 64dvh;
+        border-right: none;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.16);
+        transform: translateY(calc(100% - 78px - env(safe-area-inset-bottom)));
+        transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+        will-change: transform;
+      }
+
+      .sidebar.expanded {
+        transform: translateY(0);
+      }
+
+      .sheet-handle {
+        display: flex;
+        justify-content: center;
+        padding: 8px 0 4px;
+        cursor: grab;
+        flex-shrink: 0;
+      }
+
+      .sheet-pill {
+        width: 40px;
+        height: 4px;
+        border-radius: 999px;
+        background: #d1d5db;
+      }
+
+      .sidebar-header {
+        padding: 2px 16px 10px;
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .desktop-title,
+      .desktop-subtitle,
+      .desktop-filters,
+      .desktop-counter {
+        display: none !important;
+      }
+
+      .mobile-sheet-title {
+        display: block;
+      }
+
+      .sheet-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #f9fafb;
+        color: var(--text);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .sheet-toggle-btn svg {
+        transition: transform 0.2s;
+      }
+
+      .sidebar.expanded .sheet-toggle-btn svg {
+        transform: rotate(180deg);
+      }
+
+      .list {
+        padding: 8px 10px calc(20px + env(safe-area-inset-bottom));
+      }
+
+      .list-item {
+        padding: 14px 12px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+      }
+
+      .item-name {
+        font-size: 14px;
+      }
+
+      .item-address {
+        font-size: 12px;
+      }
+
+      /* Прячем кнопки карты, когда открыта большая шторка */
+      .sidebar.expanded ~ .map-wrap .map-controls {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .map-controls {
+        bottom: calc(90px + env(safe-area-inset-bottom));
+      }
+
+      /* Увеличиваем читаемость балуна на мобильных */
+      .ymaps-2-1-79-balloon__content {
+        max-height: 48dvh !important;
+        overflow-y: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Мобильная верхняя панель -->
+    <div class="mobile-topbar">
+      <div class="topbar-card">
+        <div class="topbar-row">
+          <h1 class="topbar-title">Учебные заведения Ижевска</h1>
+          <span class="counter-pill" id="mobileCounter">0</span>
+        </div>
+        <div class="mobile-filters">
+          <button class="filter-btn active" type="button" data-filter="all">Все</button>
+          <button class="filter-btn" type="button" data-filter="university">Вузы</button>
+          <button class="filter-btn" type="button" data-filter="college">Колледжи</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Карта -->
+    <div class="map-wrap">
+      <div id="map"></div>
+      <div class="map-controls" aria-label="Управление картой">
+        <button class="map-control-btn" id="zoomIn" type="button" aria-label="Приблизить">+</button>
+        <button class="map-control-btn" id="zoomOut" type="button" aria-label="Отдалить">−</button>
+        <button class="map-control-btn" id="resetView" type="button" aria-label="Сбросить вид">⌖</button>
+      </div>
+    </div>
+
+    <!-- Сайдбар / Нижняя шторка -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sheet-handle" id="sheetHandle" aria-label="Потяните, чтобы развернуть список">
+        <span class="sheet-pill"></span>
+      </div>
+
+      <header class="sidebar-header" id="sheetHeader">
+        <div class="header-title-row">
+          <h1 class="desktop-title">Учебные заведения Ижевска</h1>
+          <span class="mobile-sheet-title" id="sheetSummary">Список учреждений</span>
+          <button class="sheet-toggle-btn" id="sheetToggle" type="button">
+            <span id="sheetToggleText">Развернуть</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
+        </div>
+        <p class="desktop-subtitle">Нажмите на маркер или выберите учреждение в списке.</p>
+      </header>
+
+      <nav class="filters desktop-filters" aria-label="Фильтр учреждений">
+        <button class="filter-btn active" type="button" data-filter="all">Все</button>
+        <button class="filter-btn" type="button" data-filter="university">Вузы</button>
+        <button class="filter-btn" type="button" data-filter="college">Колледжи</button>
+      </nav>
+
+      <div class="counter desktop-counter" id="counter"></div>
+      <div class="list" id="institutionList"></div>
+    </aside>
+  </div>
+
+  <script>
+    const INSTITUTIONS = {{ institutions | tojson }};
+
+    const typeLabels = { university: "Вуз", college: "Колледж / техникум" };
+    const fundingLabels = { budget: "Бюджет", paid: "Платно", mixed: "Бюджет / платно" };
+    const formLabels = { "full-time": "Очно", "part-time": "Заочно", mixed: "Очно / заочно" };
+
+    const sidebar = document.getElementById("sidebar");
+    const sheetToggle = document.getElementById("sheetToggle");
+    const sheetToggleText = document.getElementById("sheetToggleText");
+    const sheetHandle = document.getElementById("sheetHandle");
+    const sheetHeader = document.getElementById("sheetHeader");
+    const sheetSummary = document.getElementById("sheetSummary");
+    const listContainer = document.getElementById("institutionList");
+    const counterEl = document.getElementById("counter");
+    const mobileCounterEl = document.getElementById("mobileCounter");
+
+    let currentFilter = "all";
+    let map, clusterer;
+    const placemarkById = new Map();
+
+    function isMobile() {
+      return window.innerWidth <= 768;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+    }
+
+    function buildBalloonContent(inst) {
+      const badges = [];
+      if (inst.funding) {
+        badges.push(`<span class="badge badge-blue">${fundingLabels[inst.funding] || escapeHtml(inst.funding)}</span>`);
+      }
+      if (inst.study_form) {
+        badges.push(`<span class="badge">${formLabels[inst.study_form] || escapeHtml(inst.study_form)}</span>`);
+      }
+      if (inst.places) {
+        badges.push(`<span class="badge">Мест: ${escapeHtml(inst.places)}</span>`);
+      }
+
+      const specialties = Array.isArray(inst.specialties)
+        ? inst.specialties.map(s => {
+            if (typeof s === "string") return `<li>${escapeHtml(s)}</li>`;
+            return `<li>${escapeHtml(s.name)}<span class="popup-duration">${escapeHtml(s.duration || "")}</span></li>`;
+          }).join("")
+        : "";
+
+      const siteLink = inst.url
+        ? `<a class="popup-link" href="${escapeHtml(inst.url)}" target="_blank" rel="noopener noreferrer">Официальный сайт →</a>`
+        : "";
+
+      const yandexLink = Number.isFinite(Number(inst.lat)) && Number.isFinite(Number(inst.lon))
+        ? `<a class="popup-link" href="https://yandex.ru/maps/?pt=${inst.lon},${inst.lat}&z=16&l=map" target="_blank" rel="noopener noreferrer">Открыть в Яндекс.Картах →</a>`
+        : "";
+
+      return `
+        <div class="popup-title">${escapeHtml(inst.name)}</div>
+        <div class="popup-type">${escapeHtml(typeLabels[inst.type] || inst.type)}</div>
+        ${inst.address ? `<div class="popup-address">${escapeHtml(inst.address)}</div>` : ""}
+        <div class="popup-badges">${badges.join("")}</div>
+        ${specialties ? `<ul class="popup-specialties">${specialties}</ul>` : ""}
+        <div class="popup-links">${siteLink}${yandexLink}</div>
+      `;
+    }
+
+    function setSheetExpanded(expanded) {
+      sidebar.classList.toggle("expanded", expanded);
+      sheetToggleText.textContent = expanded ? "Свернуть" : "Развернуть";
+      if (map) {
+        setTimeout(() => map.container.fitToViewport(), 280);
+      }
+    }
+
+    function openInstitutionOnMap(inst) {
+      if (!map) return;
+      const lat = Number(inst.lat);
+      const lon = Number(inst.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+
+      if (isMobile()) {
+        setSheetExpanded(false);
+      }
+
+      // На мобильных чуть смещаем центр вниз, чтобы балун не уходил под верхнюю панель
+      const targetLat = isMobile() ? lat - 0.0022 : lat;
+      map.setCenter([targetLat, lon], Math.max(map.getZoom(), 16), { duration: 250 });
+
+      const placemark = placemarkById.get(inst.id);
+      if (placemark) {
+        placemark.balloon.open();
+      }
+    }
+
+    function initMap() {
+      if (typeof ymaps === "undefined") {
+        document.getElementById("map").innerHTML =
+          '<div style="padding:24px;color:#b91c1c;font-family:sans-serif;">Не удалось загрузить Яндекс Карты. Проверьте API-ключ.</div>';
+        return;
+      }
+
+      ymaps.ready(() => {
+        map = new ymaps.Map("map", {
+          center: [56.850, 53.210],
+          zoom: 12,
+          controls: []
+        }, {
+          minZoom: 11,
+          maxZoom: 17,
+          restrictMapArea: [[56.70, 52.95], [57.00, 53.50]],
+          balloonMaxWidth: 300
+        });
+
+        clusterer = new ymaps.Clusterer({
+          preset: "islands#invertedBlueClusterIcons",
+          groupByCoordinates: false,
+          clusterDisableClickZoom: false,
+          clusterOpenBalloonOnClick: true,
+          clusterBalloonMaxWidth: 300
+        });
+
+        map.geoObjects.add(clusterer);
+
+        // При открытии любого балуна (например, по клику на маркер) сворачиваем шторку на мобильном
+        map.balloon.events.add("open", () => {
+          if (isMobile() && sidebar.classList.contains("expanded")) {
+            setSheetExpanded(false);
+          }
+        });
+
+        document.getElementById("zoomIn").addEventListener("click", () => {
+          map.setZoom(Math.min(map.getZoom() + 1, 17), { duration: 200 });
+        });
+        document.getElementById("zoomOut").addEventListener("click", () => {
+          map.setZoom(Math.max(map.getZoom() - 1, 11), { duration: 200 });
+        });
+        document.getElementById("resetView").addEventListener("click", () => {
+          map.setCenter([56.850, 53.210], 12, { duration: 250 });
+          map.balloon.close();
+          if (isMobile()) setSheetExpanded(false);
+        });
+
+        render();
+      });
+    }
+
+    function render() {
+      if (!map) return;
+
+      clusterer.removeAll();
+      placemarkById.clear();
+      listContainer.replaceChildren();
+
+      const filtered = INSTITUTIONS.filter(i => currentFilter === "all" || i.type === currentFilter);
+
+      counterEl.textContent = `Учреждений: ${filtered.length}`;
+      mobileCounterEl.textContent = filtered.length;
+      sheetSummary.textContent = `Список учреждений (${filtered.length})`;
+
+      const placemarks = [];
+
+      filtered.forEach(inst => {
+        const lat = Number(inst.lat);
+        const lon = Number(inst.lon);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+
+        const placemark = new ymaps.Placemark([lat, lon], {
+          balloonContentBody: buildBalloonContent(inst)
+        }, {
+          preset: inst.type === "university" ? "islands#blueCircleDotIcon" : "islands#blackCircleDotIcon"
+        });
+
+        placemarkById.set(inst.id, placemark);
+        placemarks.push(placemark);
+
+        const badges = [];
+        if (inst.funding) badges.push(`<span class="badge badge-blue">${fundingLabels[inst.funding] || ""}</span>`);
+        if (inst.study_form) badges.push(`<span class="badge">${formLabels[inst.study_form] || ""}</span>`);
+        if (inst.places) badges.push(`<span class="badge">Мест: ${escapeHtml(inst.places)}</span>`);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "list-item";
+        btn.innerHTML = `
+          <span class="item-name">${escapeHtml(inst.name)}</span>
+          <div class="item-badges">
+            <span class="badge">${escapeHtml(typeLabels[inst.type] || inst.type)}</span>
+            ${badges.join("")}
+          </div>
+          ${inst.address ? `<span class="item-address">${escapeHtml(inst.address)}</span>` : ""}
+        `;
+
+        btn.addEventListener("click", () => {
+          listContainer.querySelectorAll(".list-item").forEach(el => el.classList.remove("active"));
+          btn.classList.add("active");
+          openInstitutionOnMap(inst);
+        });
+
+        listContainer.appendChild(btn);
+      });
+
+      clusterer.add(placemarks);
+    }
+
+    // Синхронизация фильтров (и десктопных, и мобильных)
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        currentFilter = filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.filter === filter);
+        });
+        render();
+      });
+    });
+
+    // Кнопка развернуть/свернуть шторку
+    sheetToggle.addEventListener("click", () => {
+      setSheetExpanded(!sidebar.classList.contains("expanded"));
+    });
+
+    // Свайп шторки вверх/вниз на мобильных
+    let touchStartY = null;
+    function onTouchStart(e) {
+      touchStartY = e.touches[0].clientY;
+    }
+    function onTouchEnd(e) {
+      if (touchStartY === null) return;
+      const deltaY = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(deltaY) > 30) {
+        if (deltaY > 0) {
+          setSheetExpanded(true);   // свайп вверх — открыть
+        } else {
+          setSheetExpanded(false);  // свайп вниз — свернуть
+        }
+      }
+      touchStartY = null;
+    }
+    [sheetHandle, sheetHeader].forEach(el => {
+      el.addEventListener("touchstart", onTouchStart, { passive: true });
+      el.addEventListener("touchend", onTouchEnd, { passive: true });
+    });
+
+    window.addEventListener("resize", () => {
+      if (map) map.container.fitToViewport();
+    });
+
+    initMap();
+  </script>
+</body>
+</html>
