@@ -86,6 +86,9 @@
     .quick-btn-accent {
       background: #eff6ff; color: var(--accent); border-color: #bfdbfe;
     }
+    .quick-btn-reset {
+      background: #fef2f2; color: var(--red); border-color: #fecaca;
+    }
 
     .filters-panel {
       padding: 8px 16px;
@@ -112,10 +115,19 @@
     }
     .toggle-chip.active { background: #111827; color: #fff; border-color: #111827; }
 
+    .district-row {
+      display: flex; gap: 6px; align-items: center;
+    }
     .district-select {
-      width: 100%; padding: 6px 8px; border: 1px solid var(--border);
+      flex: 1; padding: 6px 8px; border: 1px solid var(--border);
       border-radius: 6px; font: inherit; font-size: 12px; background: #fff; color: var(--text);
     }
+    .reset-btn {
+      padding: 6px 10px; border: 1px solid #fecaca; border-radius: 6px;
+      background: #fef2f2; color: var(--red); font: inherit; font-size: 11px;
+      font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .reset-btn:hover { background: #fee2e2; }
 
     .search-box { padding: 8px 16px 0; }
     .search-box input {
@@ -169,6 +181,23 @@
       color: #d1d5db; line-height: 1; padding: 0;
     }
     .fav-btn.active { color: #f59e0b; }
+
+    .empty-state {
+      padding: 24px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .empty-state button {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
     .compare-bar {
       position: absolute; bottom: 0; left: 390px; right: 0; z-index: 750;
@@ -284,6 +313,7 @@
       background: #fff; font-size: 12px; cursor: pointer; font-family: inherit;
     }
     .quiz-opt.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .quiz-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 
     .fav-list-item {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
@@ -413,6 +443,7 @@
         <button class="quick-btn quick-btn-accent" id="openQuizBtn" type="button">🧭 Не знаю, кем быть?</button>
         <button class="quick-btn" id="openFavBtn" type="button">★ Избранное (<span id="favCount">0</span>)</button>
         <button class="quick-btn" id="openHelpBtn" type="button">? Помощь и памятка</button>
+        <button class="quick-btn quick-btn-reset" id="resetFiltersTop" type="button">↺ Сбросить</button>
       </div>
 
       <div class="search-box">
@@ -438,9 +469,12 @@
           <button class="toggle-chip" type="button" data-toggle="fulltime">Очно</button>
         </div>
 
-        <select class="district-select" id="districtSelect" aria-label="Район города">
-          <option value="all">Все районы города</option>
-        </select>
+        <div class="district-row">
+          <select class="district-select" id="districtSelect" aria-label="Район города">
+            <option value="all">Все районы города</option>
+          </select>
+          <button class="reset-btn" id="resetFiltersPanel" type="button">↺ Сброс</button>
+        </div>
       </div>
 
       <div class="interest-chips" id="interestChips">
@@ -519,7 +553,10 @@
           <button class="quiz-opt" data-val="none">Не важно</button>
         </div>
       </div>
-      <button class="compare-btn" id="quizApply" type="button">Подобрать учреждения</button>
+      <div class="quiz-actions">
+        <button class="compare-btn" id="quizApply" type="button">Подобрать учреждения</button>
+        <button class="quick-btn quick-btn-reset" id="quizResetBtn" type="button">Сбросить ответы</button>
+      </div>
     </div>
   </div>
 
@@ -589,16 +626,10 @@
     const typeLabels = { university: "Вуз", college: "Колледж / техникум" };
     const fundingLabels = { budget: "Бюджет", paid: "Платно", mixed: "Бюджет / платно" };
     const formLabels = { "full-time": "Очно", "part-time": "Заочно", mixed: "Очно / заочно" };
-    const admissionLabels = { after_9: "После 9 и 11", after_11: "После 11" };
     const tagLabels = {
       it: "IT", medicine: "Медицина", engineering: "Инженерия", economics: "Экономика",
       creative: "Творчество", service: "Сервис", construction: "Строительство",
       transport: "Транспорт", pedagogy: "Педагогика", law: "Право", agriculture: "Сельское хозяйство"
-    };
-    const examLabels = {
-      russian: "Русский", math: "Математика", it: "Информатика", physics: "Физика",
-      chemistry: "Химия", biology: "Биология", social: "Обществознание",
-      history: "История", foreign: "Ин. язык", literature: "Литература"
     };
 
     const sidebar = document.getElementById("sidebar");
@@ -625,6 +656,7 @@
     const quizModal = document.getElementById("quizModal");
     const quizClose = document.getElementById("quizClose");
     const quizApply = document.getElementById("quizApply");
+    const quizResetBtn = document.getElementById("quizResetBtn");
     const favModal = document.getElementById("favModal");
     const favClose = document.getElementById("favClose");
     const favList = document.getElementById("favList");
@@ -654,7 +686,6 @@
       favCount.textContent = favorites.size;
     }
 
-    // Заполнение районов
     function initDistricts() {
       const districts = [...new Set(INSTITUTIONS.map(i => i.district).filter(Boolean))].sort();
       districts.forEach(d => {
@@ -683,6 +714,36 @@
       const count = compareSet.size;
       compareCount.textContent = `Выбрано: ${count}`;
       compareBar.classList.toggle("visible", count > 0);
+    }
+
+    function resetAllFilters(shouldRender = true) {
+      currentGrade = "all";
+      currentType = "all";
+      currentTag = null;
+      currentExams = new Set();
+      currentDistrict = "all";
+      toggles = { budget: false, dormitory: false, fulltime: false };
+      searchQuery = "";
+
+      searchInput.value = "";
+      districtSelect.value = "all";
+
+      document.querySelectorAll("[data-grade-filter]").forEach(b => {
+        b.classList.toggle("active", b.dataset.gradeFilter === "all");
+      });
+      document.querySelectorAll("[data-type-filter]").forEach(b => {
+        b.classList.toggle("active", b.dataset.typeFilter === "all");
+      });
+      document.querySelectorAll("[data-toggle]").forEach(b => b.classList.remove("active"));
+      interestChips.querySelectorAll(".interest-chip").forEach(c => c.classList.remove("active"));
+      examChips.querySelectorAll(".interest-chip").forEach(c => c.classList.remove("active"));
+
+      if (shouldRender) render();
+    }
+
+    function resetQuizAnswers() {
+      Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+      quizModal.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("selected"));
     }
 
     function buildBalloonContent(inst) {
@@ -802,7 +863,6 @@
     }
 
     function matchesFilters(inst) {
-      // После 9 / После 11
       if (currentGrade !== "all") {
         if (!Array.isArray(inst.admission) || !inst.admission.includes(currentGrade)) return false;
       }
@@ -850,6 +910,18 @@
       counterEl.textContent = `Найдено: ${filtered.length} из ${INSTITUTIONS.length}`;
       mobileCounterEl.textContent = filtered.length;
       sheetSummary.textContent = `Список (${filtered.length})`;
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.innerHTML = `
+          <div>По выбранным фильтрам ничего не найдено.</div>
+          <button type="button" id="emptyResetBtn">↺ Сбросить фильтры</button>
+        `;
+        listContainer.appendChild(empty);
+        empty.querySelector("#emptyResetBtn").addEventListener("click", () => resetAllFilters(true));
+        return;
+      }
 
       const placemarks = [];
       filtered.forEach(inst => {
@@ -902,7 +974,7 @@
       clusterer.add(placemarks);
     }
 
-    // Фильтры: класс (десктоп + мобильные)
+    // Фильтры
     document.querySelectorAll("[data-grade-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
         const val = btn.dataset.gradeFilter;
@@ -912,7 +984,6 @@
       });
     });
 
-    // Фильтры: тип
     document.querySelectorAll("[data-type-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
         const val = btn.dataset.typeFilter;
@@ -922,7 +993,6 @@
       });
     });
 
-    // Тумблеры Бюджет / Общежитие / Очно
     document.querySelectorAll("[data-toggle]").forEach(btn => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.toggle;
@@ -935,6 +1005,16 @@
     districtSelect.addEventListener("change", (e) => {
       currentDistrict = e.target.value;
       render();
+    });
+
+    document.getElementById("resetFiltersTop").addEventListener("click", () => {
+      resetAllFilters(true);
+      resetQuizAnswers();
+    });
+
+    document.getElementById("resetFiltersPanel").addEventListener("click", () => {
+      resetAllFilters(true);
+      resetQuizAnswers();
     });
 
     interestChips.querySelectorAll(".interest-chip").forEach(chip => {
@@ -968,7 +1048,6 @@
 
     searchInput.addEventListener("input", (e) => { searchQuery = e.target.value.trim(); render(); });
 
-    // Шторка
     sheetToggle.addEventListener("click", () => setSheetExpanded(!sidebar.classList.contains("expanded")));
 
     let touchStartY = null;
@@ -984,7 +1063,6 @@
       el.addEventListener("touchend", onTouchEnd, { passive: true });
     });
 
-    // Сравнение
     compareOpen.addEventListener("click", () => {
       const items = [...compareSet].map(id => INSTITUTIONS.find(i => i.id === id)).filter(Boolean);
       if (!items.length) return;
@@ -1014,12 +1092,10 @@
     compareClose.addEventListener("click", () => compareModal.classList.remove("visible"));
     compareModal.addEventListener("click", (e) => { if (e.target === compareModal) compareModal.classList.remove("visible"); });
 
-    // Помощь
     document.getElementById("openHelpBtn").addEventListener("click", () => helpModal.classList.add("visible"));
     helpClose.addEventListener("click", () => helpModal.classList.remove("visible"));
     helpModal.addEventListener("click", (e) => { if (e.target === helpModal) helpModal.classList.remove("visible"); });
 
-    // Мини-тест
     document.getElementById("openQuizBtn").addEventListener("click", () => {
       quizModal.classList.add("visible");
       if (isMobile()) setSheetExpanded(false);
@@ -1036,14 +1112,15 @@
       });
     });
 
+    quizResetBtn.addEventListener("click", () => {
+      resetQuizAnswers();
+      resetAllFilters(true);
+      quizModal.classList.remove("visible");
+    });
+
     quizApply.addEventListener("click", () => {
-      // Сброс предыдущих фильтров
-      currentTag = null;
-      interestChips.querySelectorAll(".interest-chip").forEach(c => c.classList.remove("active"));
-      toggles = { budget: false, dormitory: false, fulltime: false };
-      document.querySelectorAll("[data-toggle]").forEach(b => b.classList.remove("active"));
-      currentType = "all";
-      document.querySelectorAll("[data-type-filter]").forEach(b => b.classList.toggle("active", b.dataset.typeFilter === "all"));
+      resetAllFilters(false);
+      resetQuizAnswers();
 
       if (quizAnswers.interest) {
         currentTag = quizAnswers.interest;
@@ -1063,12 +1140,24 @@
         document.querySelector('[data-toggle="dormitory"]').classList.add("active");
       }
 
+      // Сохраняем ответы, чтобы при повторном открытии они не сбрасывались до нового клика
+      const savedAnswers = { ...quizAnswers };
+
       render();
       quizModal.classList.remove("visible");
       if (isMobile()) setSheetExpanded(true);
+
+      // Возвращаем выбранные визуальные кнопки в тесте
+      Object.entries(savedAnswers).forEach(([q, val]) => {
+        const qEl = quizModal.querySelector(`.quiz-question[data-q="${q}"]`);
+        if (!qEl) return;
+        qEl.querySelectorAll(".quiz-opt").forEach(b => {
+          b.classList.toggle("selected", b.dataset.val === val);
+        });
+        quizAnswers[q] = val;
+      });
     });
 
-    // Избранное
     function renderFavModal() {
       const items = [...favorites].map(id => INSTITUTIONS.find(i => i.id === id)).filter(Boolean);
       if (!items.length) {
@@ -1106,7 +1195,6 @@
 
     document.getElementById("printFavBtn").addEventListener("click", () => window.print());
 
-    // Обратная связь
     feedbackForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const payload = {
