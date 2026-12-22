@@ -24,7 +24,7 @@ def index():
     if not template_path.exists():
         return jsonify({
             "error": "template_not_found",
-            "message": f"Файл не найден: {template_path}. Убедитесь, что в репозитории есть папка templates с файлом index.html"
+            "message": f"Файл не найден: {template_path}"
         }), 500
     try:
         institutions = load_institutions()
@@ -39,33 +39,18 @@ def index():
         return jsonify({"error": "internal_error", "message": str(exc)}), 500
 
 
-@app.route("/api/institutions")
-def api_institutions():
-    try:
-        institutions = load_institutions()
-    except Exception as exc:
-        return jsonify({"error": "internal_error", "message": str(exc)}), 500
-
-    type_filter = request.args.get("type")
-    if type_filter is not None:
-        if type_filter not in {"university", "college"}:
-            return jsonify({
-                "error": "invalid_type",
-                "message": "Параметр type должен быть 'university' или 'college'"
-            }), 400
-        institutions = [i for i in institutions if i.get("type") == type_filter]
-
-    q = request.args.get("q")
-    if q is not None:
-        if not isinstance(q, str) or not q.strip():
-            return jsonify({
-                "error": "invalid_query",
-                "message": "Параметр q должен быть непустой строкой"
-            }), 400
-        q_lower = q.strip().lower()
-        institutions = [i for i in institutions if q_lower in i.get("name", "").lower()]
-
-    return jsonify(institutions)
+@app.route("/api/feedback", methods=["POST"])
+def api_feedback():
+    data = request.get_json(silent=True)
+    if not data or not isinstance(data, dict):
+        return jsonify({"error": "bad_request", "message": "Ожидается JSON"}), 400
+    name = str(data.get("name", "")).strip()
+    grade = str(data.get("grade", "")).strip()
+    question = str(data.get("question", "")).strip()
+    if not question:
+        return jsonify({"error": "validation", "message": "Вопрос не может быть пустым"}), 400
+    app.logger.info("Feedback: name=%s grade=%s question=%s", name, grade, question)
+    return jsonify({"status": "ok", "message": "Спасибо! Вопрос получен."}), 200
 
 
 @app.route("/healthz")
