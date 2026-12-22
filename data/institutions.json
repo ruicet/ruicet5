@@ -24,12 +24,21 @@
     "careers": ["программист", "экономист", "юрист", "педагог", "биолог", "дизайнер"],
     "data_year": "2026/2027",
     "specialties": [
+      {"name": "Математика и механика", "duration": "4 года", "tags": ["it", "math"]},
       {"name": "Прикладная математика и информатика", "duration": "4 года", "tags": ["it", "math"]},
-      {"name": "Экономика", "duration": "4 года", "tags": ["economics"]},
-      {"name": "Юриспруденция", "duration": "4 года", "tags": ["law"]},
-      {"name": "Педагогическое образование", "duration": "4 года", "tags": ["pedagogy"]},
+      {"name": "Картография и геоинформатика", "duration": "4 года", "tags": ["it", "science"]},
+      {"name": "Информатика и вычислительная техника", "duration": "4 года", "tags": ["it"]},
+      {"name": "Физика и астрономия", "duration": "4 года", "tags": ["science"]},
+      {"name": "Химия", "duration": "4 года", "tags": ["science"]},
       {"name": "Биология", "duration": "4 года", "tags": ["science", "medicine"]},
-      {"name": "Лингвистика", "duration": "4 года", "tags": ["creative", "pedagogy"]}
+      {"name": "Экономика", "duration": "4 года", "tags": ["economics"]},
+      {"name": "Менеджмент", "duration": "4 года", "tags": ["economics"]},
+      {"name": "Юриспруденция", "duration": "4 года", "tags": ["law"]},
+      {"name": "Политология", "duration": "4 года", "tags": ["law", "social"]},
+      {"name": "Педагогическое образование", "duration": "4 года", "tags": ["pedagogy"]},
+      {"name": "Лингвистика", "duration": "4 года", "tags": ["creative", "pedagogy"]},
+      {"name": "История", "duration": "4 года", "tags": ["pedagogy", "history"]},
+      {"name": "Дизайн", "duration": "4 года", "tags": ["creative"]}
     ]
   },
   {
@@ -57,11 +66,22 @@
     "careers": ["инженер", "программист", "строитель", "робототехник", "дизайнер"],
     "data_year": "2026/2027",
     "specialties": [
+      {"name": "Программная инженерия", "duration": "4 года", "tags": ["it"]},
       {"name": "Информационные системы и технологии", "duration": "4 года", "tags": ["it"]},
+      {"name": "Информатика и вычислительная техника", "duration": "4 года", "tags": ["it"]},
+      {"name": "Информационная безопасность", "duration": "5 лет", "tags": ["it"]},
       {"name": "Машиностроение", "duration": "4 года", "tags": ["engineering"]},
-      {"name": "Строительство", "duration": "4 года", "tags": ["construction"]},
+      {"name": "Мехатроника и робототехника", "duration": "4 года", "tags": ["engineering", "it"]},
+      {"name": "Технологические машины и оборудование", "duration": "4 года", "tags": ["engineering"]},
+      {"name": "Энергетическое машиностроение", "duration": "4 года", "tags": ["engineering"]},
       {"name": "Электроэнергетика и электротехника", "duration": "4 года", "tags": ["engineering"]},
-      {"name": "Информационная безопасность", "duration": "5 лет", "tags": ["it"]}
+      {"name": "Приборостроение", "duration": "4 года", "tags": ["engineering"]},
+      {"name": "Радиотехника", "duration": "4 года", "tags": ["engineering"]},
+      {"name": "Строительство", "duration": "4 года", "tags": ["construction"]},
+      {"name": "Архитектура", "duration": "5 лет", "tags": ["construction", "creative"]},
+      {"name": "Экономика", "duration": "4 года", "tags": ["economics"]},
+      {"name": "Менеджмент", "duration": "4 года", "tags": ["economics"]},
+      {"name": "Дизайн", "duration": "4 года", "tags": ["creative"]}
     ]
   },
   {
@@ -86,13 +106,15 @@
     "exam_subjects": ["russian", "chemistry", "biology"],
     "passing_score": "от 141 (мин. проходной, 2026)",
     "tags": ["medicine", "science"],
-    "careers": ["врач", "стоматолог", "фармацевт", "медсестра"],
+    "careers": ["врач", "стоматолог", "фармацевт", "медсестра", "педиатр"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Лечебное дело", "duration": "6 лет", "tags": ["medicine"]},
       {"name": "Педиатрия", "duration": "6 лет", "tags": ["medicine"]},
       {"name": "Стоматология", "duration": "5 лет", "tags": ["medicine"]},
-      {"name": "Фармация", "duration": "5 лет", "tags": ["medicine"]}
+      {"name": "Фармация", "duration": "5 лет", "tags": ["medicine"]},
+      {"name": "Сестринское дело", "duration": "4 года", "tags": ["medicine"]},
+      {"name": "Медико-профилактическое дело", "duration": "6 лет", "tags": ["medicine"]}
     ]
   },
   {
@@ -121,9 +143,13 @@
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Агрономия", "duration": "4 года", "tags": ["agriculture"]},
-      {"name": "Ветеринария", "duration": "5 лет", "tags": ["agriculture", "medicine"]},
       {"name": "Агроинженерия", "duration": "4 года", "tags": ["engineering", "agriculture"]},
-      {"name": "Экономика", "duration": "4 года", "tags": ["economics"]}
+      {"name": "Зоотехния", "duration": "4 года", "tags": ["agriculture"]},
+      {"name": "Ветеринария", "duration": "5 лет", "tags": ["agriculture", "medicine"]},
+      {"name": "Экономика", "duration": "4 года", "tags": ["economics"]},
+      {"name": "Землеустройство и кадастры", "duration": "4 года", "tags": ["agriculture", "construction"]},
+      {"name": "Лесное дело", "duration": "4 года", "tags": ["agriculture", "science"]},
+      {"name": "Технология производства и переработки сельхозпродукции", "duration": "4 года", "tags": ["agriculture"]}
     ]
   },
   {
@@ -148,13 +174,18 @@
     "exam_subjects": ["russian", "social", "math", "foreign"],
     "passing_score": "уточняется",
     "tags": ["economics", "law", "creative", "it", "pedagogy"],
-    "careers": ["психолог", "экономист", "юрист", "дизайнер"],
+    "careers": ["психолог", "экономист", "юрист", "дизайнер", "менеджер"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Психология", "duration": "4 года", "tags": ["pedagogy"]},
       {"name": "Экономика", "duration": "4 года", "tags": ["economics"]},
+      {"name": "Менеджмент", "duration": "4 года", "tags": ["economics"]},
       {"name": "Юриспруденция", "duration": "4 года", "tags": ["law"]},
-      {"name": "Дизайн", "duration": "4 года", "tags": ["creative"]}
+      {"name": "Бизнес-информатика", "duration": "4 года", "tags": ["it", "economics"]},
+      {"name": "Государственное и муниципальное управление", "duration": "4 года", "tags": ["law", "economics"]},
+      {"name": "Педагогическое образование", "duration": "4 года", "tags": ["pedagogy"]},
+      {"name": "Дизайн", "duration": "4 года", "tags": ["creative"]},
+      {"name": "Электроэнергетика и электротехника", "duration": "4 года", "tags": ["engineering"]}
     ]
   },
   {
@@ -183,8 +214,10 @@
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Информатика и вычислительная техника", "duration": "4 года", "tags": ["it"]},
+      {"name": "Энерго- и ресурсосберегающие процессы", "duration": "4 года", "tags": ["engineering"]},
+      {"name": "Нефтегазовое дело", "duration": "4 года", "tags": ["engineering"]},
       {"name": "Строительство", "duration": "4 года", "tags": ["construction"]},
-      {"name": "Нефтегазовое дело", "duration": "4 года", "tags": ["engineering"]}
+      {"name": "Экономика", "duration": "4 года", "tags": ["economics"]}
     ]
   },
   {
@@ -214,7 +247,9 @@
     "specialties": [
       {"name": "Информационные технологии", "duration": "4 года", "tags": ["it"]},
       {"name": "Инженерия", "duration": "4 года", "tags": ["engineering"]},
-      {"name": "Экономика", "duration": "4 года", "tags": ["economics"]}
+      {"name": "Экономика", "duration": "4 года", "tags": ["economics"]},
+      {"name": "Менеджмент", "duration": "4 года", "tags": ["economics"]},
+      {"name": "Технологии материалов", "duration": "4 года", "tags": ["engineering"]}
     ]
   },
   {
@@ -244,7 +279,8 @@
     "specialties": [
       {"name": "Юриспруденция", "duration": "4 года", "tags": ["law"]},
       {"name": "Правоохранительная деятельность", "duration": "4 года", "tags": ["law"]},
-      {"name": "Судебная экспертиза", "duration": "5 лет", "tags": ["law"]}
+      {"name": "Судебная экспертиза", "duration": "5 лет", "tags": ["law"]},
+      {"name": "Правовое обеспечение национальной безопасности", "duration": "5 лет", "tags": ["law"]}
     ]
   },
   {
@@ -274,7 +310,11 @@
     "specialties": [
       {"name": "Информационные системы и технологии", "duration": "4 года", "tags": ["it"]},
       {"name": "Экономика", "duration": "4 года", "tags": ["economics"]},
-      {"name": "Технология продукции общественного питания", "duration": "4 года", "tags": ["service"]}
+      {"name": "Менеджмент", "duration": "4 года", "tags": ["economics"]},
+      {"name": "Торговое дело", "duration": "4 года", "tags": ["economics", "service"]},
+      {"name": "Юриспруденция", "duration": "4 года", "tags": ["law"]},
+      {"name": "Технология продукции общественного питания", "duration": "4 года", "tags": ["service"]},
+      {"name": "Таможенное дело", "duration": "4 года", "tags": ["law", "economics"]}
     ]
   },
   {
@@ -302,9 +342,11 @@
     "careers": ["педагог", "психолог", "воспитатель"],
     "data_year": "2026/2027",
     "specialties": [
-      {"name": "Педагогическое образование", "duration": "4 года", "tags": ["pedagogy"]},
+      {"name": "Педагогическое образование (дошкольное)", "duration": "4 года", "tags": ["pedagogy"]},
       {"name": "Психолого-педагогическое образование", "duration": "4 года", "tags": ["pedagogy"]},
-      {"name": "Начальное образование", "duration": "4 года", "tags": ["pedagogy"]}
+      {"name": "Специальное (дефектологическое) образование", "duration": "4 года", "tags": ["pedagogy"]},
+      {"name": "Начальное образование", "duration": "4 года", "tags": ["pedagogy"]},
+      {"name": "История", "duration": "4 года", "tags": ["pedagogy", "history"]}
     ]
   },
   {
@@ -333,7 +375,10 @@
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Технология транспортных процессов", "duration": "4 года", "tags": ["transport"]},
-      {"name": "Эксплуатация железных дорог", "duration": "5 лет", "tags": ["transport"]}
+      {"name": "Системы обеспечения движения поездов", "duration": "5 лет", "tags": ["transport"]},
+      {"name": "Подвижной состав железных дорог", "duration": "5 лет", "tags": ["transport"]},
+      {"name": "Эксплуатация железных дорог", "duration": "5 лет", "tags": ["transport"]},
+      {"name": "Менеджмент", "duration": "4 года", "tags": ["economics"]}
     ]
   },
   {
@@ -357,13 +402,16 @@
     "exams": "ЕГЭ: русский, обществознание/математика",
     "exam_subjects": ["russian", "social", "math", "history"],
     "passing_score": "уточняется",
-    "tags": ["economics", "law"],
+    "tags": ["economics", "law", "it"],
     "careers": ["государственный служащий", "экономист", "менеджер", "юрист"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Государственное и муниципальное управление", "duration": "4 года", "tags": ["economics", "law"]},
       {"name": "Экономика", "duration": "4 года", "tags": ["economics"]},
-      {"name": "Юриспруденция", "duration": "4 года", "tags": ["law"]}
+      {"name": "Менеджмент", "duration": "4 года", "tags": ["economics"]},
+      {"name": "Юриспруденция", "duration": "4 года", "tags": ["law"]},
+      {"name": "Информационные системы и технологии", "duration": "4 года", "tags": ["it"]},
+      {"name": "Прикладная математика и информатика", "duration": "4 года", "tags": ["it", "math"]}
     ]
   },
   {
@@ -388,12 +436,16 @@
     "exam_subjects": ["russian", "math"],
     "passing_score": "средний балл 3.5+",
     "tags": ["it", "economics", "service", "law"],
-    "careers": ["программист", "бухгалтер", "повар", "юрист"],
+    "careers": ["программист", "бухгалтер", "повар", "юрист", "товаровед"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Информатика и вычислительная техника", "duration": "3 года 10 мес.", "tags": ["it"]},
+      {"name": "Разработка и управление программным обеспечением", "duration": "3 года 10 мес.", "tags": ["it"]},
+      {"name": "Поварское и кондитерское дело", "duration": "3 года 10 мес.", "tags": ["service"]},
       {"name": "Торговое дело", "duration": "2 года 10 мес.", "tags": ["economics", "service"]},
-      {"name": "Поварское и кондитерское дело", "duration": "3 года 10 мес.", "tags": ["service"]}
+      {"name": "Юриспруденция", "duration": "2 года 10 мес.", "tags": ["law"]},
+      {"name": "Правоохранительная деятельность", "duration": "3 года 10 мес.", "tags": ["law"]},
+      {"name": "Туризм и гостеприимство", "duration": "3 года 10 мес.", "tags": ["service"]}
     ]
   },
   {
@@ -409,7 +461,7 @@
     "vk_url": "https://vk.com/urspk_life",
     "funding": "budget",
     "study_form": "full-time",
-    "places": "25 бюджетных (физкультура)",
+    "places": "250 бюджетных (всего, 2026)",
     "tuition": "от 93 500 ₽/год",
     "dormitory": true,
     "military_dept": false,
@@ -417,13 +469,15 @@
     "exams": "конкурс аттестатов / творческое испытание",
     "exam_subjects": ["russian", "math", "social", "biology"],
     "passing_score": "средний балл 4.0+",
-    "tags": ["pedagogy", "creative"],
-    "careers": ["воспитатель", "учитель начальных классов", "педагог допобразования"],
+    "tags": ["pedagogy", "creative", "service"],
+    "careers": ["воспитатель", "учитель начальных классов", "педагог допобразования", "соцработник"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Физическая культура", "duration": "3 года 10 мес.", "tags": ["pedagogy"]},
       {"name": "Преподавание в начальных классах", "duration": "3 года 10 мес.", "tags": ["pedagogy"]},
-      {"name": "Дошкольное образование", "duration": "3 года 10 мес.", "tags": ["pedagogy"]}
+      {"name": "Дошкольное образование", "duration": "3 года 10 мес.", "tags": ["pedagogy"]},
+      {"name": "Педагогика дополнительного образования", "duration": "3 года 10 мес.", "tags": ["pedagogy", "creative"]},
+      {"name": "Социальная работа", "duration": "2 года 10 мес.", "tags": ["service"]}
     ]
   },
   {
@@ -448,11 +502,15 @@
     "exam_subjects": ["russian", "math"],
     "passing_score": "средний балл 3.8+",
     "tags": ["service", "economics", "food"],
-    "careers": ["логист", "товаровед", "повар", "кондитер"],
+    "careers": ["логист", "товаровед", "повар", "кондитер", "технолог"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Операционная деятельность в логистике", "duration": "2 года 10 мес.", "tags": ["economics", "service"]},
-      {"name": "Поварское и кондитерское дело", "duration": "3 года 10 мес.", "tags": ["food", "service"]}
+      {"name": "Коммерция (по отраслям)", "duration": "2 года 10 мес.", "tags": ["economics"]},
+      {"name": "Поварское и кондитерское дело", "duration": "3 года 10 мес.", "tags": ["food", "service"]},
+      {"name": "Технология хлеба, кондитерских и макаронных изделий", "duration": "3 года 10 мес.", "tags": ["food"]},
+      {"name": "Технология молока и молочных продуктов", "duration": "3 года 10 мес.", "tags": ["food"]},
+      {"name": "Туризм и гостеприимство", "duration": "3 года 10 мес.", "tags": ["service"]}
     ]
   },
   {
@@ -477,11 +535,15 @@
     "exam_subjects": ["russian", "math"],
     "passing_score": "средний балл 3.2+",
     "tags": ["food", "service"],
-    "careers": ["повар", "кондитер", "пекарь", "технолог"],
+    "careers": ["повар", "кондитер", "пекарь", "технолог", "продавец"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Поварское и кондитерское дело", "duration": "3 года 10 мес.", "tags": ["food"]},
-      {"name": "Пекарь", "duration": "2 года 10 мес.", "tags": ["food"]}
+      {"name": "Пекарь", "duration": "2 года 10 мес.", "tags": ["food"]},
+      {"name": "Технология хлеба, кондитерских и макаронных изделий", "duration": "3 года 10 мес.", "tags": ["food"]},
+      {"name": "Технология продукции общественного питания", "duration": "3 года 10 мес.", "tags": ["food"]},
+      {"name": "Продавец, контролер-кассир", "duration": "2 года 10 мес.", "tags": ["service"]},
+      {"name": "Техническая эксплуатация оборудования в торговле и общепите", "duration": "3 года 10 мес.", "tags": ["service", "engineering"]}
     ]
   },
   {
@@ -506,11 +568,15 @@
     "exam_subjects": ["russian", "math", "social", "history"],
     "passing_score": "средний балл 3.5+",
     "tags": ["law", "service"],
-    "careers": ["пожарный", "спасатель", "юрист", "госслужащий"],
+    "careers": ["пожарный", "спасатель", "юрист", "госслужащий", "соцработник"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Пожарная безопасность", "duration": "3 года 10 мес.", "tags": ["law", "service"]},
-      {"name": "Правоохранительная деятельность", "duration": "3 года 10 мес.", "tags": ["law"]}
+      {"name": "Правоохранительная деятельность", "duration": "3 года 10 мес.", "tags": ["law"]},
+      {"name": "Документационное обеспечение управления и архивоведение", "duration": "2 года 10 мес.", "tags": ["law", "economics"]},
+      {"name": "Право и организация социального обеспечения", "duration": "2 года 10 мес.", "tags": ["law"]},
+      {"name": "Государственное и муниципальное управление", "duration": "2 года 10 мес.", "tags": ["law", "economics"]},
+      {"name": "Защита в чрезвычайных ситуациях", "duration": "3 года 10 мес.", "tags": ["service"]}
     ]
   },
   {
@@ -535,11 +601,14 @@
     "exam_subjects": ["russian", "math"],
     "passing_score": "средний балл 3.5+",
     "tags": ["construction", "engineering"],
-    "careers": ["монтажник", "строитель", "архитектор"],
+    "careers": ["монтажник", "строитель", "архитектор", "сварщик"],
     "data_year": "2026/2027",
     "specialties": [
-      {"name": "Монтаж и эксплуатация внутренних сантехнических устройств", "duration": "3 года 10 мес.", "tags": ["construction"]},
-      {"name": "Строительство и эксплуатация зданий и сооружений", "duration": "3 года 10 мес.", "tags": ["construction"]}
+      {"name": "Монтаж и эксплуатация внутренних сантехнических устройств, кондиционирования воздуха и вентиляции", "duration": "3 года 10 мес.", "tags": ["construction"]},
+      {"name": "Строительство и эксплуатация зданий и сооружений", "duration": "3 года 10 мес.", "tags": ["construction"]},
+      {"name": "Архитектура", "duration": "3 года 10 мес.", "tags": ["construction", "creative"]},
+      {"name": "Управление, эксплуатация и обслуживание многоквартирного дома", "duration": "2 года 10 мес.", "tags": ["construction", "economics"]},
+      {"name": "Сварочное производство", "duration": "3 года 10 мес.", "tags": ["engineering"]}
     ]
   },
   {
@@ -569,7 +638,13 @@
     "specialties": [
       {"name": "Архитектура", "duration": "3 года 10 мес.", "tags": ["construction", "creative"]},
       {"name": "Строительство и эксплуатация зданий и сооружений", "duration": "3 года 10 мес.", "tags": ["construction"]},
-      {"name": "Сварщик", "duration": "2 года 10 мес.", "tags": ["construction"]}
+      {"name": "Мастер столярно-плотничных, паркетных и стекольных работ", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Слесарь по ремонту строительных машин", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Сварщик", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Столяр строительный", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Штукатур", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Облицовщик-плиточник", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Оператор информационных систем и ресурсов", "duration": "2 года 10 мес.", "tags": ["it"]}
     ]
   },
   {
@@ -598,7 +673,11 @@
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Эксплуатация и обслуживание многоквартирного дома", "duration": "3 года 10 мес.", "tags": ["construction"]},
-      {"name": "Водоснабжение и водоотведение", "duration": "3 года 10 мес.", "tags": ["construction"]}
+      {"name": "Водоснабжение и водоотведение", "duration": "3 года 10 мес.", "tags": ["construction"]},
+      {"name": "Строительство и эксплуатация зданий и сооружений", "duration": "3 года 10 мес.", "tags": ["construction"]},
+      {"name": "Монтаж и эксплуатация внутренних сантехнических устройств", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Электромонтаж", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Сварочное производство", "duration": "3 года 10 мес.", "tags": ["engineering"]}
     ]
   },
   {
@@ -623,11 +702,13 @@
     "exam_subjects": ["russian", "math", "physics"],
     "passing_score": "средний балл 3.8+",
     "tags": ["transport", "engineering"],
-    "careers": ["железнодорожник", "машинист", "логист"],
+    "careers": ["железнодорожник", "машинист", "логист", "техник"],
     "data_year": "2026/2027",
     "specialties": [
-      {"name": "Строительство железных дорог", "duration": "3 года 10 мес.", "tags": ["transport", "construction"]},
-      {"name": "Организация перевозок и управление на транспорте", "duration": "3 года 10 мес.", "tags": ["transport"]}
+      {"name": "Строительство железных дорог, путь и путевое хозяйство", "duration": "3 года 10 мес.", "tags": ["transport", "construction"]},
+      {"name": "Автоматика и телемеханика на транспорте", "duration": "3 года 10 мес.", "tags": ["transport", "it"]},
+      {"name": "Организация перевозок и управление на транспорте", "duration": "3 года 10 мес.", "tags": ["transport"]},
+      {"name": "Техническая эксплуатация подвижного состава железных дорог", "duration": "3 года 10 мес.", "tags": ["transport", "engineering"]}
     ]
   },
   {
@@ -652,11 +733,15 @@
     "exam_subjects": ["russian", "math"],
     "passing_score": "средний балл 3.36+",
     "tags": ["transport", "food", "engineering"],
-    "careers": ["автомеханик", "повар", "технолог"],
+    "careers": ["автомеханик", "повар", "технолог", "логист"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Повар, кондитер", "duration": "2 года 10 мес.", "tags": ["food"]},
-      {"name": "Техническое обслуживание и ремонт двигателей", "duration": "3 года 10 мес.", "tags": ["transport", "engineering"]}
+      {"name": "Техническое обслуживание и ремонт двигателей, систем и агрегатов автомобилей", "duration": "3 года 10 мес.", "tags": ["transport", "engineering"]},
+      {"name": "Мастер по ремонту и обслуживанию автомобилей", "duration": "2 года 10 мес.", "tags": ["transport"]},
+      {"name": "Технология переработки древесины", "duration": "3 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Документационное обеспечение управления и архивоведение", "duration": "2 года 10 мес.", "tags": ["economics", "law"]},
+      {"name": "Технология металлообрабатывающего производства", "duration": "3 года 10 мес.", "tags": ["engineering"]}
     ]
   },
   {
@@ -681,13 +766,19 @@
     "exam_subjects": ["russian", "math", "it", "physics", "social"],
     "passing_score": "средний балл 3.66+",
     "tags": ["it", "engineering", "law", "construction"],
-    "careers": ["программист", "мехатроник", "правоохранитель", "монтажник"],
+    "careers": ["программист", "мехатроник", "правоохранитель", "монтажник", "сварщик"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Правоохранительная деятельность", "duration": "3 года 10 мес.", "tags": ["law"]},
       {"name": "Мехатроника и робототехника", "duration": "3 года 10 мес.", "tags": ["engineering", "it"]},
       {"name": "Разработка и управление программным обеспечением", "duration": "3 года 10 мес.", "tags": ["it"]},
-      {"name": "Водоснабжение и водоотведение", "duration": "3 года 10 мес.", "tags": ["construction"]}
+      {"name": "Информационные системы и программирование", "duration": "3 года 10 мес.", "tags": ["it"]},
+      {"name": "Технология машиностроения", "duration": "3 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Сварочное производство", "duration": "3 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Водоснабжение и водоотведение", "duration": "3 года 10 мес.", "tags": ["construction"]},
+      {"name": "Оператор станков с ЧПУ", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Технологии индустрии красоты", "duration": "3 года 10 мес.", "tags": ["creative", "service"]},
+      {"name": "Мастер по ремонту и обслуживанию автомобилей", "duration": "2 года 10 мес.", "tags": ["transport"]}
     ]
   },
   {
@@ -712,12 +803,17 @@
     "exam_subjects": ["russian", "math", "social", "it"],
     "passing_score": "средний балл 3.7+",
     "tags": ["it", "economics"],
-    "careers": ["программист", "бухгалтер", "банковский служащий"],
+    "careers": ["программист", "бухгалтер", "банковский служащий", "электромонтер"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Разработка и управление программным обеспечением", "duration": "3 года 10 мес.", "tags": ["it"]},
+      {"name": "Техническая эксплуатация и сопровождение информационных систем", "duration": "3 года 10 мес.", "tags": ["it"]},
+      {"name": "Информационные системы и программирование", "duration": "3 года 10 мес.", "tags": ["it"]},
       {"name": "Экономика и бухгалтерский учет", "duration": "2 года 10 мес.", "tags": ["economics"]},
-      {"name": "Банковское дело", "duration": "2 года 10 мес.", "tags": ["economics"]}
+      {"name": "Банковское дело", "duration": "2 года 10 мес.", "tags": ["economics"]},
+      {"name": "Товароведение", "duration": "2 года 10 мес.", "tags": ["economics", "service"]},
+      {"name": "Коммерция (по отраслям)", "duration": "2 года 10 мес.", "tags": ["economics"]},
+      {"name": "Электромонтер по ремонту и обслуживанию электрооборудования", "duration": "2 года 10 мес.", "tags": ["engineering"]}
     ]
   },
   {
@@ -742,13 +838,17 @@
     "exam_subjects": ["russian", "math", "physics"],
     "passing_score": "средний балл 3.5+",
     "tags": ["engineering", "construction", "it"],
-    "careers": ["сварщик", "электромонтер", "оператор БПЛА", "технолог"],
+    "careers": ["сварщик", "электромонтер", "оператор БПЛА", "технолог", "столяр"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Эксплуатация беспилотных авиационных систем", "duration": "3 года 10 мес.", "tags": ["engineering", "it"]},
       {"name": "Производство летательных аппаратов", "duration": "3 года 10 мес.", "tags": ["engineering"]},
       {"name": "Специальные машины и устройства", "duration": "3 года 10 мес.", "tags": ["engineering"]},
-      {"name": "Электромонтер по ремонту и обслуживанию электрооборудования", "duration": "2 года 10 мес.", "tags": ["engineering"]}
+      {"name": "Электромонтер по ремонту и обслуживанию электрооборудования", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Сварщик", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Мастер столярно-плотничных и паркетных работ", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Мастер отделочных строительных работ", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Делопроизводитель", "duration": "2 года 10 мес.", "tags": ["economics", "law"]}
     ]
   },
   {
@@ -773,11 +873,16 @@
     "exam_subjects": ["russian", "math", "physics"],
     "passing_score": "средний балл 3.0+",
     "tags": ["engineering", "transport", "economics"],
-    "careers": ["бурильщик", "оператор скважин", "электромонтер"],
+    "careers": ["бурильщик", "оператор скважин", "электромонтер", "бухгалтер"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Разработка и эксплуатация нефтяных и газовых месторождений", "duration": "3 года 10 мес.", "tags": ["engineering"]},
-      {"name": "Оператор нефтяных и газовых скважин", "duration": "2 года 10 мес.", "tags": ["engineering"]}
+      {"name": "Оператор нефтяных и газовых скважин", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Бурильщик эксплуатационных и разведочных скважин", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Эксплуатация и обслуживание электрического и электромеханического оборудования", "duration": "3 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Оператор информационных систем и ресурсов", "duration": "2 года 10 мес.", "tags": ["it"]},
+      {"name": "Мастер отделочных строительных и декоративных работ", "duration": "2 года 10 мес.", "tags": ["construction"]},
+      {"name": "Экономика и бухгалтерский учет", "duration": "2 года 10 мес.", "tags": ["economics"]}
     ]
   },
   {
@@ -802,12 +907,16 @@
     "exam_subjects": ["russian", "biology", "chemistry"],
     "passing_score": "средний балл 4.0+",
     "tags": ["medicine"],
-    "careers": ["медсестра", "фельдшер", "фармацевт", "акушерка"],
+    "careers": ["медсестра", "фельдшер", "фармацевт", "акушерка", "зубной техник"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Сестринское дело", "duration": "3 года 10 мес.", "tags": ["medicine"]},
       {"name": "Фармация", "duration": "3 года 10 мес.", "tags": ["medicine"]},
-      {"name": "Акушерское дело", "duration": "3 года 10 мес.", "tags": ["medicine"]}
+      {"name": "Акушерское дело", "duration": "3 года 10 мес.", "tags": ["medicine"]},
+      {"name": "Лечебное дело", "duration": "3 года 10 мес.", "tags": ["medicine"]},
+      {"name": "Лабораторная диагностика", "duration": "3 года 10 мес.", "tags": ["medicine"]},
+      {"name": "Стоматологическое дело", "duration": "3 года 10 мес.", "tags": ["medicine"]},
+      {"name": "Медико-профилактическое дело", "duration": "3 года 10 мес.", "tags": ["medicine"]}
     ]
   },
   {
@@ -832,11 +941,14 @@
     "exam_subjects": ["russian", "math", "physics"],
     "passing_score": "средний балл 3.3+",
     "tags": ["it", "engineering"],
-    "careers": ["радиомеханик", "монтажник", "разработчик электроники"],
+    "careers": ["радиомеханик", "монтажник", "разработчик электроники", "слесарь"],
     "data_year": "2026/2027",
     "specialties": [
-      {"name": "Монтажник радиоэлектронной аппаратуры", "duration": "2 года 10 мес.", "tags": ["it", "engineering"]},
-      {"name": "Разработка электронных устройств и систем", "duration": "3 года 10 мес.", "tags": ["it", "engineering"]}
+      {"name": "Монтажник радиоэлектронной аппаратуры и приборов", "duration": "2 года 10 мес.", "tags": ["it", "engineering"]},
+      {"name": "Радиомеханик", "duration": "2 года 10 мес.", "tags": ["it", "engineering"]},
+      {"name": "Разработка электронных устройств и систем", "duration": "3 года 10 мес.", "tags": ["it", "engineering"]},
+      {"name": "Мастер слесарных работ", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Аддитивные технологии", "duration": "3 года 10 мес.", "tags": ["engineering", "it"]}
     ]
   },
   {
@@ -861,11 +973,16 @@
     "exam_subjects": ["russian", "math", "physics", "it"],
     "passing_score": "средний балл 3.8+",
     "tags": ["it", "engineering"],
-    "careers": ["радиомеханик", "программист", "наладчик"],
+    "careers": ["радиомеханик", "программист", "наладчик", "техник связи"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Инфокоммуникационные сети и системы связи", "duration": "3 года 10 мес.", "tags": ["it"]},
-      {"name": "Разработка электронных устройств и систем", "duration": "3 года 10 мес.", "tags": ["it", "engineering"]}
+      {"name": "Разработка электронных устройств и систем", "duration": "3 года 10 мес.", "tags": ["it", "engineering"]},
+      {"name": "Техническое обслуживание и ремонт радиоэлектронной техники", "duration": "3 года 10 мес.", "tags": ["it", "engineering"]},
+      {"name": "Информационные системы и программирование", "duration": "3 года 10 мес.", "tags": ["it"]},
+      {"name": "Монтаж, техническое обслуживание и ремонт электронных приборов и устройств", "duration": "3 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Оператор-наладчик металлообрабатывающих станков", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Монтажник радиоэлектронной аппаратуры и приборов", "duration": "2 года 10 мес.", "tags": ["engineering"]}
     ]
   },
   {
@@ -890,12 +1007,15 @@
     "exam_subjects": ["russian", "literature", "history"],
     "passing_score": "средний балл 3.8+",
     "tags": ["creative", "service"],
-    "careers": ["организатор досуга", "библиотекарь", "актер", "режиссер"],
+    "careers": ["организатор досуга", "библиотекарь", "актер", "режиссер", "хореограф"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Социально-культурная деятельность", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Библиотечно-информационная деятельность", "duration": "2 года 10 мес.", "tags": ["creative", "service"]},
       {"name": "Народное художественное творчество", "duration": "3 года 10 мес.", "tags": ["creative"]},
-      {"name": "Актерское искусство", "duration": "3 года 10 мес.", "tags": ["creative"]}
+      {"name": "Актерское искусство", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Музыкальное искусство", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Туризм", "duration": "2 года 10 мес.", "tags": ["service"]}
     ]
   },
   {
@@ -920,11 +1040,15 @@
     "exam_subjects": ["russian", "math", "biology"],
     "passing_score": "средний балл 3.5+",
     "tags": ["agriculture", "construction"],
-    "careers": ["строитель", "агроном", "садовник"],
+    "careers": ["строитель", "агроном", "садовник", "мастер с/х производства"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Мастер общестроительных работ", "duration": "2 года 10 мес.", "tags": ["construction"]},
-      {"name": "Садово-парковое и ландшафтное строительство", "duration": "3 года 10 мес.", "tags": ["agriculture", "creative"]}
+      {"name": "Мастер растениеводства", "duration": "2 года 10 мес.", "tags": ["agriculture"]},
+      {"name": "Мастер сельскохозяйственного производства", "duration": "2 года 10 мес.", "tags": ["agriculture", "engineering"]},
+      {"name": "Садово-парковое и ландшафтное строительство", "duration": "3 года 10 мес.", "tags": ["agriculture", "creative"]},
+      {"name": "Строительство и эксплуатация зданий и сооружений", "duration": "3 года 10 мес.", "tags": ["construction"]},
+      {"name": "Землеустройство", "duration": "3 года 10 мес.", "tags": ["agriculture"]}
     ]
   },
   {
@@ -948,11 +1072,18 @@
     "exams": "конкурс аттестатов",
     "exam_subjects": ["russian", "math", "physics"],
     "passing_score": "средний балл 3.5+",
-    "tags": ["engineering"],
-    "careers": ["наладчик станков", "контролер качества", "технолог"],
+    "tags": ["engineering", "it"],
+    "careers": ["наладчик станков", "контролер качества", "технолог", "дизайнер"],
     "data_year": "2026/2027",
     "specialties": [
-      {"name": "Компьютерные системы и комплексы", "duration": "3 года 10 мес.", "tags": ["it", "engineering"]},
+      {"name": "Изготовитель художественных изделий из металла", "duration": "2 года 10 мес.", "tags": ["engineering", "creative"]},
+      {"name": "Эксплуатация и обслуживание электрического и электромеханического оборудования", "duration": "3 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Сварщик", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Электромонтер по ремонту и обслуживанию электрооборудования", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Наладчик станков и оборудования в механообработке", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Дизайн (по отраслям)", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Контролер качества в машиностроении", "duration": "2 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Оператор-наладчик металлообрабатывающих станков", "duration": "2 года 10 мес.", "tags": ["engineering"]},
       {"name": "Технология машиностроения", "duration": "3 года 10 мес.", "tags": ["engineering"]}
     ]
   },
@@ -978,11 +1109,16 @@
     "exam_subjects": ["russian", "math", "social"],
     "passing_score": "средний балл 3.6+",
     "tags": ["economics", "creative", "service"],
-    "careers": ["бухгалтер", "логист", "парикмахер", "швея"],
+    "careers": ["бухгалтер", "логист", "парикмахер", "швея", "технолог"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Экономика и бухгалтерский учет", "duration": "2 года 10 мес.", "tags": ["economics"]},
-      {"name": "Технологии индустрии красоты", "duration": "3 года 10 мес.", "tags": ["creative", "service"]}
+      {"name": "Операционная деятельность в логистике", "duration": "2 года 10 мес.", "tags": ["economics", "service"]},
+      {"name": "Технолог-конструктор", "duration": "3 года 10 мес.", "tags": ["service", "creative"]},
+      {"name": "Закройщик-портной", "duration": "2 года 10 мес.", "tags": ["service", "creative"]},
+      {"name": "Технологии индустрии красоты", "duration": "3 года 10 мес.", "tags": ["creative", "service"]},
+      {"name": "Парикмахерское искусство", "duration": "2 года 10 мес.", "tags": ["creative", "service"]},
+      {"name": "Мастер по изготовлению швейных изделий", "duration": "2 года 10 мес.", "tags": ["service", "creative"]}
     ]
   },
   {
@@ -990,28 +1126,32 @@
     "name": "Колледж информационных и мультимедийных технологий (КИМТ)",
     "type": "college",
     "admission": ["after_9", "after_11"],
-    "district": "Устиновский",
-    "lat": 56.8625,
-    "lon": 53.2665,
-    "address": "ул. 30 лет Победы, 79",
+    "district": "Октябрьский",
+    "lat": 56.857805,
+    "lon": 53.199300,
+    "address": "ул. Максима Горького, 160",
     "url": "http://kimt18.ru",
-    "vk_url": "",
-    "funding": "budget",
+    "vk_url": "https://vk.com/kimt18",
+    "funding": "paid",
     "study_form": "full-time",
-    "places": "≈ 250 (КЦП 2026)",
+    "places": "≈ 150 (платно)",
     "tuition": "от 65 000 ₽/год",
-    "dormitory": true,
+    "dormitory": false,
     "military_dept": false,
     "open_days": "март 2026",
     "exams": "конкурс аттестатов",
     "exam_subjects": ["russian", "math", "it"],
     "passing_score": "средний балл 3.8+",
     "tags": ["it", "creative"],
-    "careers": ["программист", "системный администратор", "аниматор"],
+    "careers": ["программист", "системный администратор", "аниматор", "дизайнер", "фототехник"],
     "data_year": "2026/2027",
     "specialties": [
-      {"name": "Сетевое и системное администрирование", "duration": "3 года 10 мес.", "tags": ["it"]},
-      {"name": "Анимация", "duration": "3 года 10 мес.", "tags": ["creative", "it"]}
+      {"name": "Прикладная информатика", "duration": "3 года 10 мес.", "tags": ["it"]},
+      {"name": "Компьютерные системы и комплексы", "duration": "3 года 10 мес.", "tags": ["it"]},
+      {"name": "Анимация (художник-мультипликатор)", "duration": "3 года 10 мес.", "tags": ["creative", "it"]},
+      {"name": "Реклама", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Дизайн (по отраслям)", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Техника и искусство фотографии", "duration": "2 года 10 мес.", "tags": ["creative"]}
     ]
   },
   {
@@ -1040,8 +1180,14 @@
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Музыкальное звукооператорское мастерство", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Сольное и хоровое народное пение", "duration": "3 года 10 мес.", "tags": ["creative"]},
       {"name": "Вокальное искусство", "duration": "3 года 10 мес.", "tags": ["creative"]},
-      {"name": "Инструментальное исполнительство", "duration": "3 года 10 мес.", "tags": ["creative"]}
+      {"name": "Инструментальное исполнительство (фортепиано)", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Инструментальное исполнительство (струнные)", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Духовые и ударные инструменты", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Народные инструменты", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Хоровое дирижирование", "duration": "3 года 10 мес.", "tags": ["creative"]},
+      {"name": "Теория музыки", "duration": "3 года 10 мес.", "tags": ["creative"]}
     ]
   },
   {
@@ -1066,10 +1212,12 @@
     "exam_subjects": ["russian", "math", "social"],
     "passing_score": "уточняется",
     "tags": ["engineering", "economics", "service"],
-    "careers": ["инженер", "коммерсант", "банковский служащий"],
+    "careers": ["инженер", "коммерсант", "банковский служащий", "менеджер"],
     "data_year": "2026/2027",
     "specialties": [
-      {"name": "Сооружение и эксплуатация газонефтепроводов", "duration": "3 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Сооружение и эксплуатация газонефтепроводов и газонефтехранилищ", "duration": "3 года 10 мес.", "tags": ["engineering"]},
+      {"name": "Коммерция (по отраслям)", "duration": "2 года 10 мес.", "tags": ["economics"]},
+      {"name": "Гостиничный сервис", "duration": "2 года 10 мес.", "tags": ["service"]},
       {"name": "Банковское дело", "duration": "2 года 10 мес.", "tags": ["economics"]}
     ]
   },
@@ -1095,12 +1243,15 @@
     "exam_subjects": ["russian", "math", "social", "history"],
     "passing_score": "уточняется",
     "tags": ["law", "economics", "service"],
-    "careers": ["юрист", "банковский служащий", "пожарный"],
+    "careers": ["юрист", "банковский служащий", "пожарный", "спасатель"],
     "data_year": "2026/2027",
     "specialties": [
       {"name": "Правоохранительная деятельность", "duration": "3 года 10 мес.", "tags": ["law"]},
       {"name": "Банковское дело", "duration": "2 года 10 мес.", "tags": ["economics"]},
-      {"name": "Пожарная безопасность", "duration": "3 года 10 мес.", "tags": ["law", "service"]}
+      {"name": "Пожарная безопасность", "duration": "3 года 10 мес.", "tags": ["law", "service"]},
+      {"name": "Организация оперативного реагирования в ЧС", "duration": "3 года 10 мес.", "tags": ["service", "law"]},
+      {"name": "Финансы", "duration": "2 года 10 мес.", "tags": ["economics"]},
+      {"name": "Страховое дело", "duration": "2 года 10 мес.", "tags": ["economics"]}
     ]
   }
 ]
