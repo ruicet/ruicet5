@@ -1,6 +1,7 @@
 import html
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -21,12 +22,11 @@ def load_institutions():
     return data
 
 
-def send_to_telegram(text: str) -> bool:
+def send_to_telegram(text: str) -> tuple[bool, str]:
     token = os.environ.get("TG_BOT_TOKEN")
     chat_id = os.environ.get("TG_CHAT_ID")
     if not token or not chat_id:
-        app.logger.warning("TG_BOT_TOKEN или TG_CHAT_ID не заданы в переменных окружения")
-        return False
+        return False, "TG_BOT_TOKEN или TG_CHAT_ID не заданы в Environment Render"
 
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = urllib.parse.urlencode({
@@ -38,11 +38,16 @@ def send_to_telegram(text: str) -> bool:
 
     req = urllib.request.Request(url, data=payload, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            return resp.status == 200
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+            if resp.status == 200 and '"ok":true' in body:
+                return True, ""
+            return False, f"Telegram HTTP {resp.status}: {body[:300]}"
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        return False, f"Telegram HTTPError {exc.code}: {body[:300]}"
     except Exception as exc:
-        app.logger.error("Ошибка отправки в Telegram: %s", exc)
-        return False
+        return False, f"Ошибка запроса к Telegram: {exc}"
 
 
 @app.route("/")
@@ -51,7 +56,7 @@ def index():
     if not template_path.exists():
         return jsonify({
             "error": "template_not_found",
-            "message": f"Файл не найден: {template_path}. Проверьте папку templates/index.html"
+            "message": f"Файл не найден: {template_path}"
         }), 500
     try:
         institutions = load_institutions()
@@ -79,7 +84,6 @@ def api_feedback():
 
     if not question:
         return jsonify({"error": "validation", "message": "Вопрос не может быть пустым"}), 400
-
     if not contact:
         return jsonify({"error": "validation", "message": "Укажите контакт для ответа (Telegram, ВК или email)"}), 400
 
@@ -96,11 +100,14 @@ def api_feedback():
         f"❓ Вопрос: {safe_question}"
     )
 
-    sent = send_to_telegram(text)
-    app.logger.info(
-        "Feedback received (telegram_sent=%s): name=%s grade=%s contact=%s question=%s",
-        sent, name, grade, contact, question
-    )
+    sent, error = send_to_telegram(text)
+    app.logger.info("Feedback telegram_sent=%s error=%s contact=%s", sent, error, contact)
+
+    if not sent:
+        return jsonify({
+            "error": "telegram_send_failed",
+            "message": f"Не удалось отправить вопрос в Telegram: {error}"
+        }), 502
 
     return jsonify({
         "status": "ok",
