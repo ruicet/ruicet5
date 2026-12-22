@@ -164,6 +164,8 @@
       if (inst.funding) badges.push(`<span class="badge">${fundingLabels[inst.funding] || inst.funding}</span>`);
       if (inst.study_form) badges.push(`<span class="badge">${formLabels[inst.study_form] || inst.study_form}</span>`);
       if (inst.places) badges.push(`<span class="badge">Мест: ${escapeHtml(inst.places)}</span>`);
+      if (inst.tuition) {badges.push(`<span class="badge">${escapeHtml(inst.tuition)}</span>`);
+      }
 
       const specialties = Array.isArray(inst.specialties)
         ? inst.specialties.map(s => {
