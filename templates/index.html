@@ -23,7 +23,6 @@
       --badge-bg: #f3f4f6;
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
       --green: #10b981;
-      --orange: #f59e0b;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -37,7 +36,6 @@
 
     .app { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
 
-    /* Карта справа от сайдбара на десктопе */
     .map-wrap {
       position: absolute;
       top: 0; right: 0; bottom: 0; left: 360px;
@@ -152,7 +150,7 @@
       border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
     }
 
-    /* ===== Оформление балуна Яндекса (без поломки геометрии) ===== */
+    /* Балун */
     .ymaps-2-1-79-balloon__layout {
       border-radius: 12px !important;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16) !important;
@@ -164,21 +162,18 @@
       background: #fff !important;
     }
     .ymaps-2-1-79-balloon__close-button {
-      width: 28px !important;
-      height: 28px !important;
-      top: 8px !important;
-      right: 8px !important;
+      width: 28px !important; height: 28px !important;
+      top: 8px !important; right: 8px !important;
       background-size: 12px 12px !important;
     }
 
-    /* Наш внутренний контейнер: он задаёт реальные размеры для Яндекса */
     .popup-content {
       width: 310px;
       max-width: calc(100vw - 64px);
       max-height: 46vh;
       overflow-y: auto;
       overflow-x: hidden;
-      padding-right: 22px; /* место под крестик */
+      padding-right: 22px;
       font-family: Inter, sans-serif;
       font-size: 13px;
       line-height: 1.45;
@@ -199,6 +194,7 @@
     .popup-duration { margin-left: 4px; color: var(--muted); font-size: 10px; }
     .popup-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
     .popup-link { color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; }
+    .popup-vk { color: #0077FF; }
     .popup-compare-btn {
       display: inline-block; margin-top: 10px; padding: 6px 12px;
       border: 1px solid var(--accent); background: #fff; color: var(--accent);
@@ -503,9 +499,10 @@
           }).join("")
         : "";
 
-      const siteLink = inst.url ? `<a class="popup-link" href="${escapeHtml(inst.url)}" target="_blank" rel="noopener noreferrer">Официальный сайт →</a>` : "";
+      const siteLink = inst.url ? `<a class="popup-link" href="${escapeHtml(inst.url)}" target="_blank" rel="noopener noreferrer">Сайт →</a>` : "";
       const yandexLink = Number.isFinite(Number(inst.lat)) && Number.isFinite(Number(inst.lon))
         ? `<a class="popup-link" href="https://yandex.ru/maps/?pt=${inst.lon},${inst.lat}&z=16&l=map" target="_blank" rel="noopener noreferrer">Яндекс.Карты →</a>` : "";
+      const vkLink = inst.vk_url ? `<a class="popup-link popup-vk" href="${escapeHtml(inst.vk_url)}" target="_blank" rel="noopener noreferrer">ВКонтакте →</a>` : "";
 
       const isCompared = compareSet.has(inst.id);
 
@@ -520,7 +517,7 @@
           ${inst.open_days ? `<div class="popup-info"><strong>Дни открытых дверей:</strong> ${escapeHtml(inst.open_days)}</div>` : ""}
           ${inst.careers ? `<div class="popup-info"><strong>Кем работать:</strong> ${inst.careers.map(escapeHtml).join(", ")}</div>` : ""}
           ${specialties ? `<ul class="popup-specialties">${specialties}</ul>` : ""}
-          <div class="popup-links">${siteLink}${yandexLink}</div>
+          <div class="popup-links">${siteLink}${vkLink}${yandexLink}</div>
           <button type="button" class="popup-compare-btn ${isCompared ? 'active' : ''}"
             onclick="window.toggleCompare('${escapeHtml(inst.id)}', this)">
             ${isCompared ? "✓ В сравнении" : "+ Сравнить"}
